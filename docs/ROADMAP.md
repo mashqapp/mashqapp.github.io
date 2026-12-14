@@ -36,15 +36,11 @@ Next: see the day-by-day [launch plan](PLAN.md) (launch 1 Jan 2027, feature-comp
 - Works offline (PWA), installable.
 - Responsive: phone, tablet, desktop, very wide screens; checked at fixed widths before every release.
 
-## v2
+## Launch scope (1 Jan 2027)
 
-- Paper look (printable, bubble sheet).
-- Mistake bank and "retest my mistakes".
-- Spaced review (wrong questions return after 1, 3, 7 days).
-- Onboarding: pick exam, subjects and sub-topics once.
-- Urdu interface.
+Everything that was v2 (Paper look, mistake bank, spaced review, onboarding) is now in the launch scope, along with branding, skins (NUST CBT, Focus, Notebook, colour themes), progress page, sounds, share cards and more. The day-by-day list is in [PLAN.md](PLAN.md).
 
-## Later
+## After launch
 
 - More question types: multi-correct, numeric, true/false, error identification, match the columns.
 - Notes and interactive explanations linked to questions.
