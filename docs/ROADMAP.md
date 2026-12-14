@@ -6,7 +6,7 @@ Start with MCQ practice for Pakistani entry tests. Grow into a place where any s
 
 ## Status (2026-12-14)
 
-Built, not yet deployed: lenient importer (plain text, Aiken, JSON, answer keys, LaTeX backslash repair) with 18 tests, import review with problems and **Copy issue for AI**, start page (Test / Practice, timer choices, shuffle), Default test look (saved as you go, survives reloads, auto-submit at 0:00, mark for review), results with **Copy mistakes for AI**, starter prompt (request, count, explanations), library, light and dark themes. Checked at 320, 375, 768, 1440 and 2560 px wide.
+Live: lenient importer (plain text, Aiken, JSON, answer keys, LaTeX backslash repair) with 18 tests, import review with problems and **Copy issue for AI**, start page (Test / Practice, timer choices, shuffle), Default test look (saved as you go, survives reloads, auto-submit at 0:00, mark for review), results with **Copy mistakes for AI**, starter prompt (request, count, explanations), library, light and dark themes. Checked at 320, 375, 768, 1440 and 2560 px wide.
 
 Next: see the day-by-day [launch plan](PLAN.md) (launch 1 Jan 2027, feature-complete 24 Dec).
 
