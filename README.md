@@ -23,7 +23,7 @@ Your quizzes and results stay in your browser. Export a backup any time.
 - [Question format](docs/FORMAT.md): plain text and JSON
 - [Prompt builder](docs/PROMPT.md)
 - [Data, export and import](docs/DATA.md)
-- [Roadmap](docs/ROADMAP.md)
+- [Roadmap](docs/ROADMAP.md) · [Launch plan](docs/PLAN.md)
 
 ## Develop
 
