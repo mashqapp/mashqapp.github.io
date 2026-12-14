@@ -42,5 +42,12 @@ Unknown groups from a newer Mashq version are kept aside and reported, never sil
 
 ## Safety
 
+**Updates never lose data.** Only the user's own **Reset** deletes local data. In code:
+- The database is never deleted or recreated. Each schema change adds a new Dexie version whose `upgrade()` converts old records in place; old versions stay declared.
+- The service worker only caches app files; it never touches IndexedDB or localStorage.
+- Every record keeps unknown fields, so data written by a newer version survives an older tab.
+- Old export files stay importable forever.
+- Reset is in Settings, needs a typed confirmation, and offers an export first.
+
 - Before a **Replace**, Mashq saves an automatic backup of what it is about to delete, available under Import for 7 days.
 - Browsers can clear site data when storage runs low. Mashq asks the browser for persistent storage, and gently reminds the user to export a backup after every 10 attempts (once, dismissable).

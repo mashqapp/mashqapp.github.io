@@ -4,6 +4,12 @@
 
 Start with MCQ practice for Pakistani entry tests. Grow into a place where any student can understand, learn and practise any subject, including practical and interactive learning.
 
+## Status (2026-12-14)
+
+Built, not yet deployed: lenient importer (plain text, Aiken, JSON, answer keys, LaTeX backslash repair) with 18 tests, import review with problems and **Copy issue for AI**, start page (Test / Practice, timer choices, shuffle), Default test look (saved as you go, survives reloads, auto-submit at 0:00, mark for review), results with **Copy mistakes for AI**, starter prompt (request, count, explanations), library, light and dark themes. Checked at 320, 375, 768, 1440 and 2560 px wide.
+
+Next: full prompt builder, first-visit guide, NUST look, export/import, share links, share nudge, PWA.
+
 ## v1
 
 **Getting questions in**

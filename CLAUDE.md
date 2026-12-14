@@ -8,6 +8,7 @@ Static site (GitHub Pages, account `mashqapp`, repo `mashqapp.github.io`): paste
 - **Lenient with AI output.** Repair what is safe, warn on major issues, block only when nothing can be read. Every problem gets a **Copy issue for AI** button.
 - **Fewer tokens for the AI = fewer mistakes.** Plain-text format by default; explanations off by default.
 - **No server.** Everything runs and is stored in the browser. Export/import lets the user pick groups; import shows only groups the file has.
+- **Updates never lose user data (user, 2026-12-14).** Local data is deleted only when the user resets it themselves. Never delete or recreate the database on upgrade; every schema change is a Dexie version with an in-place `upgrade()` that keeps old data; never clear storage from the service worker; read old export files forever.
 - First-visit guide; share nudge after the 3rd test, no verification.
 - Preferences, subjects, sub-topics and presets are saved. Full onboarding comes later.
 

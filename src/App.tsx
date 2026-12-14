@@ -1,20 +1,29 @@
-// Placeholder landing page until v1 is built (see docs/ROADMAP.md).
+import { useEffect } from 'preact/hooks';
+import { requestPersistentStorage } from './lib/db';
+import { Home } from './pages/Home';
+import { Import } from './pages/Import';
+import { Result } from './pages/Result';
+import { Start } from './pages/Start';
+import { Take } from './pages/Take';
+import { Toasts, useRoute } from './ui';
+
 export function App() {
+  const [page, id] = useRoute();
+  useEffect(() => {
+    requestPersistentStorage();
+  }, []);
+
+  let view;
+  if (page === 'import') view = <Import />;
+  else if (page === 'quiz' && id) view = <Start key={id} id={id} />;
+  else if (page === 'take' && id) view = <Take key={id} id={id} />;
+  else if (page === 'result' && id) view = <Result key={id} id={id} />;
+  else view = <Home />;
+
   return (
-    <main class="landing">
-      <div class="mark" aria-hidden="true">
-        <svg viewBox="0 0 64 64">
-          <path d="M18 33l9 9 19-20" />
-        </svg>
-      </div>
-      <h1>Mashq</h1>
-      <p class="tagline">Turn any AI's questions into a real test.</p>
-      <ul class="points">
-        <li>Paste MCQs from ChatGPT, Claude, Gemini or any AI</li>
-        <li>Timer, instant score and saved progress</li>
-        <li>Free, works on phone and computer</li>
-      </ul>
-      <p class="soon">Coming soon</p>
-    </main>
+    <>
+      {view}
+      <Toasts />
+    </>
   );
 }

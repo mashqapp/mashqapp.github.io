@@ -1,0 +1,220 @@
+import { Fragment } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import { db } from '../lib/db';
+import { grade, gradeable } from '../lib/grade';
+import type { Attempt, Quiz } from '../lib/types';
+import { plain } from '../lib/rich';
+import { Dialog, fmtTime, go, Header, Rich, toast } from '../ui';
+
+const L = (i: number) => 'ABCDEF'[i];
+
+export function Take({ id }: { id: string }) {
+  const [quiz, setQuiz] = useState<Quiz | null>(null);
+  const [att, setAtt] = useState<Attempt | null>(null);
+  const [missing, setMissing] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const attRef = useRef<Attempt | null>(null);
+  const dirty = useRef(false);
+  const submitting = useRef(false);
+
+  useEffect(() => {
+    (async () => {
+      const a = await db.attempts.get(id);
+      const q = a && (await db.quizzes.get(a.quiz_id));
+      if (!a || !q) return setMissing(true);
+      if (a.status === 'done') return go('result', a.id);
+      attRef.current = a;
+      setAtt(a);
+      setQuiz(q);
+    })();
+  }, [id]);
+
+  const save = async () => {
+    if (!attRef.current || !dirty.current) return;
+    dirty.current = false;
+    await db.attempts.put(attRef.current);
+  };
+
+  const update = (fn: (a: Attempt) => Attempt, persistNow = false) => {
+    if (!attRef.current) return;
+    attRef.current = fn(attRef.current);
+    dirty.current = true;
+    setAtt(attRef.current);
+    if (persistNow) save();
+  };
+
+  const submit = async (auto = false) => {
+    if (!quiz || !attRef.current || submitting.current) return;
+    submitting.current = true;
+    const done = grade(quiz, { ...attRef.current, status: 'done', submitted: new Date().toISOString() });
+    attRef.current = done;
+    await db.attempts.put(done);
+    await db.quizzes.update(quiz.id, { updated: new Date().toISOString() });
+    if (auto) toast("Time's up — your answers were submitted");
+    go('result', done.id);
+  };
+
+  // Timer: counts only while the page is open. Saves every 5 s and when the tab is hidden or closed.
+  useEffect(() => {
+    if (!att) return;
+    const t = setInterval(() => {
+      if (document.hidden || submitting.current) return;
+      update(a => ({ ...a, seconds: a.seconds + 1 }));
+      const a = attRef.current!;
+      if (a.time_limit && a.seconds >= a.time_limit) submit(true);
+      else if (a.seconds % 5 === 0) save();
+    }, 1000);
+    const flush = () => save();
+    document.addEventListener('visibilitychange', flush);
+    addEventListener('pagehide', flush);
+    return () => {
+      clearInterval(t);
+      document.removeEventListener('visibilitychange', flush);
+      removeEventListener('pagehide', flush);
+      save();
+    };
+  }, [!!att]);
+
+  if (missing)
+    return (
+      <>
+        <Header />
+        <main class="page">
+          <p>This attempt isn't on this device.</p>
+          <a class="btn" href="#/">
+            Home
+          </a>
+        </main>
+      </>
+    );
+  if (!quiz || !att) return <Header />;
+
+  const practice = att.mode === 'practice';
+  const total = att.order.length;
+  const answered = att.order.filter(qi => att.answers[qi]?.choice != null).length;
+  const unanswered = total - answered;
+  const remaining = att.time_limit ? att.time_limit - att.seconds : null;
+  const low = remaining !== null && remaining <= 60;
+  const flags = new Set(att.flags ?? []);
+
+  const choose = (qi: number, i: number) => {
+    const cur = att.answers[qi]?.choice ?? null;
+    if (practice && cur !== null) return; // locked once answered in practice
+    const choice = cur === i ? null : i;
+    update(a => ({ ...a, answers: { ...a.answers, [qi]: { choice, at_sec: a.seconds } } }), true);
+  };
+  const toggleFlag = (qi: number) =>
+    update(a => {
+      const f = new Set(a.flags ?? []);
+      f.has(qi) ? f.delete(qi) : f.add(qi);
+      return { ...a, flags: [...f] };
+    }, true);
+
+  const jumpNext = () => {
+    const next = att.order.find(qi => att.answers[qi]?.choice == null);
+    if (next === undefined) return toast('All questions answered');
+    document.getElementById('q' + next)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  let lastSection: string | undefined;
+  const sameOrder = att.order.every((v, i) => v === i);
+
+  return (
+    <>
+      <Header>
+        <div class={'timer' + (low ? ' low' : '')} role="timer" aria-label={remaining !== null ? 'Time left' : 'Time spent'}>
+          {remaining !== null ? fmtTime(remaining) : fmtTime(att.seconds)}
+        </div>
+        <button class="btn primary" onClick={() => (unanswered ? setConfirm(true) : submit())}>
+          Submit
+        </button>
+      </Header>
+      <div class="progress" aria-hidden="true">
+        <div style={{ width: `${(answered / total) * 100}%` }} />
+      </div>
+      <main class="page take">
+        <div class="take-head">
+          <h1>{quiz.title}</h1>
+          <p class="muted small">
+            {practice ? 'Practice' : 'Test'} · {answered}/{total} answered
+            {unanswered > 0 && answered > 0 && (
+              <>
+                {' · '}
+                <button class="link" onClick={jumpNext}>
+                  next unanswered
+                </button>
+              </>
+            )}
+          </p>
+        </div>
+        <ol class="questions">
+          {att.order.map((qi, pos) => {
+            const q = quiz.questions[qi];
+            const choice = att.answers[qi]?.choice ?? null;
+            const reveal = practice && choice !== null;
+            const ok = gradeable(q);
+            const short = q.options.every(o => o.length <= 28);
+            const header = sameOrder && q.section && q.section !== lastSection ? q.section : null;
+            lastSection = q.section;
+            return (
+              <Fragment key={qi}>
+                {header && <li class="section-title" aria-hidden="true">{header}</li>}
+                <li id={'q' + qi} class={'card question' + (flags.has(qi) ? ' flagged' : '')}>
+                  <div class="q-top">
+                    <span class="q-num">{pos + 1}</span>
+                    <button class={'flag' + (flags.has(qi) ? ' on' : '')} onClick={() => toggleFlag(qi)} aria-pressed={flags.has(qi)} title="Mark for review">
+                      {flags.has(qi) ? '★ Marked' : '☆ Mark'}
+                    </button>
+                  </div>
+                  <Rich as="div" class="q-text" text={q.q} />
+                  {q.image && <img class="q-img" src={q.image} alt="" loading="lazy" />}
+                  <div class={'options' + (short ? ' grid' : '')} role="radiogroup" aria-label={`Question ${pos + 1}`}>
+                    {q.options.map((o, i) => {
+                      let cls = 'option';
+                      if (choice === i) cls += ' chosen';
+                      if (reveal && ok) {
+                        if (i === q.answer) cls += ' right';
+                        else if (i === choice) cls += ' wrong';
+                      }
+                      return (
+                        <button key={i} class={cls} role="radio" aria-checked={choice === i} aria-label={`${L(i)}: ${plain(o)}`} onClick={() => choose(qi, i)}>
+                          <span class="letter">{L(i)}</span>
+                          <Rich class="opt-text" text={o} />
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {!ok && <p class="muted small">Not scored (no usable answer in the paste).</p>}
+                  {reveal && ok && (
+                    <div class={'feedback ' + (choice === q.answer ? 'good' : 'bad')}>
+                      <b>{choice === q.answer ? 'Correct' : `Answer: ${L(q.answer!)}`}</b>
+                      {q.explanation && <Rich as="div" text={q.explanation} />}
+                    </div>
+                  )}
+                </li>
+              </Fragment>
+            );
+          })}
+        </ol>
+        <div class="end-bar">
+          <button class="btn primary big" onClick={() => (unanswered ? setConfirm(true) : submit())}>
+            Submit {answered}/{total}
+          </button>
+        </div>
+      </main>
+      <Dialog
+        open={confirm}
+        title={`${unanswered} unanswered`}
+        confirm="Submit anyway"
+        cancel="Keep going"
+        onCancel={() => setConfirm(false)}
+        onConfirm={() => {
+          setConfirm(false);
+          submit();
+        }}
+      >
+        <p>Unanswered questions count as skipped.</p>
+      </Dialog>
+    </>
+  );
+}
