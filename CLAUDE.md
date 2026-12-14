@@ -14,6 +14,7 @@ Static site (GitHub Pages, account `mashqapp`, repo `mashqapp.github.io`): paste
 
 ## Design
 - For any UI work, use the project skill **frontend-design-deslop** (`.claude/skills/`) and follow `DESIGN.md` once it exists. No generic AI look.
+- **Skins (user, 2026-12-14):** 4 at launch, more later. 1 **Default** = the original quiz page (`Start Quiz.bat` / `quiz.mjs`) notebook style, light and dark. 2 **NUST-like**. 3 **Paper (OMR)**: printed paper marked with a pen, no erasing, no double marking, solid filled circles. 4 **Minimal**, light and dark.
 - Exam looks are "NUST NET-style", "VU-style", etc.: no university logos, no implied affiliation. Exam rules must be checked against official sources.
 
 ## Stack

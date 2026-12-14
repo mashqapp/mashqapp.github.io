@@ -15,8 +15,8 @@
 |---|---|
 | **Core** | Prompt builder, lenient import, Test & Practice, results, library *(core already live)* |
 | **Brand** | Brand guide, logo (English + مشق), colours, type, icons, app icons, social images, share cards, sound family, voice & tone, launch kit |
-| **Exam simulators** | NUST NET-style (all 5 streams: 200 MCQs, 180 min, real button set), VU-style, ECAT- and MDCAT-style; marking schemes incl. negative marking; full-mock builder; subject-wise results; aggregate calculators |
-| **Skins** | Test looks: Default, NUST CBT, VU-style, Paper, Focus, Notebook. Colour themes: System, Light, Dark, Sepia, High contrast + accent colours. Text size |
+| **Exam simulators** | NUST NET-style (all 5 streams: 200 MCQs, 180 min, real button set), ECAT- and MDCAT-style presets; marking schemes incl. negative marking; full-mock builder; subject-wise results; aggregate calculators |
+| **Skins** | 4 at launch (more later): **Default** (the original quiz page's notebook style), **NUST-like**, **Paper (OMR)** and **Minimal**. Default and Minimal come in light and dark. Text size |
 | **Learning** | Mistake bank, spaced review, answer disputes, "double-check answers" prompt, progress page, streaks, daily goal |
 | **Feel** | Keyboard shortcuts, sounds, haptics, celebrations, smooth motion (respecting reduced-motion) |
 | **Data** | Export/import with checklists, backups, reset, persistent storage, migration tests |
@@ -63,18 +63,16 @@
 - **Must:** colour system as design tokens (feeds every skin), icon set style, illustration style for empty states.
 - **Nice:** first empty-state illustrations (no quizzes yet, all caught up, offline).
 
-### Sat 19 Dec · Skins 1: the skin system + NUST CBT + VU-style + Focus
-- **Must:** skin system: a test **look** (layout) + a **colour theme** (tokens), picked on the start page and in Settings, remembered.
-- **Must:** **NUST CBT look**: one question per screen; the real exam's button set (Save, Review, Bookmark, First, Prev, Next, Last); start time and minutes-remaining counter; numbered palette (answered / marked / current); swipe on phones.
-- **Must:** **VU-style look**: instructions screen, timer ring, side question palette, Save and Save & Next.
-- **Must:** **Focus look**: one question, nothing else on screen, large text.
+### Sat 19 Dec · Skins 1: skin system + Default + NUST-like
+- **Must:** skin system: each skin is a layout + its own tokens (light and dark where it has them), picked on the start page and in Settings, remembered; built so more skins can be added later without touching the others.
+- **Must:** **Default skin** = the original quiz page (`Start Quiz.bat`): dotted notebook paper, handwritten title and text (Caveat, Patrick Hand), ink-blue text, purple accent, round letter badges, dashed dividers, sticky time and progress bar. Plus a matching **dark** version.
+- **Must:** **NUST-like skin**: one question per screen; the real exam's button set (Save, Review, Bookmark, First, Prev, Next, Last); start time and minutes-remaining counter; numbered palette (answered / marked / current); swipe on phones.
 - **Must:** time spent per question (all looks); keyboard shortcuts (A–D / 1–4 choose, N / P next / previous, M mark, ? help).
 - **Must:** apply the approved logo: favicon set, app icons (incl. maskable), header, GitHub avatar.
 
-### Sun 20 Dec · Skins 2: Paper + Notebook + themes + feel
-- **Must:** **Paper look**: whole paper on one page with a bubble sheet; prints cleanly (questions, then the answer key on its own page).
-- **Must:** **Notebook look**: lined-paper, handwritten-style headings, like your study notes.
-- **Must:** colour themes **Sepia** and **High contrast**; accent colour choices (green, blue, purple, maroon).
+### Sun 20 Dec · Skins 2: Paper (OMR) + Minimal + feel
+- **Must:** **Paper (OMR) skin**: a printed question paper and an OMR answer sheet marked with a pen. Rules like the real thing: a filled bubble **can't be erased or changed**, **only one bubble per question** (no double marking), and bubbles fill as solid, slightly hand-made ink circles. Prints cleanly (paper, then answer key on its own page).
+- **Must:** **Minimal skin**: one clean column, no decoration, large readable text; light and dark.
 - **Must:** sound family (tap, correct, wrong, submit, finish) made to match the brand, off by default; vibration on phones for right/wrong in Practice.
 - **Must:** celebration on a high score or a new best (skipped when the device asks for reduced motion).
 
@@ -110,7 +108,7 @@
 
 ### Fri 25 Dec · Device and quality pass
 - Fact-check every exam preset (question counts, time, subject weights, marking, aggregate formulas) against official university pages.
-- Real devices: a low-end Android phone (Chrome), Samsung Internet, iPhone (Safari), Firefox, desktop Chrome/Edge, a tablet — every look × every colour theme.
+- Real devices: a low-end Android phone (Chrome), Samsung Internet, iPhone (Safari), Firefox, desktop Chrome/Edge, a tablet — every skin, light and dark.
 - Accessibility: keyboard-only run, screen-reader labels, contrast in every theme, text size 200%.
 - Design audit with the deslop skill's slop checklist on every screen, look and theme.
 - Lighthouse 90+ on performance, accessibility, best practices, SEO. Slow-3G test. Print test of the Paper look.
@@ -162,7 +160,7 @@ Rules: exam looks are described as "NUST NET-style", "VU-style" and so on, never
 | Wed 16 Dec | Exam-style list (default: General, NUST NET, ECAT, MDCAT, FAST, GIKI, PIEAS). |
 | Fri 18 Dec | Tagline in Roman Urdu: approve or reword. |
 | Sat 19 Dec | **Logo**: pick one of the 3 directions. |
-| Sun 20 Dec | Default accent colour; sounds on or off by default. |
+| Sun 20 Dec | Sounds on or off by default. |
 | Tue 22 Dec | Visitor statistics: none, or a privacy-friendly counter with no cookies (e.g. GoatCounter, free). |
 | Thu 24 Dec | Where feedback goes: Google Form, GitHub issues, or an email. Code licence: open source (MIT) or all rights reserved. |
 | Sat 26 Dec | Beta testers: who and how to reach them. Social accounts (e.g. Instagram `@mashqapp`): you create them. |
@@ -171,15 +169,15 @@ Rules: exam looks are described as "NUST NET-style", "VU-style" and so on, never
 ## Cut list (if we fall behind, in this order)
 
 1. Urdu interface → post-launch (Urdu *questions* still work).
-2. Notebook look.
-3. Calculators beyond NUST, ECAT and MDCAT.
+2. Calculators beyond NUST, ECAT and MDCAT.
+3. Sounds and vibration.
 4. Milestones and compare-with-previous.
 5. Named prompt presets.
 6. Empty-state illustrations (keep text-only empty states).
-7. Paper look's bubble sheet (keep the printable page).
+7. Printing the Paper (OMR) skin (keep it on screen).
 
 Nothing on a **Must** line is cut; if a must slips, the next day's nice-to-haves make room.
 
 ## After launch
 
-Urdu interface (if not done), full onboarding, class mode without a server (teacher shares a test link, students send back a result code, teacher pastes codes to see a class table), more question types (multi-correct, numeric, true/false, error identification), flashcards from questions, notes and interactive explanations, curated content packs, optional sync, Aiken export for Moodle.
+More skins (VU-style, Focus, Notebook, Sepia, high contrast, accent colours), Urdu interface (if not done), full onboarding, class mode without a server (teacher shares a test link, students send back a result code, teacher pastes codes to see a class table), more question types (multi-correct, numeric, true/false, error identification), flashcards from questions, notes and interactive explanations, curated content packs, optional sync, Aiken export for Moodle.
