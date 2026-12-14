@@ -15,7 +15,8 @@
 |---|---|
 | **Core** | Prompt builder, lenient import, Test & Practice, results, library *(core already live)* |
 | **Brand** | Brand guide, logo (English + مشق), colours, type, icons, app icons, social images, share cards, sound family, voice & tone, launch kit |
-| **Skins** | Test looks: Default, NUST CBT, Paper, Focus, Notebook. Colour themes: System, Light, Dark, Sepia, High contrast + accent colours. Text size |
+| **Exam simulators** | NUST NET-style (all 5 streams: 200 MCQs, 180 min, real button set), VU-style, ECAT- and MDCAT-style; marking schemes incl. negative marking; full-mock builder; subject-wise results; aggregate calculators |
+| **Skins** | Test looks: Default, NUST CBT, VU-style, Paper, Focus, Notebook. Colour themes: System, Light, Dark, Sepia, High contrast + accent colours. Text size |
 | **Learning** | Mistake bank, spaced review, answer disputes, "double-check answers" prompt, progress page, streaks, daily goal |
 | **Feel** | Keyboard shortcuts, sounds, haptics, celebrations, smooth motion (respecting reduced-motion) |
 | **Data** | Export/import with checklists, backups, reset, persistent storage, migration tests |
@@ -45,23 +46,27 @@
 ### Wed 16 Dec · Full prompt builder
 - **Must:** every toggle in [PROMPT.md](PROMPT.md) (count, difficulty, exam style, explanations, options, notation, language) + exclude textbox; choices remembered.
 - **Must:** requests over 25 split into "Part 1 of N"; **Open in ChatGPT / Claude** buttons.
+- **Must:** **Full-mock builder**: pick an exam blueprint (e.g. NUST NET Engineering = 200 MCQs: Maths 50%, Physics 30%, English 20%) and get the part-by-part prompts for the whole paper, each part tagged with its subject.
 - **Must:** **Ask AI to double-check answers** prompt (AI answer keys are often wrong; this catches it before the test).
 - **Nice:** named presets ("ECAT Maths drill").
 
 ### Thu 17 Dec · Managing quizzes + answer disputes
 - **Must:** **Add to quiz** (join multi-part replies; replace fixed questions). Edit quiz: rename, subject, topics. Library search and grouping by subject.
+- **Must:** **marking schemes**: marks per correct answer and negative marking per wrong answer, set per quiz or by exam preset (e.g. ECAT-style +4 / −1). Results show raw and marked scores.
 - **Must:** **"I think this answer is wrong"** on results: mark a question's key as disputed or change it; the score updates and a prompt to ask the AI is offered.
 - **Nice:** duplicate a quiz; delete with undo.
 
 ### Fri 18 Dec · Brand day
+- **How:** run the installed **frontend-design-deslop** skill: commit to brand words first, then a `DESIGN.md` of tokens every screen follows, so Mashq doesn't look like a generic AI-made site.
 - **Must:** brand guide ([BRAND.md](BRAND.md)): name usage, tagline (English + Roman Urdu), voice and tone, colours, type, spacing, do/don't.
 - **Must:** **3 logo directions** for you to choose from: mark + wordmark in English and **مشق**.
 - **Must:** colour system as design tokens (feeds every skin), icon set style, illustration style for empty states.
 - **Nice:** first empty-state illustrations (no quizzes yet, all caught up, offline).
 
-### Sat 19 Dec · Skins 1: the skin system + NUST CBT + Focus
+### Sat 19 Dec · Skins 1: the skin system + NUST CBT + VU-style + Focus
 - **Must:** skin system: a test **look** (layout) + a **colour theme** (tokens), picked on the start page and in Settings, remembered.
-- **Must:** **NUST CBT look**: one question per screen, numbered palette (answered / marked / current), previous / next, swipe on phones, exam-style top bar.
+- **Must:** **NUST CBT look**: one question per screen; the real exam's button set (Save, Review, Bookmark, First, Prev, Next, Last); start time and minutes-remaining counter; numbered palette (answered / marked / current); swipe on phones.
+- **Must:** **VU-style look**: instructions screen, timer ring, side question palette, Save and Save & Next.
 - **Must:** **Focus look**: one question, nothing else on screen, large text.
 - **Must:** time spent per question (all looks); keyboard shortcuts (A–D / 1–4 choose, N / P next / previous, M mark, ? help).
 - **Must:** apply the approved logo: favicon set, app icons (incl. maskable), header, GitHub avatar.
@@ -74,6 +79,8 @@
 - **Must:** celebration on a high score or a new best (skipped when the device asks for reduced motion).
 
 ### Mon 21 Dec · Results & progress
+- **Must:** **subject-wise results** for mocks (score per subject against its weight), and **your share of the aggregate** (e.g. NUST: NET 75%, FSc 15%, Matric 10%) after entering your marks once.
+- **Must:** aggregate / merit calculators for NUST, ECAT (UET), MDCAT, FAST, GIKI, PIEAS, as their own pages (useful to share and easy to find in search).
 - **Must:** results: time per question, "slow but right" vs "fast but wrong", subject/topic breakdown, attempt history and score trend.
 - **Must:** **Progress page**: questions done, accuracy by subject, time studied, day streak, gentle daily goal.
 - **Must:** **result share card**: a branded image of the score for WhatsApp status / Instagram story (no answers in it).
@@ -102,8 +109,10 @@
 ## Phase 2: Polish & feedback
 
 ### Fri 25 Dec · Device and quality pass
+- Fact-check every exam preset (question counts, time, subject weights, marking, aggregate formulas) against official university pages.
 - Real devices: a low-end Android phone (Chrome), Samsung Internet, iPhone (Safari), Firefox, desktop Chrome/Edge, a tablet — every look × every colour theme.
 - Accessibility: keyboard-only run, screen-reader labels, contrast in every theme, text size 200%.
+- Design audit with the deslop skill's slop checklist on every screen, look and theme.
 - Lighthouse 90+ on performance, accessibility, best practices, SEO. Slow-3G test. Print test of the Paper look.
 
 ### Sat 26 Dec · Real AI outputs
@@ -137,6 +146,15 @@
 
 ---
 
+## Positioning
+
+The closest existing product is [Dareecha](https://www.dareecha.online/): a large built-in question bank (140,000+ MCQs), NUST NET and VU simulators, merit calculators, paid passes and sign-up. Mashq does not compete on bank size. It wins on:
+- **Any topic, instantly:** bring questions from any AI, on exactly what you're studying today.
+- **Free, no sign-up, private:** nothing leaves the device.
+- **Learning loop:** mistakes go back to the AI for explanations and new practice, then into spaced review.
+
+Rules: exam looks are described as "NUST NET-style", "VU-style" and so on, never with university logos or names that suggest we are official; the About page says Mashq is not affiliated with any university or board. Exam rules (counts, timing, weights, marking) are checked against the official sources before launch (Fri 25 Dec).
+
 ## Decisions needed from you
 
 | By | Decision |
@@ -154,10 +172,11 @@
 
 1. Urdu interface → post-launch (Urdu *questions* still work).
 2. Notebook look.
-3. Milestones and compare-with-previous.
-4. Named prompt presets.
-5. Empty-state illustrations (keep text-only empty states).
-6. Paper look's bubble sheet (keep the printable page).
+3. Calculators beyond NUST, ECAT and MDCAT.
+4. Milestones and compare-with-previous.
+5. Named prompt presets.
+6. Empty-state illustrations (keep text-only empty states).
+7. Paper look's bubble sheet (keep the printable page).
 
 Nothing on a **Must** line is cut; if a must slips, the next day's nice-to-haves make room.
 

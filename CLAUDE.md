@@ -12,6 +12,10 @@ Static site (GitHub Pages, account `mashqapp`, repo `mashqapp.github.io`): paste
 - First-visit guide; share nudge after the 3rd test, no verification.
 - Preferences, subjects, sub-topics and presets are saved. Full onboarding comes later.
 
+## Design
+- For any UI work, use the project skill **frontend-design-deslop** (`.claude/skills/`) and follow `DESIGN.md` once it exists. No generic AI look.
+- Exam looks are "NUST NET-style", "VU-style", etc.: no university logos, no implied affiliation. Exam rules must be checked against official sources.
+
 ## Stack
 Preact + Vite + TypeScript. Planned: KaTeX, Dexie, jsonrepair, lz-string, vite-plugin-pwa, Playwright for viewport screenshots. Push to `main` deploys via `.github/workflows/deploy.yml`.
 
