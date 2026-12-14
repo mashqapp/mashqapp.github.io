@@ -67,6 +67,7 @@
 - **Must:** skin system: each skin is a layout + its own tokens (light and dark where it has them), picked on the start page and in Settings, remembered; built so more skins can be added later without touching the others.
 - **Must:** **Default skin** = the original quiz page (`Start Quiz.bat`): dotted notebook paper, handwritten title and text (Caveat, Patrick Hand), ink-blue text, purple accent, round letter badges, dashed dividers, sticky time and progress bar. Plus a matching **dark** version.
 - **Must:** **NUST-like skin**: one question per screen; the real exam's button set (Save, Review, Bookmark, First, Prev, Next, Last); start time and minutes-remaining counter; numbered palette (answered / marked / current); swipe on phones.
+- **Must:** **unsolved-jump buttons** (floating, for scrolling skins): **↓** scrolls so the next unanswered question sits at the top, showing as many as fit on screen; **↑** snaps the nearest unanswered question *above* to the top (the one you skipped). Answered questions are passed over; keyboard shortcuts too.
 - **Must:** time spent per question (all looks); keyboard shortcuts (A–D / 1–4 choose, N / P next / previous, M mark, ? help).
 - **Must:** apply the approved logo: favicon set, app icons (incl. maskable), header, GitHub avatar.
 
@@ -180,4 +181,4 @@ Nothing on a **Must** line is cut; if a must slips, the next day's nice-to-haves
 
 ## After launch
 
-More skins (VU-style, Focus, Notebook, Sepia, high contrast, accent colours), Urdu interface (if not done), full onboarding, class mode without a server (teacher shares a test link, students send back a result code, teacher pastes codes to see a class table), more question types (multi-correct, numeric, true/false, error identification), flashcards from questions, notes and interactive explanations, curated content packs, optional sync, Aiken export for Moodle.
+Custom sidebars (question palette, notes, timer, settings) with their own floating controls; more skins (VU-style, Focus, Notebook, Sepia, high contrast, accent colours), Urdu interface (if not done), full onboarding, class mode without a server (teacher shares a test link, students send back a result code, teacher pastes codes to see a class table), more question types (multi-correct, numeric, true/false, error identification), flashcards from questions, notes and interactive explanations, curated content packs, optional sync, Aiken export for Moodle.
