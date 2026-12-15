@@ -2,6 +2,7 @@ import { useEffect } from 'preact/hooks';
 import { useErrorBoundary } from 'preact/hooks';
 import { loadAppearance } from './lib/appearance';
 import { requestPersistentStorage } from './lib/db';
+import { loadMath } from './lib/rich';
 import { installErrorLogging, logError, problemReport } from './lib/report';
 import { Home } from './pages/Home';
 import { Import } from './pages/Import';
@@ -51,6 +52,10 @@ export function App() {
     installErrorLogging();
     requestPersistentStorage();
     loadAppearance();
+    // Fetch the maths renderer quietly once the first screen is up, so it's ready by the time questions are pasted.
+    const idle = (cb: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 5000 }) : setTimeout(cb, 2500));
+    const timer = setTimeout(() => idle(() => loadMath()), 1500);
+    return () => clearTimeout(timer);
   }, []);
   // Moving to another page clears a previous crash.
   useEffect(() => {
