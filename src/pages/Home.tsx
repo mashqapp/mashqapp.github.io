@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'preact/hooks';
 import { t } from '../strings';
 import { db, deleteQuiz } from '../lib/db';
-import { buildPrompt } from '../lib/prompts';
+import { clearPending, getPendingText, setPending, setPendingText } from '../lib/pending';
+import { loadPromptOptions, savePromptOptions } from '../lib/promptPrefs';
+import { buildPracticeParts, DEFAULT_PROMPT_OPTIONS, type PromptOptions } from '../lib/prompts';
+import { examById } from '../lib/exams';
 import type { Attempt, Quiz } from '../lib/types';
 import { copyWithToast, Dialog, fmtDate, go, Header, toast } from '../ui';
 import { SAMPLE } from '../sample';
-
-export const PENDING_KEY = 'mashq.pending';
 
 interface Row {
   quiz: Quiz;
@@ -17,12 +18,17 @@ interface Row {
 }
 
 export function Home() {
-  const [text, setText] = useState(() => sessionStorage.getItem(PENDING_KEY) ?? '');
+  const [text, setText] = useState(getPendingText);
   const [rows, setRows] = useState<Row[] | null>(null);
   const [del, setDel] = useState<Quiz | null>(null);
-  const [req, setReq] = useState('');
-  const [count, setCount] = useState(20);
-  const [expl, setExpl] = useState<'off' | 'line'>('off');
+  const [po, setPo] = useState<PromptOptions>(DEFAULT_PROMPT_OPTIONS);
+  const [poReady, setPoReady] = useState(false);
+  const updatePo = (p: Partial<PromptOptions>) =>
+    setPo(prev => {
+      const next = { ...prev, ...p };
+      savePromptOptions(next);
+      return next;
+    });
 
   const load = async () => {
     const quizzes = await db.quizzes.orderBy('updated').reverse().toArray();
@@ -43,14 +49,26 @@ export function Home() {
   };
   useEffect(() => {
     load();
+    loadPromptOptions().then(p => {
+      setPo(p);
+      setPoReady(true);
+    });
   }, []);
+
+  const copyQuickPrompt = () => {
+    const parts = buildPracticeParts(po, examById(po.exam)?.promptName);
+    // Large sets need several prompts: the full builder handles those.
+    if (parts.length > 1) return go('ask');
+    copyWithToast(parts[0].text, t.home.promptCopied);
+  };
 
   const submit = (value = text) => {
     if (!value.trim()) {
       toast(t.home.pasteFirst);
       return;
     }
-    sessionStorage.setItem(PENDING_KEY, value);
+    // A paste from here has no builder info attached.
+    setPending(value);
     go('import');
   };
 
@@ -67,7 +85,8 @@ export function Home() {
             onInput={e => {
               const v = (e.target as HTMLTextAreaElement).value;
               setText(v);
-              sessionStorage.setItem(PENDING_KEY, v);
+              if (v) setPendingText(v);
+              else clearPending();
             }}
             placeholder={t.home.pastePlaceholder}
             spellcheck={false}
@@ -88,28 +107,39 @@ export function Home() {
           <p class="muted">{t.home.askHelp}</p>
           <label class="field">
             <span>{t.home.askWhat}</span>
-            <input value={req} onInput={e => setReq((e.target as HTMLInputElement).value)} placeholder={t.home.askPlaceholder} />
+            <input
+              value={po.request}
+              disabled={!poReady}
+              onInput={e => updatePo({ request: (e.target as HTMLInputElement).value })}
+              placeholder={t.home.askPlaceholder}
+            />
           </label>
           <div class="row wrap">
             <label class="field inline">
               <span>{t.home.askCount}</span>
-              <select value={count} onChange={e => setCount(+(e.target as HTMLSelectElement).value)}>
-                {[10, 20, 25].map(n => (
+              <select value={po.count} onChange={e => updatePo({ count: +(e.target as HTMLSelectElement).value })}>
+                {[...new Set([10, 20, 25, po.count])].sort((a, b) => a - b).map(n => (
                   <option value={n}>{n}</option>
                 ))}
               </select>
             </label>
             <label class="field inline">
               <span>{t.home.askExplanations}</span>
-              <select value={expl} onChange={e => setExpl((e.target as HTMLSelectElement).value as 'off' | 'line')}>
+              <select value={po.explanations} onChange={e => updatePo({ explanations: (e.target as HTMLSelectElement).value as PromptOptions['explanations'] })}>
                 <option value="off">{t.home.explOff}</option>
                 <option value="line">{t.home.explLine}</option>
+                <option value="detailed">{t.ask.expl.detailed}</option>
               </select>
             </label>
           </div>
-          <button class="btn" onClick={() => copyWithToast(buildPrompt({ request: req, count, explanations: expl }), t.home.promptCopied)}>
-            {t.home.copyPrompt}
-          </button>
+          <div class="row wrap">
+            <button class="btn" onClick={copyQuickPrompt}>
+              {t.home.copyPrompt}
+            </button>
+            <a class="btn ghost" href="#/ask">
+              {t.home.moreOptions}
+            </a>
+          </div>
         </section>
 
         <section>

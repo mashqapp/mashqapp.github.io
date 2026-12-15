@@ -21,20 +21,167 @@ export function questionAsText(q: Question, n = q.n): string {
   return lines.join('\n');
 }
 
-/** Starter prompt (v1 of the prompt builder; full toggles come next). */
-export function buildPrompt(opts: { request: string; count: number; exclude?: string; explanations: 'off' | 'line' }): string {
-  const request = opts.request.trim() || 'a mix of topics at entry-test level';
-  return `Write ${opts.count} multiple-choice questions.
+/* ------------------------------------------------------------ prompt builder */
 
-Request: ${request}${opts.exclude?.trim() ? `\nDo not include: ${opts.exclude.trim()}` : ''}
+export type Difficulty = 'mixed' | 'easy' | 'medium' | 'hard' | 'exam';
+export type Explanations = 'off' | 'line' | 'detailed';
+export type Notation = 'auto' | 'on' | 'off';
+export type Language = 'en' | 'ur' | 'both';
 
-Rules:
-- Exactly 4 options per question, labelled A) to D).
-- Exactly one correct option. Check each answer before writing it.
-- No "all of the above" or "none of the above".
-- Spread the correct letter across A to D.
+export interface PromptOptions {
+  request: string;
+  exclude: string;
+  count: number;
+  difficulty: Difficulty;
+  /** 'general' or an exam id from exams.ts */
+  exam: string;
+  explanations: Explanations;
+  options: 4 | 5;
+  notation: Notation;
+  language: Language;
+}
 
-${FORMAT_RULES}${opts.explanations === 'line' ? '\nAfter the Answer line, add "Explanation: " and one short line.' : ''}`;
+export const DEFAULT_PROMPT_OPTIONS: PromptOptions = {
+  request: '',
+  exclude: '',
+  count: 20,
+  difficulty: 'mixed',
+  exam: 'general',
+  explanations: 'off',
+  options: 4,
+  notation: 'auto',
+  language: 'en',
+};
+
+/** Free AIs often stop around 25–30 questions; larger requests are split into parts of at most this many. */
+export const PART_SIZE = 25;
+
+export interface PromptPart {
+  /** 1-based */
+  part: number;
+  of: number;
+  from: number;
+  to: number;
+  subject?: string;
+  text: string;
+}
+
+/** Split n into the fewest chunks of at most `size`, as even as possible (50 → 25+25, 30 → 15+15). */
+export function splitCount(n: number, size = PART_SIZE): number[] {
+  const parts = Math.max(1, Math.ceil(n / size));
+  const base = Math.floor(n / parts);
+  return Array.from({ length: parts }, (_, i) => base + (i < n % parts ? 1 : 0));
+}
+
+const DIFFICULTY: Record<Difficulty, string> = {
+  mixed: 'Mixed: about 30% easy, 50% medium, 20% hard.',
+  easy: 'Easy: direct recall and one-step questions.',
+  medium: 'Medium: two-step reasoning, typical textbook exercises.',
+  hard: 'Hard: multi-step problems that test deep understanding.',
+  exam: 'Exam level: match real past papers in difficulty and style.',
+};
+
+function rulesBlock(o: Pick<PromptOptions, 'options' | 'notation' | 'language' | 'explanations'>): string {
+  const last = 'ABCDEF'[o.options - 1];
+  const optLines = 'ABCDEF'
+    .slice(0, o.options)
+    .split('')
+    .map(l => `${l}) {option}`)
+    .join('\n');
+  const rules = [
+    `- Exactly ${o.options} options per question, labelled A) to ${last}).`,
+    '- Exactly one correct option. Check each answer before writing it.',
+    '- No "all of the above" or "none of the above".',
+    `- Spread the correct letter evenly across A to ${last}.`,
+    '- Every question must make sense on its own (no "the passage above" unless the passage is included).',
+  ];
+  if (o.notation === 'on') rules.push('- Write all maths and formulas in LaTeX between single dollar signs, e.g. $x^2$, $\\frac{a}{b}$. Do not double the backslashes.');
+  else if (o.notation === 'auto') rules.push('- If a question needs maths or a formula, write it in LaTeX between single dollar signs, e.g. $x^2$. Do not double the backslashes.');
+  else rules.push('- Write maths in plain text (x^2, sqrt(x), a/b). Do not use LaTeX or dollar signs.');
+  if (o.language === 'ur') rules.push('- Write every question and option in Urdu (Urdu script). Keep the labels Q1., A) to ' + last + ') and the "Answer:" line in English letters. Keep maths in LaTeX.');
+  if (o.language === 'both') rules.push('- Write each question in English, then its Urdu translation (Urdu script) on the next line. Options in English. Keep the labels and "Answer:" line in English.');
+
+  const explLine =
+    o.explanations === 'line' ? '\nExplanation: {one short line}' : o.explanations === 'detailed' ? '\nExplanation: {a short worked explanation, 2 to 4 lines}' : '';
+
+  return `Rules:
+${rules.join('\n')}
+
+Format: plain text only, inside one code block, nothing before or after it. Use exactly this layout, with a blank line between questions:
+
+Q{number}. {question}
+${optLines}
+Answer: {letter}${explLine}`;
+}
+
+function examLine(examPrompt: string | undefined): string {
+  return examPrompt ? `\nStyle: match the ${examPrompt}: its syllabus, difficulty and the way it phrases questions.` : '';
+}
+
+/** Prompts for a practice set; split into parts when large. examPrompt is the exam's promptName, if any. */
+export function buildPracticeParts(o: PromptOptions, examPrompt?: string): PromptPart[] {
+  const request = o.request.trim() || 'a mix of topics at entry-test level';
+  const sizes = splitCount(Math.max(1, o.count));
+  let from = 1;
+  return sizes.map((size, i) => {
+    const to = from + size - 1;
+    const multi = sizes.length > 1;
+    const head = multi
+      ? `This is part ${i + 1} of ${sizes.length} of a ${o.count}-question set. Write questions Q${from} to Q${to} (${size} questions).${i > 0 ? ' Cover different sub-topics from the earlier parts in this chat; do not repeat questions.' : ''}`
+      : `Write ${size} multiple-choice questions, numbered Q1 to Q${to}.`;
+    const text = `${head}
+
+Request: ${request}${o.exclude.trim() ? `\nDo not include: ${o.exclude.trim()}` : ''}${examLine(examPrompt)}
+Difficulty: ${DIFFICULTY[o.difficulty]}
+
+${rulesBlock(o)}${i === 0 ? '\n\nStart the code block with a line "Title: {a short title for this set}".' : ''}`;
+    const part = { part: i + 1, of: sizes.length, from, to, text };
+    from = to + 1;
+    return part;
+  });
+}
+
+/** Prompts for a full mock paper: each subject in parts of at most PART_SIZE, numbered across the whole paper. */
+export function buildMockParts(
+  exam: { promptName: string; name: string },
+  stream: { name: string; sections: { subject: string; count: number }[] },
+  o: Pick<PromptOptions, 'difficulty' | 'explanations' | 'options' | 'notation' | 'language' | 'exclude'>,
+): PromptPart[] {
+  const plan: { subject: string; size: number; subjectTotal: number; k: number; of: number }[] = [];
+  for (const s of stream.sections) {
+    const sizes = splitCount(s.count);
+    sizes.forEach((size, k) => plan.push({ subject: s.subject, size, subjectTotal: s.count, k: k + 1, of: sizes.length }));
+  }
+  const total = plan.reduce((n, p) => n + p.size, 0);
+  let from = 1;
+  return plan.map((p, i) => {
+    const to = from + p.size - 1;
+    const text = `This is part ${i + 1} of ${plan.length} of a full ${total}-question mock paper in the style of the ${exam.promptName}${stream.sections.length > 1 ? ` (${stream.name})` : ''}.
+Write ${p.size} ${p.subject} questions, numbered Q${from} to Q${to}.${p.of > 1 ? ` This is ${p.subject} part ${p.k} of ${p.of} (${p.subjectTotal} ${p.subject} questions in total); cover different sub-topics from the other ${p.subject} parts in this chat and do not repeat questions.` : ` Spread them across the whole ${p.subject} syllabus of this test.`}${o.exclude.trim() ? `\nDo not include: ${o.exclude.trim()}` : ''}
+Difficulty: ${DIFFICULTY[o.difficulty === 'mixed' ? 'exam' : o.difficulty]}
+
+${rulesBlock(o)}
+
+Start the code block with a line "Section: ${p.subject}".`;
+    const part = { part: i + 1, of: plan.length, from, to, subject: p.subject, text };
+    from = to + 1;
+    return part;
+  });
+}
+
+/** Links that open a new chat with the prompt filled in. Only for sites that support a prompt in the link. */
+export const openInChatGPT = (text: string) => `https://chatgpt.com/?q=${encodeURIComponent(text)}`;
+export const openInClaude = (text: string) => `https://claude.ai/new?q=${encodeURIComponent(text)}`;
+
+/** "Ask AI to double-check answers": AI answer keys are often wrong; this catches it before the test. */
+export function doubleCheckPrompt(questions: Question[]): string {
+  return `Here are multiple-choice questions with answer keys. Check every answer carefully, solving each question yourself.
+
+Reply with ONLY the questions that have a problem: a wrong answer, more than one correct option, no correct option, or a mistake in the question. Resend each of those questions in full, keeping its number, with the corrected "Answer:" line and an "Explanation:" line saying what was wrong.
+
+Format: plain text only, inside one code block, the same layout as below. If every answer is correct, reply only: All answers are correct.
+
+${questions.map(q => questionAsText(q)).join('\n\n')}`;
 }
 
 /** "Copy issue for AI" on the import screen. */

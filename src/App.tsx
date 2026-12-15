@@ -4,6 +4,7 @@ import { loadAppearance } from './lib/appearance';
 import { requestPersistentStorage } from './lib/db';
 import { loadMath } from './lib/rich';
 import { installErrorLogging, logError, problemReport } from './lib/report';
+import { Ask } from './pages/Ask';
 import { Home } from './pages/Home';
 import { Import } from './pages/Import';
 import { Result } from './pages/Result';
@@ -69,6 +70,7 @@ export function App() {
   else if (page === 'take' && id) view = <Take key={id} id={id} />;
   else if (page === 'result' && id) view = <Result key={id} id={id} />;
   else if (page === 'settings') view = <Settings />;
+  else if (page === 'ask') view = <Ask />;
   else view = <Home />;
 
   return (

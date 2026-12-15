@@ -24,6 +24,14 @@ Every choice is remembered as the user's preference. Named **presets** ("ECAT Ma
 
 **Why explanations default to Off:** fewer tokens means fewer AI mistakes and fewer cut-off replies. The **Copy errors** button on the results page asks the AI to explain only the questions the user got wrong.
 
+## Full mock papers
+
+The **Full mock paper** tab builds a whole paper from an exam blueprint (`src/lib/exams.ts`: NUST NET's 5 streams, ECAT, MDCAT, FAST, GIKI, PIEAS). Each subject is split into parts of at most 25, numbered across the paper (Q1–Q200), and each part asks the AI to start with `Section: {subject}` so the paper imports with its sections. The paper gets the exam's title and time limit. Blueprints come from public guides and are re-checked against official sites before launch.
+
+## Double-check answers
+
+AI answer keys are sometimes wrong. **Ask AI to double-check answers** (import and start screens) asks the AI to solve every question again and resend only the wrong ones, keeping their numbers. Pasting that reply into **Got corrections back?** on the start screen updates those questions (matched by number, or by text/options if the AI renumbered).
+
 ## Splitting large requests
 
 Free AIs often stop around 25–30 questions. Above **25**, the builder makes several prompts ("Part 1 of 2: questions 1–25", "Part 2 of 2: questions 26–50") with the same settings, and Part 2 is told not to repeat Part 1's sub-topics. The user pastes each reply into **Add to quiz**, which joins them into one test.

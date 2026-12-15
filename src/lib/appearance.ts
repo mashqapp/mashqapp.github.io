@@ -37,8 +37,11 @@ function readMirror(): Partial<Appearance> | null {
  * the database up to date; fall back to the database (e.g. after an import, or if localStorage was cleared).
  */
 export async function loadAppearance(): Promise<Appearance> {
-  const mirror = readMirror();
-  const a = { ...DEFAULT_APPEARANCE, ...(mirror ?? (await getSetting<Partial<Appearance>>('appearance', {}))) };
+  let mirror = readMirror();
+  const stored = mirror ? null : await getSetting<Partial<Appearance>>('appearance', {});
+  // The user may have changed a setting while the database was being read: their change wins.
+  mirror ??= readMirror();
+  const a = { ...DEFAULT_APPEARANCE, ...(mirror ?? stored ?? {}) };
   applyAppearance(a);
   if (mirror) await setSetting('appearance', a);
   else

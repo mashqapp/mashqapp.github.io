@@ -1030,3 +1030,93 @@ button.option:hover {
   font-size: 0.9em;
   color: var(--muted);
 }
+
+/* prompt builder */
+textarea.request {
+  resize: vertical;
+  min-height: 64px;
+}
+.seg-help {
+  margin: 6px 2px 0;
+}
+.count-input {
+  margin-top: 8px;
+  max-width: 140px;
+}
+details.more {
+  margin: 4px 0 8px;
+}
+details.more > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+details.more[open] > summary {
+  margin-bottom: 10px;
+}
+.row.two {
+  align-items: start;
+}
+.row.two > .field {
+  flex: 1 1 200px;
+}
+.blueprint {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 4px 0 10px;
+  font-variant-numeric: tabular-nums;
+}
+.blueprint th,
+.blueprint td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+}
+.blueprint th:last-child,
+.blueprint td:last-child {
+  text-align: right;
+  width: 6rem;
+}
+.blueprint th {
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.blueprint tfoot td {
+  font-weight: 700;
+  border-bottom: 0;
+}
+.parts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 10px;
+  display: grid;
+  gap: 10px;
+}
+.part {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--paper);
+}
+.parts .part:only-child {
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.part.done {
+  border-color: var(--good);
+}
+.part-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-bottom: 8px;
+}
+textarea.paste.short {
+  min-height: 120px;
+}

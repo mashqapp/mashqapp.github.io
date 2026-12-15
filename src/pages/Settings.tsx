@@ -8,8 +8,13 @@ export function Settings() {
   const [a, setA] = useState<Appearance>(DEFAULT_APPEARANCE);
   const [persisted, setPersisted] = useState<boolean | null>(null);
 
+  const [ready, setReady] = useState(false);
+
   useEffect(() => {
-    loadAppearance().then(setA);
+    loadAppearance().then(v => {
+      setA(v);
+      setReady(true);
+    });
     navigator.storage?.persisted?.().then(setPersisted, () => setPersisted(false));
   }, []);
 
@@ -27,6 +32,8 @@ export function Settings() {
     ['dark', t.settings.themeDark],
   ];
   const sizes: Size[] = ['s', 'm', 'l', 'xl'];
+
+  if (!ready) return <Header />;
 
   return (
     <>

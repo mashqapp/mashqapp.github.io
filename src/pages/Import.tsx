@@ -2,18 +2,21 @@ import { useMemo, useState } from 'preact/hooks';
 import { t } from '../strings';
 import { contentId, db } from '../lib/db';
 import { parseQuestions } from '../lib/parse';
-import { fixIssuesPrompt } from '../lib/prompts';
+import { clearPending, getPendingMeta, getPendingText } from '../lib/pending';
+import { doubleCheckPrompt, fixIssuesPrompt } from '../lib/prompts';
 import type { Issue, Quiz } from '../lib/types';
 import { copyWithToast, go, Header, Rich, toast } from '../ui';
-import { PENDING_KEY } from './Home';
 
 const ICON = { block: '⛔', major: '⚠️', minor: 'ℹ️' } as const;
 const L = (i: number) => 'ABCDEF'[i];
 
 export function Import() {
-  const text = sessionStorage.getItem(PENDING_KEY) ?? '';
-  const result = useMemo(() => parseQuestions(text), [text]);
-  const [title, setTitle] = useState(result.quiz.title);
+  const text = getPendingText();
+  const meta = useMemo(getPendingMeta, [text]);
+  const result = useMemo(() => parseQuestions(text, { expected: meta.expected }), [text]);
+  // A title from the builder (e.g. a mock paper) beats one guessed from Q1.
+  const guessed = result.repairs.some(r => r.code === 'title-from-q1');
+  const [title, setTitle] = useState(meta.title && (guessed || !result.quiz.title) ? meta.title : result.quiz.title);
   const [showMinor, setShowMinor] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [showAns, setShowAns] = useState(false);
@@ -33,10 +36,20 @@ export function Import() {
     if (existing) {
       toast(t.import.alreadyHave);
     } else {
-      const quiz: Quiz = { ...result.quiz, title: name, id, source: result.quiz.source ?? 'ai', created: now, updated: now };
+      const quiz: Quiz = {
+        ...result.quiz,
+        title: name,
+        id,
+        source: result.quiz.source ?? 'ai',
+        ...(meta.time_limit && !result.quiz.time_limit ? { time_limit: meta.time_limit } : {}),
+        ...(meta.exam && !result.quiz.exam ? { exam: meta.exam } : {}),
+        ...(meta.subject && !result.quiz.subject ? { subject: meta.subject } : {}),
+        created: now,
+        updated: now,
+      };
       await db.quizzes.add(quiz);
     }
-    sessionStorage.removeItem(PENDING_KEY);
+    clearPending();
     go('quiz', id);
   };
 
@@ -124,6 +137,15 @@ export function Import() {
                 <button class="btn primary big" onClick={save}>
                   {t.import.continue}
                 </button>
+                {graded > 0 && (
+                  <button
+                    class="btn ghost"
+                    title={t.doubleCheck.help}
+                    onClick={() => copyWithToast(doubleCheckPrompt(qs.filter(q => q.answer !== null)), t.doubleCheck.copied)}
+                  >
+                    {t.doubleCheck.button}
+                  </button>
+                )}
               </div>
             </section>
 

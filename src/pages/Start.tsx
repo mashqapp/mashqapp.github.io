@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import { t } from '../strings';
 import { db, getSetting, newId, nextAttemptNumber, setSetting } from '../lib/db';
+import { applyCorrections } from '../lib/corrections';
+import { doubleCheckPrompt } from '../lib/prompts';
 import type { Attempt, Quiz } from '../lib/types';
-import { fmtTime, go, Header } from '../ui';
+import { copyWithToast, fmtTime, go, Header, toast } from '../ui';
 
 type TimerChoice = 'per60' | 'per30' | 'per90' | 'none';
 interface StartPrefs {
@@ -25,6 +27,7 @@ export function Start({ id }: { id: string }) {
   const [quiz, setQuiz] = useState<Quiz | null | undefined>(undefined);
   const [prefs, setPrefs] = useState<StartPrefs>(DEFAULT_PREFS);
   const [active, setActive] = useState<Attempt | undefined>();
+  const [fixes, setFixes] = useState('');
 
   useEffect(() => {
     (async () => {
@@ -134,6 +137,35 @@ export function Start({ id }: { id: string }) {
             {active ? t.start.startNew : t.start.start}
           </button>
         </section>
+
+        {quiz.questions.some(q => q.answer !== null) && (
+          <section class="card">
+            <h2>{t.doubleCheck.button}</h2>
+            <p class="muted small">{t.doubleCheck.help}</p>
+            <button class="btn" onClick={() => copyWithToast(doubleCheckPrompt(quiz.questions.filter(q => q.answer !== null)), t.doubleCheck.copied)}>
+              {t.doubleCheck.button}
+            </button>
+            <details class="more">
+              <summary>{t.doubleCheck.applyTitle}</summary>
+              <p class="muted small">{t.doubleCheck.applyHelp}</p>
+              <textarea class="paste short" value={fixes} onInput={e => setFixes((e.target as HTMLTextAreaElement).value)} spellcheck={false} aria-label={t.doubleCheck.applyTitle} />
+              <button
+                class="btn primary"
+                onClick={async () => {
+                  const r = applyCorrections(quiz, fixes);
+                  if (r.kind === 'all-correct') return toast(t.doubleCheck.allCorrect);
+                  if (r.kind === 'none') return toast(t.doubleCheck.nothingApplied);
+                  await db.quizzes.put(r.quiz);
+                  setQuiz(r.quiz);
+                  setFixes('');
+                  toast(t.doubleCheck.applied(r.numbers));
+                }}
+              >
+                {t.doubleCheck.apply}
+              </button>
+            </details>
+          </section>
+        )}
       </main>
     </>
   );

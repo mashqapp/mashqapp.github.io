@@ -43,7 +43,7 @@
 - **Must:** Settings page: theme (System / Light / Dark), text size, reset placeholder.
 - **Nice:** load KaTeX only when a quiz has maths.
 
-### Wed 16 Dec · Full prompt builder
+### Wed 16 Dec · Full prompt builder ✅
 - **Must:** every toggle in [PROMPT.md](PROMPT.md) (count, difficulty, exam style, explanations, options, notation, language) + exclude textbox; choices remembered.
 - **Must:** requests over 25 split into "Part 1 of N"; **Open in ChatGPT / Claude** buttons.
 - **Must:** **Full-mock builder**: pick an exam blueprint (e.g. NUST NET Engineering = 200 MCQs: Maths 50%, Physics 30%, English 20%) and get the part-by-part prompts for the whole paper, each part tagged with its subject.
