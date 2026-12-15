@@ -28,8 +28,8 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+/* Dark theme: forced with data-theme="dark", or by the device when the theme is "system". */
+:root[data-theme='dark'] {
     --ink: #f5f5f4;
     --muted: #a8a29e;
     --paper: #121212;
@@ -47,6 +47,42 @@
     --focus: #60a5fa;
     --shadow: none;
   }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --ink: #f5f5f4;
+    --muted: #a8a29e;
+    --paper: #121212;
+    --card: #1c1c1c;
+    --line: #2e2e2e;
+    --accent: #4ade80;
+    --accent-ink: #052e16;
+    --accent-soft: #14301f;
+    --good: #4ade80;
+    --good-soft: #14301f;
+    --bad: #f87171;
+    --bad-soft: #3a1717;
+    --warn: #fbbf24;
+    --warn-soft: #3a2a0a;
+    --focus: #60a5fa;
+    --shadow: none;
+    }
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Text size (Settings). Everything is in rem, so this scales the whole app. */
+:root[data-size='s'] {
+  font-size: 14px;
+}
+:root[data-size='l'] {
+  font-size: 18px;
+}
+:root[data-size='xl'] {
+  font-size: 20px;
 }
 
 * {
@@ -913,11 +949,84 @@ button.option:hover {
   }
 }
 @media (min-width: 1800px) {
-  :root {
+  :root:not([data-size]) {
     font-size: 18px;
   }
   .page,
   .topbar-in {
     max-width: 900px;
   }
+}
+
+/* settings */
+.segmented {
+  border: 0;
+  padding: 0;
+  margin: 0 0 16px;
+}
+.segmented legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.seg label {
+  flex: 1 1 auto;
+  text-align: center;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 6px 12px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.seg label.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.seg input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.seg label:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.settings-preview {
+  padding: 12px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.version {
+  margin-top: 14px;
+}
+
+/* Urdu / Arabic text in questions */
+.ur {
+  font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
+  line-height: 2.1;
+  text-align: start;
+}
+.ur .katex {
+  font-family: KaTeX_Main, 'Times New Roman', serif;
+  line-height: 1.2;
+}
+.option .opt-text.ur {
+  padding-block: 2px;
+}
+
+/* Maths shown as plain text for a moment while the maths renderer loads */
+.tex-pending {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+  color: var(--muted);
 }

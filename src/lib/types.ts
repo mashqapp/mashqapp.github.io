@@ -43,7 +43,15 @@ export interface Issue {
   code: string;
   /** Question number (1-based) this is about, if any. */
   n?: number;
+  /** Values for the UI message (see strings). */
+  p?: Record<string, string | number>;
+  /** English message, used in prompts written for the AI. */
   msg: string;
+}
+
+export interface Repair {
+  code: string;
+  n?: number;
 }
 
 export interface ParseResult {
@@ -51,7 +59,7 @@ export interface ParseResult {
   quiz: Omit<Quiz, 'id' | 'created' | 'updated'>;
   issues: Issue[];
   /** Things fixed silently, for the curious. */
-  repairs: string[];
+  repairs: Repair[];
 }
 
 export interface AnswerRecord {

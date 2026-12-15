@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { t } from '../strings';
 import { db, deleteQuiz } from '../lib/db';
 import { buildPrompt } from '../lib/prompts';
 import type { Attempt, Quiz } from '../lib/types';
@@ -46,7 +47,7 @@ export function Home() {
 
   const submit = (value = text) => {
     if (!value.trim()) {
-      toast('Paste your questions first');
+      toast(t.home.pasteFirst);
       return;
     }
     sessionStorage.setItem(PENDING_KEY, value);
@@ -58,8 +59,8 @@ export function Home() {
       <Header />
       <main class="page">
         <section class="card hero">
-          <h1>Paste your AI's questions</h1>
-          <p class="muted">Copy the MCQs from ChatGPT, Claude, Gemini or any AI and paste them here. Small mistakes are fixed for you.</p>
+          <h1>{t.home.pasteTitle}</h1>
+          <p class="muted">{t.home.pasteHelp}</p>
           <textarea
             class="paste"
             value={text}
@@ -68,30 +69,30 @@ export function Home() {
               setText(v);
               sessionStorage.setItem(PENDING_KEY, v);
             }}
-            placeholder={'Q1. What is $i^2$?\nA) 1\nB) -1\nC) i\nD) 0\nAnswer: B'}
+            placeholder={t.home.pastePlaceholder}
             spellcheck={false}
-            aria-label="Paste questions"
+            aria-label={t.home.pasteAria}
           />
           <div class="row wrap">
             <button class="btn primary big" onClick={() => submit()}>
-              Read questions
+              {t.home.read}
             </button>
             <button class="btn ghost" onClick={() => submit(SAMPLE)}>
-              Try a sample
+              {t.home.sample}
             </button>
           </div>
         </section>
 
         <section class="card">
-          <h2>Need questions? Ask any AI</h2>
-          <p class="muted">Describe what you want. Mashq writes a prompt that AIs follow without mistakes.</p>
+          <h2>{t.home.askTitle}</h2>
+          <p class="muted">{t.home.askHelp}</p>
           <label class="field">
-            <span>What do you want?</span>
-            <input value={req} onInput={e => setReq((e.target as HTMLInputElement).value)} placeholder="e.g. Complex numbers for ECAT, exam level" />
+            <span>{t.home.askWhat}</span>
+            <input value={req} onInput={e => setReq((e.target as HTMLInputElement).value)} placeholder={t.home.askPlaceholder} />
           </label>
           <div class="row wrap">
             <label class="field inline">
-              <span>Questions</span>
+              <span>{t.home.askCount}</span>
               <select value={count} onChange={e => setCount(+(e.target as HTMLSelectElement).value)}>
                 {[10, 20, 25].map(n => (
                   <option value={n}>{n}</option>
@@ -99,22 +100,22 @@ export function Home() {
               </select>
             </label>
             <label class="field inline">
-              <span>Explanations</span>
+              <span>{t.home.askExplanations}</span>
               <select value={expl} onChange={e => setExpl((e.target as HTMLSelectElement).value as 'off' | 'line')}>
-                <option value="off">Off (fewer AI mistakes)</option>
-                <option value="line">One line each</option>
+                <option value="off">{t.home.explOff}</option>
+                <option value="line">{t.home.explLine}</option>
               </select>
             </label>
           </div>
-          <button class="btn" onClick={() => copyWithToast(buildPrompt({ request: req, count, explanations: expl }), 'Prompt copied')}>
-            Copy prompt
+          <button class="btn" onClick={() => copyWithToast(buildPrompt({ request: req, count, explanations: expl }), t.home.promptCopied)}>
+            {t.home.copyPrompt}
           </button>
         </section>
 
         <section>
-          <h2 class="section-h">Your quizzes</h2>
+          <h2 class="section-h">{t.home.libraryTitle}</h2>
           {rows === null ? null : rows.length === 0 ? (
-            <p class="muted empty">Nothing yet. Paste some questions above, or try the sample.</p>
+            <p class="muted empty">{t.home.libraryEmpty}</p>
           ) : (
             <ul class="library">
               {rows.map(r => (
@@ -122,9 +123,9 @@ export function Home() {
                   <div class="lib-main">
                     <h3>{r.quiz.title}</h3>
                     <p class="muted small">
-                      {r.quiz.questions.length} questions
-                      {r.last ? ` · last ${r.last.score}/${r.last.graded}` : ''}
-                      {r.best && r.attempts.filter(a => a.status === 'done').length > 1 ? ` · best ${r.best.score}/${r.best.graded}` : ''}
+                      {t.common.questions(r.quiz.questions.length)}
+                      {r.last ? ` · ${t.home.last(r.last.score!, r.last.graded!)}` : ''}
+                      {r.best && r.attempts.filter(a => a.status === 'done').length > 1 ? ` · ${t.home.best(r.best.score!, r.best.graded!)}` : ''}
                       {' · '}
                       {fmtDate(r.quiz.updated)}
                     </p>
@@ -132,19 +133,19 @@ export function Home() {
                   <div class="row lib-actions">
                     {r.active ? (
                       <button class="btn primary" onClick={() => go('take', r.active!.id)}>
-                        Resume
+                        {t.home.resume}
                       </button>
                     ) : (
                       <button class="btn primary" onClick={() => go('quiz', r.quiz.id)}>
-                        Start
+                        {t.home.start}
                       </button>
                     )}
                     {r.last && (
                       <button class="btn ghost" onClick={() => go('result', r.last!.id)}>
-                        Results
+                        {t.home.results}
                       </button>
                     )}
-                    <button class="btn ghost icon" aria-label={`Delete ${r.quiz.title}`} title="Delete" onClick={() => setDel(r.quiz)}>
+                    <button class="btn ghost icon" aria-label={t.home.deleteAria(r.quiz.title)} title={t.common.delete} onClick={() => setDel(r.quiz)}>
                       ✕
                     </button>
                   </div>
@@ -156,19 +157,19 @@ export function Home() {
       </main>
       <Dialog
         open={!!del}
-        title="Delete this quiz?"
-        confirm="Delete"
+        title={t.home.deleteTitle}
+        confirm={t.common.delete}
         danger
         onCancel={() => setDel(null)}
         onConfirm={async () => {
           if (del) await deleteQuiz(del.id);
           setDel(null);
-          toast('Deleted');
+          toast(t.common.deleted);
           load();
         }}
       >
         <p>
-          <b>{del?.title}</b> and all its results will be removed from this device. This can't be undone.
+          <b>{del?.title}</b> {t.home.deleteBody}
         </p>
       </Dialog>
     </>

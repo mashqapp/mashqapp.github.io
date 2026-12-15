@@ -39,8 +39,8 @@ ${FORMAT_RULES}${opts.explanations === 'line' ? '\nAfter the Answer line, add "E
 
 /** "Copy issue for AI" on the import screen. */
 export function fixIssuesPrompt(issues: Issue[], questions: Question[], pasted: string): string {
-  const cut = issues.find(i => i.code === 'cut-off');
-  const affected = [...new Set(issues.filter(i => i.n && i.level !== 'minor' && i.code !== 'cut-off').map(i => i.n!))];
+  const cut = issues.find(i => i.code === 'cut-off' || i.code === 'cut-off-answer');
+  const affected = [...new Set(issues.filter(i => i.n && i.level !== 'minor' && i.code !== 'cut-off' && i.code !== 'cut-off-answer').map(i => i.n!))];
   const parts: string[] = [];
 
   if (issues.some(i => i.level === 'block')) {

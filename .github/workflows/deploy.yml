@@ -24,6 +24,17 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Unit + data-migration tests. A failure stops the deploy.
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      # Full flow in a real browser at 320 / 768 / 1440 px. A failure stops the deploy.
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -1,7 +1,7 @@
 // Lenient importer for AI-written MCQs. See docs/FORMAT.md.
 // Repairs what is safe, reports the rest; blocks only when nothing could be read.
 import { jsonrepair } from 'jsonrepair';
-import type { Issue, ParseResult, Question } from './types';
+import type { Issue, ParseResult, Question, Repair } from './types';
 
 const LETTERS = 'ABCDEF';
 
@@ -85,7 +85,7 @@ function splitInlineOptions(rest: string): string[] {
   return rest.split(/\s{1,}(?=\(?[B-F]\s*[.)]\s)/);
 }
 
-function parsePlain(text: string, issues: Issue[], repairs: string[]) {
+function parsePlain(text: string, issues: Issue[], repairs: Repair[]) {
   const lines = stripFences(text).replace(/\r\n?/g, '\n').split('\n');
   let title: string | undefined;
   let section: string | undefined;
@@ -224,7 +224,7 @@ function parsePlain(text: string, issues: Issue[], repairs: string[]) {
   push();
 
   const keyUsed = Object.keys(key).length > 0;
-  if (keyUsed) repairs.push('Read answers from an answer key at the end.');
+  if (keyUsed) repairs.push({ code: 'answer-key' });
 
   const questions: Question[] = drafts.map((d, i) => {
     const options = d.options.map(o => o.trim());
@@ -233,13 +233,13 @@ function parsePlain(text: string, issues: Issue[], repairs: string[]) {
     if (rawAns !== undefined) {
       const r = resolveAnswer(rawAns, options);
       if (r === -1) {
-        issues.push({ level: 'major', code: 'answer-not-option', n: i + 1, msg: `Answer is "${rawAns}" but there ${options.length === 1 ? 'is only 1 option' : `are only ${options.length} options`}.` });
+        issues.push({ level: 'major', code: 'answer-not-option', n: i + 1, p: { answer: rawAns, count: options.length }, msg: `Answer is "${rawAns}" but there ${options.length === 1 ? 'is only 1 option' : `are only ${options.length} options`}.` });
       } else if (r === null) {
-        issues.push({ level: 'major', code: 'answer-unreadable', n: i + 1, msg: `Couldn't read the answer "${rawAns}".` });
+        issues.push({ level: 'major', code: 'answer-unreadable', n: i + 1, p: { answer: rawAns }, msg: `Couldn't read the answer "${rawAns}".` });
       } else answer = r;
     } else if (d.marked !== undefined) {
       answer = d.marked;
-      repairs.push(`Q${i + 1}: took the answer from the option marked as correct.`);
+      repairs.push({ code: 'marked-answer', n: i + 1 });
     }
     return {
       n: i + 1,
@@ -364,22 +364,22 @@ function readOptions(o: Record<string, unknown>): { options: string[]; correctFr
   return { options: [] };
 }
 
-function parseJson(text: string, issues: Issue[], repairs: string[]) {
+function parseJson(text: string, issues: Issue[], repairs: Repair[]) {
   let body = stripFences(text).trim();
   const start = body.search(/[[{]/);
   if (start > 0) {
-    repairs.push('Ignored text before the JSON.');
+    repairs.push({ code: 'text-before-json' });
     body = body.slice(start);
   }
   const lastObj = Math.max(body.lastIndexOf('}'), body.lastIndexOf(']'));
   if (lastObj >= 0 && lastObj < body.length - 1) {
-    if (body.slice(lastObj + 1).trim()) repairs.push('Ignored text after the JSON.');
+    if (body.slice(lastObj + 1).trim()) repairs.push({ code: 'text-after-json' });
     body = body.slice(0, lastObj + 1);
   }
   body = body.replace(/[“”]/g, '"');
 
   const esc = escapeLatexBackslashes(body);
-  if (esc.changed) repairs.push('Doubled single backslashes in LaTeX.');
+  if (esc.changed) repairs.push({ code: 'latex-backslashes' });
 
   let data: unknown;
   try {
@@ -387,7 +387,7 @@ function parseJson(text: string, issues: Issue[], repairs: string[]) {
   } catch {
     try {
       data = JSON.parse(jsonrepair(esc.text));
-      repairs.push('Repaired broken JSON (missing commas, quotes or brackets).');
+      repairs.push({ code: 'json-repaired' });
     } catch {
       return null;
     }
@@ -427,8 +427,8 @@ function parseJson(text: string, issues: Issue[], repairs: string[]) {
       else if (rawAns !== undefined && rawAns !== null && rawAns !== '') {
         // A number in JSON is usually a 0-based index; a numeric string is usually 1-based.
         const r = resolveAnswer(rawAns, options);
-        if (r === -1) issues.push({ level: 'major', code: 'answer-not-option', n: i + 1, msg: `Answer is "${String(rawAns)}" but there are only ${options.length} options.` });
-        else if (r === null) issues.push({ level: 'major', code: 'answer-unreadable', n: i + 1, msg: `Couldn't read the answer "${String(rawAns)}".` });
+        if (r === -1) issues.push({ level: 'major', code: 'answer-not-option', n: i + 1, p: { answer: String(rawAns), count: options.length }, msg: `Answer is "${String(rawAns)}" but there are only ${options.length} options.` });
+        else if (r === null) issues.push({ level: 'major', code: 'answer-unreadable', n: i + 1, p: { answer: String(rawAns) }, msg: `Couldn't read the answer "${String(rawAns)}".` });
         else answer = r;
       }
       const extra: Record<string, unknown> = {};
@@ -484,27 +484,27 @@ function check(questions: Question[], issues: Issue[], expected?: number) {
       const last = i === questions.length - 1;
       issues.push(
         last
-          ? { level: 'major', code: 'cut-off', n, msg: `The last question looks cut off (${q.options.length} option${q.options.length === 1 ? '' : 's'}). The AI may have stopped mid-reply.` }
-          : { level: 'major', code: 'few-options', n, msg: `Only ${q.options.length} option${q.options.length === 1 ? '' : 's'}. It can't be answered.` },
+          ? { level: 'major', code: 'cut-off', n, p: { count: q.options.length }, msg: `The last question looks cut off (${q.options.length} option${q.options.length === 1 ? '' : 's'}). The AI may have stopped mid-reply.` }
+          : { level: 'major', code: 'few-options', n, p: { count: q.options.length }, msg: `Only ${q.options.length} option${q.options.length === 1 ? '' : 's'}. It can't be answered.` },
       );
     }
     if (q.answer === null && q.options.length >= 2 && !issues.some(x => x.n === n && x.code.startsWith('answer'))) {
       const last = i === questions.length - 1 && questions.length > 1;
       issues.push(
         last && questions.slice(0, -1).every(x => x.answer !== null)
-          ? { level: 'major', code: 'cut-off', n, msg: 'The last question has no answer. The AI may have stopped mid-reply.' }
+          ? { level: 'major', code: 'cut-off-answer', n, msg: 'The last question has no answer. The AI may have stopped mid-reply.' }
           : { level: 'major', code: 'no-answer', n, msg: 'No answer given. This question will not be scored.' },
       );
     }
     if (q.answer !== null) answeredCount++;
     const key = norm(q.q);
-    if (key && seen.has(key)) issues.push({ level: 'minor', code: 'duplicate', n, msg: `Same question as Q${seen.get(key)}.` });
+    if (key && seen.has(key)) issues.push({ level: 'minor', code: 'duplicate', n, p: { of: seen.get(key)! }, msg: `Same question as Q${seen.get(key)}.` });
     else if (key) seen.set(key, n);
     const optSeen = new Set<string>();
     for (const o of q.options) {
       const k = norm(o);
       if (k && optSeen.has(k)) {
-        issues.push({ level: 'minor', code: 'dup-option', n, msg: `Two options are the same ("${o.slice(0, 40)}").` });
+        issues.push({ level: 'minor', code: 'dup-option', n, p: { option: o.slice(0, 40) }, msg: `Two options are the same ("${o.slice(0, 40)}").` });
         break;
       }
       optSeen.add(k);
@@ -517,7 +517,7 @@ function check(questions: Question[], issues: Issue[], expected?: number) {
     issues.unshift({ level: 'major', code: 'no-answers-at-all', msg: 'No answers were found, so nothing can be scored. You can still take it as practice, or ask the AI to resend with answers.' });
   }
   if (expected && questions.length < expected) {
-    issues.push({ level: 'major', code: 'fewer-than-asked', msg: `Found ${questions.length} of the ${expected} questions asked for.` });
+    issues.push({ level: 'major', code: 'fewer-than-asked', p: { found: questions.length, expected }, msg: `Found ${questions.length} of the ${expected} questions asked for.` });
   }
 }
 
@@ -533,7 +533,7 @@ export function looksLikeJson(text: string): boolean {
 
 export function parseQuestions(text: string, opts: { expected?: number } = {}): ParseResult {
   const issues: Issue[] = [];
-  const repairs: string[] = [];
+  const repairs: Repair[] = [];
   const clean = text.replace(/^﻿/, '').replace(/ /g, ' ');
 
   let format: 'text' | 'json' = 'text';
@@ -557,13 +557,14 @@ export function parseQuestions(text: string, opts: { expected?: number } = {}): 
     title = p.title;
     questions = p.questions;
     // A JSON-looking paste that only parsed as text: say so.
-    if (looksLikeJson(clean) && questions.length) repairs.push("The JSON couldn't be read, so it was read as plain text.");
+    if (looksLikeJson(clean) && questions.length) repairs.push({ code: 'json-as-text' });
   }
 
   if (!questions.length) {
     issues.push({
       level: 'block',
       code: 'nothing',
+      ...(clean.trim() ? {} : { p: { empty: 1 } }),
       msg: clean.trim()
         ? "No questions found. Each question needs a number (Q1. or 1.) and options (A) B) C) D)) on their own lines."
         : 'Paste some questions first.',
@@ -575,7 +576,7 @@ export function parseQuestions(text: string, opts: { expected?: number } = {}): 
   if (!title) {
     const first = questions[0]?.q.replace(/\$[^$]*\$/g, '…').replace(/\s+/g, ' ').trim();
     title = first ? (first.length > 48 ? first.slice(0, 45).trimEnd() + '…' : first) : 'Untitled quiz';
-    if (questions.length) repairs.push('No title given; used the start of Q1 (you can rename it).');
+    if (questions.length) repairs.push({ code: 'title-from-q1' });
   }
 
   const order = { block: 0, major: 1, minor: 2 } as const;

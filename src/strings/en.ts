@@ -1,0 +1,227 @@
+// Every piece of interface text lives here. The Urdu interface will be a copy of this file, translated.
+// Prompts written FOR the AI (src/lib/prompts.ts) stay in English on purpose: AIs follow English instructions best.
+import type { Issue, Repair } from '../lib/types';
+
+const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
+const L = (i: number) => 'ABCDEF'[i] ?? '?';
+
+export const en = {
+  appName: 'Mashq',
+  common: {
+    home: 'Home',
+    homeAria: 'Mashq home',
+    back: 'Back',
+    backToPaste: '← Back to paste',
+    backToQuizzes: '← Your quizzes',
+    cancel: 'Cancel',
+    delete: 'Delete',
+    deleted: 'Deleted',
+    copied: 'Copied — paste it into your AI',
+    copyFailed: "Couldn't copy. Select the text and copy it yourself.",
+    questionShort: (n: number) => `Q${n}`,
+    questions: (n: number) => `${n} ${plural(n, 'question', 'questions')}`,
+    settings: 'Settings',
+    today: 'Today',
+  },
+  home: {
+    pasteTitle: "Paste your AI's questions",
+    pasteHelp: 'Copy the MCQs from ChatGPT, Claude, Gemini or any AI and paste them here. Small mistakes are fixed for you.',
+    pasteAria: 'Paste questions',
+    pastePlaceholder: 'Q1. What is $i^2$?\nA) 1\nB) -1\nC) i\nD) 0\nAnswer: B',
+    pasteFirst: 'Paste your questions first',
+    read: 'Read questions',
+    sample: 'Try a sample',
+    askTitle: 'Need questions? Ask any AI',
+    askHelp: 'Describe what you want. Mashq writes a prompt that AIs follow without mistakes.',
+    askWhat: 'What do you want?',
+    askPlaceholder: 'e.g. Complex numbers for ECAT, exam level',
+    askCount: 'Questions',
+    askExplanations: 'Explanations',
+    explOff: 'Off (fewer AI mistakes)',
+    explLine: 'One line each',
+    copyPrompt: 'Copy prompt',
+    promptCopied: 'Prompt copied — paste it into your AI',
+    libraryTitle: 'Your quizzes',
+    libraryEmpty: 'Nothing yet. Paste some questions above, or try the sample.',
+    last: (s: number, g: number) => `last ${s}/${g}`,
+    best: (s: number, g: number) => `best ${s}/${g}`,
+    start: 'Start',
+    resume: 'Resume',
+    results: 'Results',
+    deleteAria: (title: string) => `Delete ${title}`,
+    deleteTitle: 'Delete this quiz?',
+    deleteBody: 'and all its results will be removed from this device. This can’t be undone.',
+  },
+  import: {
+    nothingTitle: "Couldn't find any questions",
+    nothingHelp: 'Copy this message for your AI. It asks the AI to resend the questions in a format Mashq can read.',
+    copyIssue: 'Copy issue for AI',
+    issueCopied: 'Message copied — paste it into your AI',
+    title: 'Title',
+    statQuestions: 'questions',
+    statAnswered: 'with answers',
+    statProblems: (n: number) => plural(n, 'problem', 'problems'),
+    stillTake: 'You can still take the test. Questions without a usable answer aren’t scored.',
+    minorNotes: (n: number) => `${n} small ${plural(n, 'note', 'notes')}`,
+    fixedAuto: (n: number) => `Fixed automatically (${n})`,
+    alreadyHave: 'Already in your quizzes',
+    continue: 'Continue',
+    preview: 'Preview',
+    showAnswers: 'Show answers',
+    showAll: (n: number) => `Show all ${n}`,
+  },
+  issue(i: Issue): string {
+    const p = i.p ?? {};
+    switch (i.code) {
+      case 'nothing':
+        return p.empty ? 'Paste some questions first.' : 'No questions found. Each question needs a number (Q1. or 1.) and options (A) B) C) D)) on their own lines.';
+      case 'answer-not-option':
+        return `Answer is “${p.answer}” but there ${Number(p.count) === 1 ? 'is only 1 option' : `are only ${p.count} options`}.`;
+      case 'answer-unreadable':
+        return `Couldn’t read the answer “${p.answer}”.`;
+      case 'no-text':
+        return 'This question has no text.';
+      case 'cut-off':
+        return `The last question looks cut off (${p.count} ${plural(Number(p.count), 'option', 'options')}). The AI may have stopped mid-reply.`;
+      case 'cut-off-answer':
+        return 'The last question has no answer. The AI may have stopped mid-reply.';
+      case 'few-options':
+        return `Only ${p.count} ${plural(Number(p.count), 'option', 'options')}, so it can’t be answered.`;
+      case 'no-answer':
+        return 'No answer given. This question won’t be scored.';
+      case 'no-answers-at-all':
+        return 'No answers were found, so nothing can be scored. You can still take it as practice, or ask the AI to resend with answers.';
+      case 'fewer-than-asked':
+        return `Found ${p.found} of the ${p.expected} questions asked for.`;
+      case 'duplicate':
+        return `Same question as Q${p.of}.`;
+      case 'dup-option':
+        return `Two options are the same (“${p.option}”).`;
+      case 'empty-option':
+        return 'An option is empty.';
+      default:
+        return i.msg;
+    }
+  },
+  repair(r: Repair): string {
+    switch (r.code) {
+      case 'answer-key':
+        return 'Read answers from an answer key at the end.';
+      case 'marked-answer':
+        return `Q${r.n}: took the answer from the option marked as correct.`;
+      case 'text-before-json':
+        return 'Ignored text before the JSON.';
+      case 'text-after-json':
+        return 'Ignored text after the JSON.';
+      case 'latex-backslashes':
+        return 'Fixed single backslashes in maths (LaTeX).';
+      case 'json-repaired':
+        return 'Repaired broken JSON (missing commas, quotes or brackets).';
+      case 'json-as-text':
+        return 'The JSON couldn’t be read, so it was read as plain text.';
+      case 'title-from-q1':
+        return 'No title given, so the start of Q1 was used. You can rename it.';
+      default:
+        return r.code;
+    }
+  },
+  start: {
+    notHere: 'This quiz isn’t on this device.',
+    summary: (n: number, limit: string | null) => `${n} ${plural(n, 'question', 'questions')} · ${limit ? `${limit} total` : 'no time limit'}`,
+    unfinished: 'You have an unfinished attempt.',
+    resumeIt: 'Resume it',
+    mode: 'Mode',
+    test: 'Test',
+    testHelp: 'Answers shown after you submit',
+    practice: 'Practice',
+    practiceHelp: 'See right or wrong after each answer',
+    timer: 'Timer',
+    timerQuiz: (t: string) => `As set by the quiz (${t})`,
+    timer60: '1 minute per question (exam pace)',
+    timer30: '30 seconds per question (target pace)',
+    timer90: '1.5 minutes per question',
+    timerNone: 'No time limit',
+    shuffle: 'Shuffle question order',
+    start: 'Start',
+    startNew: 'Start a new attempt',
+  },
+  take: {
+    notHere: 'This attempt isn’t on this device.',
+    timeLeft: 'Time left',
+    timeSpent: 'Time spent',
+    submit: 'Submit',
+    submitCount: (a: number, t: number) => `Submit ${a}/${t}`,
+    modeLine: (practice: boolean, a: number, t: number) => `${practice ? 'Practice' : 'Test'} · ${a}/${t} answered`,
+    nextUnanswered: 'next unanswered',
+    allAnswered: 'All questions answered',
+    mark: '☆ Mark',
+    marked: '★ Marked',
+    markTitle: 'Mark for review',
+    questionAria: (n: number) => `Question ${n}`,
+    optionAria: (i: number, text: string) => `${L(i)}: ${text}`,
+    notScored: 'Not scored (no usable answer in the paste).',
+    correct: 'Correct',
+    answerIs: (i: number) => `Answer: ${L(i)}`,
+    timeUp: 'Time’s up — your answers were submitted',
+    unansweredTitle: (n: number) => `${n} unanswered`,
+    unansweredBody: 'Unanswered questions count as skipped.',
+    submitAnyway: 'Submit anyway',
+    keepGoing: 'Keep going',
+  },
+  result: {
+    notHere: 'These results aren’t on this device.',
+    percentAria: (p: number) => `${p} percent`,
+    meta: (practice: boolean, attempt: number, time: string, per: string | null) =>
+      `${practice ? 'Practice' : 'Test'} · attempt ${attempt} · ${time}${per ? ` · ${per} per answer` : ''}`,
+    correct: 'correct',
+    wrong: 'wrong',
+    skipped: 'skipped',
+    notScored: 'not scored',
+    learnTitle: 'Learn from your mistakes',
+    learnHelp: (similar: boolean) =>
+      `Copy your mistakes and paste them into your AI. It explains each one${similar ? ' and writes new practice questions you can paste back here' : ''}.`,
+    includeSkipped: 'Include skipped questions',
+    askSimilar: 'Ask for similar practice questions',
+    copyMistakes: (n: number) => `Copy ${n} ${plural(n, 'mistake', 'mistakes')} for AI`,
+    mistakesCopied: 'Mistakes copied — paste them into your AI',
+    noMistakes: 'No mistakes to send',
+    retake: 'Retake',
+    newQuestions: 'New questions',
+    tabAll: (n: number) => `All ${n}`,
+    tabWrong: (n: number) => `Wrong ${n}`,
+    tabSkipped: (n: number) => `Skipped ${n}`,
+    tabMarked: (n: number) => `Marked ${n}`,
+    nothingHere: 'Nothing here.',
+    status: { right: 'Correct', wrong: 'Wrong', skipped: 'Skipped', ungraded: 'Not scored' },
+    yourAnswer: 'your answer',
+  },
+  settings: {
+    title: 'Settings',
+    appearance: 'Appearance',
+    theme: 'Theme',
+    themeSystem: 'Same as device',
+    themeLight: 'Light',
+    themeDark: 'Dark',
+    textSize: 'Text size',
+    sizes: { s: 'Small', m: 'Normal', l: 'Large', xl: 'Extra large' },
+    preview: 'What is $i^2$? This is how questions will look.',
+    help: 'Help',
+    report: 'Report a problem',
+    reportHelp: 'Copies details about your browser and any recent error, so you can send them to us. Your questions and answers are not included.',
+    reportCopied: 'Details copied',
+    data: 'Your data',
+    dataHelp: 'Everything is saved on this device only. Export, import and reset are coming soon.',
+    storageSafe: 'This browser has agreed to keep your data safe.',
+    storageMaybe: 'Your browser may clear saved data if the device runs low on space. Export a backup now and then.',
+    version: (v: string) => `Version ${v}`,
+  },
+  error: {
+    title: 'Something went wrong',
+    body: 'Your answers are saved after every tap, so nothing is lost. Try reloading the page.',
+    reload: 'Reload',
+    home: 'Go home',
+    report: 'Copy error details',
+  },
+};
+
+export type Strings = typeof en;

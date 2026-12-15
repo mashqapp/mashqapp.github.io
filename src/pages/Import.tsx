@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
+import { t } from '../strings';
 import { contentId, db } from '../lib/db';
 import { parseQuestions } from '../lib/parse';
 import { fixIssuesPrompt } from '../lib/prompts';
@@ -26,13 +27,13 @@ export function Import() {
 
   const save = async () => {
     const now = new Date().toISOString();
-    const t = title.trim() || result.quiz.title;
-    const id = contentId(t, qs);
+    const name = title.trim() || result.quiz.title;
+    const id = contentId(name, qs);
     const existing = await db.quizzes.get(id);
     if (existing) {
-      toast('Already in your quizzes');
+      toast(t.import.alreadyHave);
     } else {
-      const quiz: Quiz = { ...result.quiz, title: t, id, source: result.quiz.source ?? 'ai', created: now, updated: now };
+      const quiz: Quiz = { ...result.quiz, title: name, id, source: result.quiz.source ?? 'ai', created: now, updated: now };
       await db.quizzes.add(quiz);
     }
     sessionStorage.removeItem(PENDING_KEY);
@@ -45,8 +46,8 @@ export function Import() {
         {ICON[i.level]}
       </span>
       <span>
-        {i.n ? <b>Q{i.n}: </b> : null}
-        {i.msg}
+        {i.n ? <b>{t.common.questionShort(i.n)}: </b> : null}
+        {t.issue(i)}
       </span>
     </li>
   );
@@ -56,17 +57,17 @@ export function Import() {
       <Header />
       <main class="page">
         <a class="back" href="#/">
-          ← Back to paste
+          {t.common.backToPaste}
         </a>
         {blocked ? (
           <section class="card">
-            <h1>Couldn't find any questions</h1>
+            <h1>{t.import.nothingTitle}</h1>
             <ul class="issues">{result.issues.map(issueRow)}</ul>
             {text.trim() && (
               <>
-                <p class="muted">Copy this message for your AI. It asks the AI to resend the questions in a format Mashq can read.</p>
-                <button class="btn primary" onClick={() => copyWithToast(fixIssuesPrompt(result.issues, qs, text), 'Message copied')}>
-                  Copy issue for AI
+                <p class="muted">{t.import.nothingHelp}</p>
+                <button class="btn primary" onClick={() => copyWithToast(fixIssuesPrompt(result.issues, qs, text), t.import.issueCopied)}>
+                  {t.import.copyIssue}
                 </button>
               </>
             )}
@@ -75,47 +76,45 @@ export function Import() {
           <>
             <section class="card">
               <label class="field">
-                <span>Title</span>
+                <span>{t.import.title}</span>
                 <input class="title-input" value={title} onInput={e => setTitle((e.target as HTMLInputElement).value)} maxLength={120} />
               </label>
               <div class="stats">
                 <div>
                   <b>{qs.length}</b>
-                  <span>questions</span>
+                  <span>{t.import.statQuestions}</span>
                 </div>
                 <div>
                   <b>{graded}</b>
-                  <span>with answers</span>
+                  <span>{t.import.statAnswered}</span>
                 </div>
                 <div>
                   <b>{major.length}</b>
-                  <span>{major.length === 1 ? 'problem' : 'problems'}</span>
+                  <span>{t.import.statProblems(major.length)}</span>
                 </div>
               </div>
 
               {major.length > 0 && (
                 <div class="issues-box">
                   <ul class="issues">{major.map(issueRow)}</ul>
-                  <p class="muted small">You can still take the test. Questions without a usable answer aren't scored.</p>
-                  <button class="btn" onClick={() => copyWithToast(fixIssuesPrompt(result.issues, qs, text), 'Message copied')}>
-                    Copy issue for AI
+                  <p class="muted small">{t.import.stillTake}</p>
+                  <button class="btn" onClick={() => copyWithToast(fixIssuesPrompt(result.issues, qs, text), t.import.issueCopied)}>
+                    {t.import.copyIssue}
                   </button>
                 </div>
               )}
               {minor.length > 0 && (
                 <details class="minor" open={showMinor} onToggle={e => setShowMinor((e.target as HTMLDetailsElement).open)}>
-                  <summary>
-                    {minor.length} small {minor.length === 1 ? 'note' : 'notes'}
-                  </summary>
+                  <summary>{t.import.minorNotes(minor.length)}</summary>
                   <ul class="issues">{minor.map(issueRow)}</ul>
                 </details>
               )}
               {result.repairs.length > 0 && (
                 <details class="minor">
-                  <summary>Fixed automatically ({result.repairs.length})</summary>
+                  <summary>{t.import.fixedAuto(result.repairs.length)}</summary>
                   <ul class="plain-list small">
                     {result.repairs.map(r => (
-                      <li>{r}</li>
+                      <li>{t.repair(r)}</li>
                     ))}
                   </ul>
                 </details>
@@ -123,23 +122,23 @@ export function Import() {
 
               <div class="row wrap">
                 <button class="btn primary big" onClick={save}>
-                  Continue
+                  {t.import.continue}
                 </button>
               </div>
             </section>
 
             <section>
               <div class="row between">
-                <h2 class="section-h">Preview</h2>
+                <h2 class="section-h">{t.import.preview}</h2>
                 <label class="check">
                   <input type="checkbox" checked={showAns} onChange={e => setShowAns((e.target as HTMLInputElement).checked)} />
-                  Show answers
+                  {t.import.showAnswers}
                 </label>
               </div>
               <ol class="preview">
                 {(showAll ? qs : qs.slice(0, 5)).map(q => (
                   <li key={q.n} class={'card pq' + (problemNs.has(q.n) ? ' has-problem' : '')}>
-                    <div class="pq-n">Q{q.n}</div>
+                    <div class="pq-n">{t.common.questionShort(q.n)}</div>
                     <Rich as="div" class="pq-q" text={q.q} />
                     <ul class="pq-opts">
                       {q.options.map((o, i) => (
@@ -154,7 +153,7 @@ export function Import() {
               </ol>
               {qs.length > 5 && !showAll && (
                 <button class="btn ghost" onClick={() => setShowAll(true)}>
-                  Show all {qs.length}
+                  {t.import.showAll(qs.length)}
                 </button>
               )}
             </section>

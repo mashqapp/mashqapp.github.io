@@ -1,0 +1,85 @@
+import { useEffect, useState } from 'preact/hooks';
+import { DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type Appearance, type Size, type Theme } from '../lib/appearance';
+import { APP_VERSION, BUILD_TIME, problemReport } from '../lib/report';
+import { t } from '../strings';
+import { copyWithToast, Header, Rich } from '../ui';
+
+export function Settings() {
+  const [a, setA] = useState<Appearance>(DEFAULT_APPEARANCE);
+  const [persisted, setPersisted] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    loadAppearance().then(setA);
+    navigator.storage?.persisted?.().then(setPersisted, () => setPersisted(false));
+  }, []);
+
+  const update = (p: Partial<Appearance>) => {
+    const next = { ...a, ...p };
+    setA(next);
+    saveAppearance(next);
+  };
+
+  const themes: [Theme, string][] = [
+    ['system', t.settings.themeSystem],
+    ['light', t.settings.themeLight],
+    ['dark', t.settings.themeDark],
+  ];
+  const sizes: Size[] = ['s', 'm', 'l', 'xl'];
+
+  return (
+    <>
+      <Header />
+      <main class="page narrow">
+        <a class="back" href="#/">
+          {t.common.backToQuizzes}
+        </a>
+        <h1>{t.settings.title}</h1>
+
+        <section class="card">
+          <h2>{t.settings.appearance}</h2>
+          <fieldset class="segmented">
+            <legend>{t.settings.theme}</legend>
+            <div class="seg">
+              {themes.map(([v, label]) => (
+                <label class={a.theme === v ? 'on' : ''}>
+                  <input type="radio" name="theme" checked={a.theme === v} onChange={() => update({ theme: v })} />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset class="segmented">
+            <legend>{t.settings.textSize}</legend>
+            <div class="seg">
+              {sizes.map(v => (
+                <label class={a.size === v ? 'on' : ''}>
+                  <input type="radio" name="size" checked={a.size === v} onChange={() => update({ size: v })} />
+                  {t.settings.sizes[v]}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <Rich as="div" class="settings-preview" text={t.settings.preview} />
+        </section>
+
+        <section class="card">
+          <h2>{t.settings.data}</h2>
+          <p class="muted">{t.settings.dataHelp}</p>
+          {persisted !== null && <p class="small">{persisted ? t.settings.storageSafe : t.settings.storageMaybe}</p>}
+        </section>
+
+        <section class="card">
+          <h2>{t.settings.help}</h2>
+          <p class="muted small">{t.settings.reportHelp}</p>
+          <button class="btn" onClick={async () => copyWithToast(await problemReport(), t.settings.reportCopied)}>
+            {t.settings.report}
+          </button>
+          <p class="muted small version">
+            {t.settings.version(APP_VERSION)}
+            {BUILD_TIME ? ` · ${BUILD_TIME}` : ''}
+          </p>
+        </section>
+      </main>
+    </>
+  );
+}

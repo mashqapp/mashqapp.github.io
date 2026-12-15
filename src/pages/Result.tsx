@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { t } from '../strings';
 import { db, getSetting, setSetting } from '../lib/db';
 import { breakdown, gradeable } from '../lib/grade';
 import { explainErrorsPrompt } from '../lib/prompts';
@@ -34,9 +35,9 @@ export function Result({ id }: { id: string }) {
       <>
         <Header />
         <main class="page">
-          <p>These results aren't on this device.</p>
+          <p>{t.result.notHere}</p>
           <a class="btn" href="#/">
-            Home
+            {t.common.home}
           </a>
         </main>
       </>
@@ -62,8 +63,8 @@ export function Result({ id }: { id: string }) {
   const copyErrors = () => {
     setSetting('errorsPrompt', { incSkipped, similar });
     const text = explainErrorsPrompt(quiz, att, incSkipped, similar ? Math.min(10, Math.max(3, errorsCount)) : 0);
-    if (!text) return toast('No mistakes to send');
-    copyWithToast(text, 'Mistakes copied');
+    if (!text) return toast(t.result.noMistakes);
+    copyWithToast(text, t.result.mistakesCopied);
   };
 
   return (
@@ -71,12 +72,12 @@ export function Result({ id }: { id: string }) {
       <Header />
       <main class="page">
         <a class="back" href="#/">
-          ← Your quizzes
+          {t.common.backToQuizzes}
         </a>
         <section class={'card score ' + mood}>
           <h1>{quiz.title}</h1>
           <div class="score-main">
-            <div class="ring" style={{ '--p': pct } as never} role="img" aria-label={`${pct} percent`}>
+            <div class="ring" style={{ '--p': pct } as never} role="img" aria-label={t.result.percentAria(pct)}>
               <span>{pct}%</span>
             </div>
             <div>
@@ -84,57 +85,54 @@ export function Result({ id }: { id: string }) {
                 {b.correct}
                 <small>/{graded}</small>
               </div>
-              <p class="muted small">
-                {att.mode === 'practice' ? 'Practice' : 'Test'} · attempt {att.attempt} · {fmtTime(att.seconds)}
-                {graded ? ` · ${fmtTime(att.seconds / Math.max(1, b.correct + b.wrong))} per answer` : ''}
-              </p>
+              <p class="muted small">{t.result.meta(att.mode === 'practice', att.attempt, fmtTime(att.seconds), graded ? fmtTime(att.seconds / Math.max(1, b.correct + b.wrong)) : null)}</p>
             </div>
           </div>
           <div class="stats four">
             <div class="good">
               <b>{b.correct}</b>
-              <span>correct</span>
+              <span>{t.result.correct}</span>
             </div>
             <div class="bad">
               <b>{b.wrong}</b>
-              <span>wrong</span>
+              <span>{t.result.wrong}</span>
             </div>
             <div>
               <b>{b.skipped}</b>
-              <span>skipped</span>
+              <span>{t.result.skipped}</span>
             </div>
             {b.ungraded > 0 && (
               <div>
                 <b>{b.ungraded}</b>
-                <span>not scored</span>
+                <span>{t.result.notScored}</span>
               </div>
             )}
           </div>
 
           {b.wrong + b.skipped > 0 && (
             <div class="errors-box">
-              <h2>Learn from your mistakes</h2>
-              <p class="muted small">Copy your mistakes and paste them into your AI. It explains each one{similar ? ' and writes new practice questions you can paste back here' : ''}.</p>
+              <h2>{t.result.learnTitle}</h2>
+              <p class="muted small">{t.result.learnHelp(similar)}</p>
               <label class="check">
                 <input type="checkbox" checked={incSkipped} onChange={e => setIncSkipped((e.target as HTMLInputElement).checked)} />
-                Include skipped questions
+                {t.result.includeSkipped}
               </label>
               <label class="check">
                 <input type="checkbox" checked={similar} onChange={e => setSimilar((e.target as HTMLInputElement).checked)} />
-                Ask for similar practice questions
+                {t.result.askSimilar}
               </label>
               <button class="btn primary" onClick={copyErrors} disabled={errorsCount === 0}>
-                Copy {errorsCount} mistake{errorsCount === 1 ? '' : 's'} for AI
+                {t.result.copyMistakes(errorsCount)}
               </button>
             </div>
           )}
 
           <div class="row wrap">
             <button class="btn" onClick={() => go('quiz', quiz.id)}>
-              Retake
+              {t.result.retake}
             </button>
             <a class="btn ghost" href="#/">
-              New questions
+              {t.result.newQuestions}
             </a>
           </div>
         </section>
@@ -142,10 +140,10 @@ export function Result({ id }: { id: string }) {
         <div class="tabs" role="tablist">
           {(
             [
-              ['all', `All ${att.order.length}`],
-              ['wrong', `Wrong ${b.wrong}`],
-              ['skipped', `Skipped ${b.skipped}`],
-              ...(flags.size ? [['marked', `Marked ${flags.size}`]] : []),
+              ['all', t.result.tabAll(att.order.length)],
+              ['wrong', t.result.tabWrong(b.wrong)],
+              ['skipped', t.result.tabSkipped(b.skipped)],
+              ...(flags.size ? [['marked', t.result.tabMarked(flags.size)]] : []),
             ] as [Filter, string][]
           ).map(([f, label]) => (
             <button role="tab" aria-selected={filter === f} class={filter === f ? 'on' : ''} onClick={() => setFilter(f)}>
@@ -155,7 +153,7 @@ export function Result({ id }: { id: string }) {
         </div>
 
         <ol class="questions review">
-          {list.length === 0 && <li class="muted empty">Nothing here.</li>}
+          {list.length === 0 && <li class="muted empty">{t.result.nothingHere}</li>}
           {list.map(({ qi, pos, q, choice }) => {
             const ok = gradeable(q);
             const status = !ok ? 'ungraded' : choice === null ? 'skipped' : choice === q.answer ? 'right' : 'wrong';
@@ -163,7 +161,7 @@ export function Result({ id }: { id: string }) {
               <li key={qi} class={'card question ' + status}>
                 <div class="q-top">
                   <span class="q-num">{pos + 1}</span>
-                  <span class={'tag ' + status}>{{ right: 'Correct', wrong: 'Wrong', skipped: 'Skipped', ungraded: 'Not scored' }[status]}</span>
+                  <span class={'tag ' + status}>{t.result.status[status]}</span>
                 </div>
                 <Rich as="div" class="q-text" text={q.q} />
                 {q.image && <img class="q-img" src={q.image} alt="" loading="lazy" />}
@@ -176,7 +174,7 @@ export function Result({ id }: { id: string }) {
                       <div key={i} class={cls}>
                         <span class="letter">{L(i)}</span>
                         <Rich class="opt-text" text={o} />
-                        {i === choice && <span class="you">your answer</span>}
+                        {i === choice && <span class="you">{t.result.yourAnswer}</span>}
                       </div>
                     );
                   })}

@@ -156,7 +156,7 @@ Answer: A
 Q2. B?
 A) 1
 B) 2`);
-    expect(codes(r)).toContain('major:cut-off@2');
+    expect(codes(r)).toContain('major:cut-off-answer@2');
   });
 
   it('flags an answer that is not an option, and duplicates', () => {
@@ -206,7 +206,7 @@ describe('JSON', () => {
     const q = r.quiz.questions[0];
     expect(q.q).toBe('Find $\\frac{1}{2} \\times \\sqrt{4}$ and $\\theta$\nNext line');
     expect(q.options).toEqual(['$\\alpha$', '$\\beta$', '$\\nu$', '$\\pi$']);
-    expect(r.repairs.join(' ')).toMatch(/backslash/);
+    expect(r.repairs.map(x => x.code)).toContain('latex-backslashes');
   });
 
   it('repairs broken JSON and strips chatter', () => {

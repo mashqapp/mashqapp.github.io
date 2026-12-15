@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { t } from '../strings';
 import { db, getSetting, newId, nextAttemptNumber, setSetting } from '../lib/db';
 import type { Attempt, Quiz } from '../lib/types';
 import { fmtTime, go, Header } from '../ui';
@@ -39,9 +40,9 @@ export function Start({ id }: { id: string }) {
       <>
         <Header />
         <main class="page">
-          <p>This quiz isn't on this device.</p>
+          <p>{t.start.notHere}</p>
           <a class="btn" href="#/">
-            Home
+            {t.common.home}
           </a>
         </main>
       </>
@@ -84,55 +85,53 @@ export function Start({ id }: { id: string }) {
       <Header />
       <main class="page narrow">
         <a class="back" href="#/">
-          ← Your quizzes
+          {t.common.backToQuizzes}
         </a>
         <section class="card">
           <h1>{quiz.title}</h1>
           {quiz.subtitle && <p class="muted">{quiz.subtitle}</p>}
-          <p class="muted">
-            {n} questions{limit ? ` · ${fmtTime(limit)} total` : ' · no time limit'}
-          </p>
+          <p class="muted">{t.start.summary(n, limit ? fmtTime(limit) : null)}</p>
 
           {active && (
             <div class="notice">
-              You have an unfinished attempt.
+              {t.start.unfinished}
               <button class="btn primary" onClick={() => go('take', active.id)}>
-                Resume it
+                {t.start.resumeIt}
               </button>
             </div>
           )}
 
           <fieldset class="choice">
-            <legend>Mode</legend>
+            <legend>{t.start.mode}</legend>
             <label class={prefs.mode === 'test' ? 'on' : ''}>
               <input type="radio" name="mode" checked={prefs.mode === 'test'} onChange={() => update({ mode: 'test' })} />
-              <b>Test</b>
-              <span>Answers shown after you submit</span>
+              <b>{t.start.test}</b>
+              <span>{t.start.testHelp}</span>
             </label>
             <label class={prefs.mode === 'practice' ? 'on' : ''}>
               <input type="radio" name="mode" checked={prefs.mode === 'practice'} onChange={() => update({ mode: 'practice' })} />
-              <b>Practice</b>
-              <span>See right or wrong after each answer</span>
+              <b>{t.start.practice}</b>
+              <span>{t.start.practiceHelp}</span>
             </label>
           </fieldset>
 
           <label class="field">
-            <span>Timer</span>
+            <span>{t.start.timer}</span>
             <select value={prefs.timer} onChange={e => update({ timer: (e.target as HTMLSelectElement).value as TimerChoice })}>
-              <option value="per60">{quiz.time_limit ? `As set by the quiz (${fmtTime(quiz.time_limit)})` : '1 minute per question (exam pace)'}</option>
-              <option value="per30">30 seconds per question (target pace)</option>
-              <option value="per90">1.5 minutes per question</option>
-              <option value="none">No time limit</option>
+              <option value="per60">{quiz.time_limit ? t.start.timerQuiz(fmtTime(quiz.time_limit)) : t.start.timer60}</option>
+              <option value="per30">{t.start.timer30}</option>
+              <option value="per90">{t.start.timer90}</option>
+              <option value="none">{t.start.timerNone}</option>
             </select>
           </label>
 
           <label class="check">
             <input type="checkbox" checked={prefs.shuffle} onChange={e => update({ shuffle: (e.target as HTMLInputElement).checked })} />
-            Shuffle question order
+            {t.start.shuffle}
           </label>
 
           <button class="btn primary big full" onClick={begin}>
-            {active ? 'Start a new attempt' : 'Start'}
+            {active ? t.start.startNew : t.start.start}
           </button>
         </section>
       </main>

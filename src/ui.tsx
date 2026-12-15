@@ -1,8 +1,9 @@
 // Small shared UI pieces: router, toast, dialog, rich text, icons.
 import { useEffect, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
-import { rich } from './lib/rich';
+import { hasMath, mathReady, onMathReady, rich } from './lib/rich';
 import { copyText } from './lib/clipboard';
+import { t } from './strings';
 
 /* ---------------------------------------------------------------- router */
 
@@ -50,9 +51,9 @@ export function Toasts() {
   );
 }
 
-export async function copyWithToast(text: string, what = 'Copied') {
+export async function copyWithToast(text: string, done = t.common.copied) {
   const ok = await copyText(text);
-  toast(ok ? `${what} — paste it into your AI` : "Couldn't copy. Select the text and copy it yourself.");
+  toast(ok ? done : t.common.copyFailed);
   return ok;
 }
 
@@ -82,7 +83,7 @@ export function Dialog(props: {
         {props.children}
         <div class="row end">
           <button class="btn ghost" onClick={props.onCancel}>
-            {props.cancel ?? 'Cancel'}
+            {props.cancel ?? t.common.cancel}
           </button>
           <button class={'btn ' + (props.danger ? 'danger' : 'primary')} onClick={props.onConfirm} autoFocus>
             {props.confirm}
@@ -95,9 +96,17 @@ export function Dialog(props: {
 
 /* ------------------------------------------------------------- rich text */
 
+const RTL_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
+
+/** Rich text. Urdu/Arabic is shown right-to-left in Nastaliq; mixed text follows its first strong letter (dir="auto"). */
 export function Rich({ text, as = 'span', class: cls }: { text: string | null | undefined; as?: 'span' | 'div'; class?: string }) {
   const Tag = as;
-  return <Tag class={cls} dangerouslySetInnerHTML={{ __html: rich(text) }} />;
+  const urdu = !!text && RTL_SCRIPT.test(text);
+  // Re-render once the maths renderer has loaded.
+  const [, setReady] = useState(mathReady());
+  const needsMath = hasMath(text) && !mathReady();
+  useEffect(() => (needsMath ? onMathReady(() => setReady(true)) : undefined), [needsMath]);
+  return <Tag class={[cls, urdu && 'ur'].filter(Boolean).join(' ') || undefined} dir="auto" dangerouslySetInnerHTML={{ __html: rich(text) }} />;
 }
 
 /* ----------------------------------------------------------------- misc */
@@ -115,7 +124,7 @@ export function fmtDate(iso: string): string {
   const today = new Date();
   const same = d.toDateString() === today.toDateString();
   return same
-    ? 'Today ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+    ? t.common.today + ' ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
     : d.toLocaleDateString([], { day: 'numeric', month: 'short', year: d.getFullYear() === today.getFullYear() ? undefined : 'numeric' });
 }
 
@@ -132,11 +141,21 @@ export function Header({ children }: { children?: ComponentChildren }) {
   return (
     <header class="topbar">
       <div class="topbar-in">
-        <a href="#/" class="brand" aria-label="Mashq home">
+        <a href="#/" class="brand" aria-label={t.common.homeAria}>
           <Logo size={28} />
-          <span>Mashq</span>
+          <span>{t.appName}</span>
         </a>
-        <div class="topbar-extra">{children}</div>
+        <div class="topbar-extra">
+          {children}
+          {!children && (
+            <a href="#/settings" class="btn ghost icon" aria-label={t.common.settings} title={t.common.settings}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+              </svg>
+            </a>
+          )}
+        </div>
       </div>
     </header>
   );

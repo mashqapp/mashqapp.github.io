@@ -1,4 +1,5 @@
 import { Fragment } from 'preact';
+import { t } from '../strings';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { db } from '../lib/db';
 import { grade, gradeable } from '../lib/grade';
@@ -50,7 +51,7 @@ export function Take({ id }: { id: string }) {
     attRef.current = done;
     await db.attempts.put(done);
     await db.quizzes.update(quiz.id, { updated: new Date().toISOString() });
-    if (auto) toast("Time's up — your answers were submitted");
+    if (auto) toast(t.take.timeUp);
     go('result', done.id);
   };
 
@@ -80,9 +81,9 @@ export function Take({ id }: { id: string }) {
       <>
         <Header />
         <main class="page">
-          <p>This attempt isn't on this device.</p>
+          <p>{t.take.notHere}</p>
           <a class="btn" href="#/">
-            Home
+            {t.common.home}
           </a>
         </main>
       </>
@@ -112,7 +113,7 @@ export function Take({ id }: { id: string }) {
 
   const jumpNext = () => {
     const next = att.order.find(qi => att.answers[qi]?.choice == null);
-    if (next === undefined) return toast('All questions answered');
+    if (next === undefined) return toast(t.take.allAnswered);
     document.getElementById('q' + next)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
@@ -122,11 +123,11 @@ export function Take({ id }: { id: string }) {
   return (
     <>
       <Header>
-        <div class={'timer' + (low ? ' low' : '')} role="timer" aria-label={remaining !== null ? 'Time left' : 'Time spent'}>
+        <div class={'timer' + (low ? ' low' : '')} role="timer" aria-label={remaining !== null ? t.take.timeLeft : t.take.timeSpent}>
           {remaining !== null ? fmtTime(remaining) : fmtTime(att.seconds)}
         </div>
         <button class="btn primary" onClick={() => (unanswered ? setConfirm(true) : submit())}>
-          Submit
+          {t.take.submit}
         </button>
       </Header>
       <div class="progress" aria-hidden="true">
@@ -136,12 +137,12 @@ export function Take({ id }: { id: string }) {
         <div class="take-head">
           <h1>{quiz.title}</h1>
           <p class="muted small">
-            {practice ? 'Practice' : 'Test'} · {answered}/{total} answered
+            {t.take.modeLine(practice, answered, total)}
             {unanswered > 0 && answered > 0 && (
               <>
                 {' · '}
                 <button class="link" onClick={jumpNext}>
-                  next unanswered
+                  {t.take.nextUnanswered}
                 </button>
               </>
             )}
@@ -162,13 +163,13 @@ export function Take({ id }: { id: string }) {
                 <li id={'q' + qi} class={'card question' + (flags.has(qi) ? ' flagged' : '')}>
                   <div class="q-top">
                     <span class="q-num">{pos + 1}</span>
-                    <button class={'flag' + (flags.has(qi) ? ' on' : '')} onClick={() => toggleFlag(qi)} aria-pressed={flags.has(qi)} title="Mark for review">
-                      {flags.has(qi) ? '★ Marked' : '☆ Mark'}
+                    <button class={'flag' + (flags.has(qi) ? ' on' : '')} onClick={() => toggleFlag(qi)} aria-pressed={flags.has(qi)} title={t.take.markTitle}>
+                      {flags.has(qi) ? t.take.marked : t.take.mark}
                     </button>
                   </div>
                   <Rich as="div" class="q-text" text={q.q} />
                   {q.image && <img class="q-img" src={q.image} alt="" loading="lazy" />}
-                  <div class={'options' + (short ? ' grid' : '')} role="radiogroup" aria-label={`Question ${pos + 1}`}>
+                  <div class={'options' + (short ? ' grid' : '')} role="radiogroup" aria-label={t.take.questionAria(pos + 1)}>
                     {q.options.map((o, i) => {
                       let cls = 'option';
                       if (choice === i) cls += ' chosen';
@@ -177,17 +178,17 @@ export function Take({ id }: { id: string }) {
                         else if (i === choice) cls += ' wrong';
                       }
                       return (
-                        <button key={i} class={cls} role="radio" aria-checked={choice === i} aria-label={`${L(i)}: ${plain(o)}`} onClick={() => choose(qi, i)}>
+                        <button key={i} class={cls} role="radio" aria-checked={choice === i} aria-label={t.take.optionAria(i, plain(o))} onClick={() => choose(qi, i)}>
                           <span class="letter">{L(i)}</span>
                           <Rich class="opt-text" text={o} />
                         </button>
                       );
                     })}
                   </div>
-                  {!ok && <p class="muted small">Not scored (no usable answer in the paste).</p>}
+                  {!ok && <p class="muted small">{t.take.notScored}</p>}
                   {reveal && ok && (
                     <div class={'feedback ' + (choice === q.answer ? 'good' : 'bad')}>
-                      <b>{choice === q.answer ? 'Correct' : `Answer: ${L(q.answer!)}`}</b>
+                      <b>{choice === q.answer ? t.take.correct : t.take.answerIs(q.answer!)}</b>
                       {q.explanation && <Rich as="div" text={q.explanation} />}
                     </div>
                   )}
@@ -198,22 +199,22 @@ export function Take({ id }: { id: string }) {
         </ol>
         <div class="end-bar">
           <button class="btn primary big" onClick={() => (unanswered ? setConfirm(true) : submit())}>
-            Submit {answered}/{total}
+            {t.take.submitCount(answered, total)}
           </button>
         </div>
       </main>
       <Dialog
         open={confirm}
-        title={`${unanswered} unanswered`}
-        confirm="Submit anyway"
-        cancel="Keep going"
+        title={t.take.unansweredTitle(unanswered)}
+        confirm={t.take.submitAnyway}
+        cancel={t.take.keepGoing}
         onCancel={() => setConfirm(false)}
         onConfirm={() => {
           setConfirm(false);
           submit();
         }}
       >
-        <p>Unanswered questions count as skipped.</p>
+        <p>{t.take.unansweredBody}</p>
       </Dialog>
     </>
   );

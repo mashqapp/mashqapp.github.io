@@ -35,7 +35,7 @@
 
 ## Phase 1: Build
 
-### Tue 15 Dec · Foundations
+### Tue 15 Dec · Foundations ✅
 - **Must:** parser tests on every push (deploy blocked if they fail); Playwright test of the full flow at 320 / 768 / 1440 px in CI; data-migration test harness.
 - **Must:** error screen that never loses work + **Report a problem** (copies page, browser, device and error).
 - **Must:** all UI text moved into one strings file (Urdu interface later = translate one file).
