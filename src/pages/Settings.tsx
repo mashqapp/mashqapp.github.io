@@ -13,11 +13,13 @@ export function Settings() {
     navigator.storage?.persisted?.().then(setPersisted, () => setPersisted(false));
   }, []);
 
-  const update = (p: Partial<Appearance>) => {
-    const next = { ...a, ...p };
-    setA(next);
-    saveAppearance(next);
-  };
+  // Functional update: two quick taps must not overwrite each other.
+  const update = (p: Partial<Appearance>) =>
+    setA(prev => {
+      const next = { ...prev, ...p };
+      saveAppearance(next);
+      return next;
+    });
 
   const themes: [Theme, string][] = [
     ['system', t.settings.themeSystem],

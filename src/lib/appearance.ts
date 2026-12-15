@@ -22,14 +22,31 @@ export function applyAppearance(a: Appearance) {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#121212' : '#fdfbf5');
 }
 
-export async function loadAppearance(): Promise<Appearance> {
-  const a = { ...DEFAULT_APPEARANCE, ...(await getSetting<Partial<Appearance>>('appearance', {})) };
-  applyAppearance(a);
+function readMirror(): Partial<Appearance> | null {
   try {
-    localStorage.setItem(MIRROR, JSON.stringify(a));
+    const raw = localStorage.getItem(MIRROR);
+    return raw ? (JSON.parse(raw) as Partial<Appearance>) : null;
   } catch {
-    /* private mode */
+    return null;
   }
+}
+
+/**
+ * The localStorage mirror is written instantly on every change, so it is the newest copy; the database write
+ * may not have finished if the page was closed right after a change. Use the mirror when present and bring
+ * the database up to date; fall back to the database (e.g. after an import, or if localStorage was cleared).
+ */
+export async function loadAppearance(): Promise<Appearance> {
+  const mirror = readMirror();
+  const a = { ...DEFAULT_APPEARANCE, ...(mirror ?? (await getSetting<Partial<Appearance>>('appearance', {}))) };
+  applyAppearance(a);
+  if (mirror) await setSetting('appearance', a);
+  else
+    try {
+      localStorage.setItem(MIRROR, JSON.stringify(a));
+    } catch {
+      /* private mode */
+    }
   return a;
 }
 
