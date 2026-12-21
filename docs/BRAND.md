@@ -42,7 +42,7 @@ Local comes from the Urdu script, the Roman Urdu line and knowing the exams. Not
 Exam looks are "NUST NET-style", "ECAT-style" and so on. No university logos or crests, and never a hint that Mashq is approved by them.
 
 ## Logo
-Chosen by the owner on 21 December 2026: an **ink tick in a rounded tile**, with the wordmark **Mashق** ("Mash" in Alegreya Sans, then a Nastaliq ق). See it in [brand/logos.html](brand/logos.html); the files are in `docs/brand/logo/`.
+Chosen by the owner on 21 December 2026: a **thick tick in a rounded tile**, with the wordmark **Mashق** ("Mash" in General Sans Bold, then a ق in Vazirmatn Black). The full rules are in the [brand guide](brand/Brand%20Kit/Mashq%20Brand%20Guide.pdf) and every version is in `docs/brand/Brand Kit/Logo/`. The first logo (thin ink tick, Nastaliq ق) is kept for reference in `docs/brand/logo/` and [brand/logos.html](brand/logos.html). Don't use it.
 
 | | On light | On dark |
 |---|---|---|
@@ -63,5 +63,9 @@ Chosen by the owner on 21 December 2026: an **ink tick in a rounded tile**, with
 | `public/icon-maskable-512.png` | Android: the tick stays inside every icon shape |
 | `public/apple-touch-icon.png` | iPhone home screen |
 
+`docs/brand/Brand Kit/Source/build-icons.mjs` makes everything in `public/` from the kit. Illustrator writes the computer owner's name into `.ai` and `.eps` files: remove it before a commit.
+
 ## Fonts and licences
-All free under the SIL Open Font License: Alegreya Sans, Andika, Noto Nastaliq Urdu (used in the app); Lalezar, Lexend, Reem Kufi (logo options only).
+General Sans (logo and brand headlines) has its own licence from Fontshare. Only outlines of it are used on the site, and its font files must not go in this public repo.
+
+The rest are free under the SIL Open Font License: Alegreya Sans, Andika, Noto Nastaliq Urdu (used in the app); Vazirmatn (the ق in the logo); Lalezar, Lexend, Reem Kufi (logo options only).

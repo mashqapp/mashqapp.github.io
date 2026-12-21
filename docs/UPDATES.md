@@ -4,6 +4,22 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 21 December 2026 · New logo on the site
+
+**New on screen**
+- The new logo in the header of every page, light and dark.
+- New browser tab icon, Android icons (including the maskable one) and iPhone icon.
+
+**New in the project**
+- `docs/brand/Brand Kit/Source/build-icons.mjs` makes the icons from the kit. `src/logo.tsx` holds the logo as one drawing.
+- [BRAND.md](BRAND.md), [DESIGN.md](../DESIGN.md) and MASTER-PROMPT now describe the new logo.
+
+**Tested**
+- 61 unit tests and 42 browser tests, all passing.
+- Looked at in Edge at 320 and 1280 px, light and dark, and the icons in circle and rounded shapes.
+
+**Not done:** headings stay in Alegreya Sans until the General Sans licence is confirmed for a public repo. Real phones are not tested. Social media images and the link preview picture come later.
+
 ## 21 December 2026 · New logo and brand kit (not on the site yet)
 
 **The owner chose:** a rounder tile with a thick tick, "Mash" in General Sans Bold, and the ق in Vazirmatn Black. Same bottle green and emerald, same tagline.

@@ -1,5 +1,5 @@
 // Small shared UI pieces: router, toast, dialog, rich text, icons.
-import { Logo, Wordmark } from './logo';
+import { Logo } from './logo';
 import { useEffect, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { hasMath, mathReady, onMathReady, rich } from './lib/rich';
@@ -155,8 +155,7 @@ export function Header({ children }: { children?: ComponentChildren }) {
     <header class="topbar">
       <div class="topbar-in">
         <a href="#/" class="brand" aria-label={t.common.homeAria}>
-          <Logo size={28} />
-          <Wordmark height={26} />
+          <Logo height={30} />
         </a>
         <div class="topbar-extra">
           {children}

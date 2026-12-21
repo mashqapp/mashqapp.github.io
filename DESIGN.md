@@ -16,7 +16,7 @@ How Mashq looks and why. The values live in `src/tokens.css`; change this file a
 ## Typography
 | Role | Font | Why |
 |---|---|---|
-| Headings, wordmark | Alegreya Sans 800 | Drawn from pen strokes, sturdy at small sizes |
+| Headings | Alegreya Sans 800 | Drawn from pen strokes, sturdy at small sizes |
 | Everything else | Andika 400 and 700 | Made for reading and learning. `I`, `l` and `1` differ, and `0` is plain |
 | Urdu | Noto Nastaliq Urdu 400 and 700 | The script Urdu readers expect, with full letter support |
 | Pasted text | System monospace | Costs nothing to download |
@@ -119,5 +119,6 @@ Checked 21 December 2026, phone and desktop, light and dark.
 | Placeholder logo | Replaced by the owner's choice |
 
 ## Changelog
+- **21 December 2026, new logo:** thicker tick, rounder tile, wordmark in General Sans and Vazirmatn as outlines. Colours, fonts and layout did not change.
 - **21 December 2026, final:** the owner chose the green logo and shades. Blue became bottle green and emerald, chosen answers dark ink, and right and wrong got ✓ and ✗.
 - **21 December 2026:** first version, in blue. Tokens, fonts and rules above. No behaviour changed.

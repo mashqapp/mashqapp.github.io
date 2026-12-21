@@ -160,18 +160,9 @@ img {
 .brand {
   display: flex;
   align-items: center;
-  gap: var(--s-2);
-  font-family: var(--font-head);
-  font-variant-numeric: lining-nums;
-  word-spacing: 0.06em;
-  font-weight: 800;
-  font-size: var(--text-xl);
-  color: var(--ink);
-  text-decoration: none;
 }
-.brand .wordmark {
+.brand .logo {
   display: block;
-  margin-top: var(--s-1); /* the qaf hangs below the line, so the letters sit level with the tile */
 }
 .topbar-extra {
   margin-left: auto;
