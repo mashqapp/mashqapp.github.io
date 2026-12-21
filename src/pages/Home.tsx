@@ -220,6 +220,9 @@ export function Home() {
             <Library rows={rows} onDelete={setDel} />
           )}
         </section>
+        <p class="tagline" lang="ur-Latn">
+          {t.tagline}
+        </p>
       </main>
       <Dialog
         open={!!del}

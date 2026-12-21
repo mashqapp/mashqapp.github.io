@@ -7,6 +7,7 @@ const L = (i: number) => 'ABCDEF'[i] ?? '?';
 
 export const en = {
   appName: 'Mashq',
+  tagline: 'Roz ki mashq, pakki tayyari',
   common: {
     home: 'Home',
     homeAria: 'Mashq home',
@@ -251,6 +252,8 @@ export const en = {
     optionAria: (i: number, text: string) => `${L(i)}: ${text}`,
     notScored: 'Not scored (no usable answer in the paste).',
     correct: 'Correct',
+    rightAnswer: 'Right answer',
+    wrongAnswer: 'Wrong answer',
     answerIs: (i: number) => `Answer: ${L(i)}`,
     timeUp: 'Time’s up — your answers were submitted',
     unansweredTitle: (n: number) => `${n} unanswered`,

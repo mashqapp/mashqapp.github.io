@@ -6,7 +6,7 @@ import { db } from '../lib/db';
 import { grade, gradeable, moveAnswers } from '../lib/grade';
 import type { Attempt, Quiz } from '../lib/types';
 import { plain } from '../lib/rich';
-import { Dialog, fmtTime, go, Header, Rich, toast } from '../ui';
+import { Dialog, fmtTime, go, Header, Rich, toast, Verdict } from '../ui';
 
 const L = (i: number) => 'ABCDEF'[i];
 
@@ -213,6 +213,7 @@ export function Take({ id }: { id: string }) {
                         <button key={i} class={cls} role="radio" aria-checked={choice === i} aria-label={t.take.optionAria(i, plain(o))} onClick={() => choose(qi, i)}>
                           <span class="letter">{L(i)}</span>
                           <Rich class="opt-text" text={o} />
+                          {reveal && ok && (i === q.answer || i === choice) && <Verdict right={i === q.answer} />}
                         </button>
                       );
                     })}

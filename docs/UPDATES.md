@@ -4,6 +4,34 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 21 December 2026 · Step 4 finished: brand
+
+**The owner chose:** the ink tick with "Mashق", in bottle green and emerald, and the tagline "Roz ki mashq, pakki tayyari".
+
+**New on screen**
+- The logo in the header, the browser tab icon, and app icons for Android (including the maskable one) and iPhone. `manifest.webmanifest` gives an installed app its name, icon and colours.
+- The tagline at the foot of the home page.
+- Green and white colours, light and dark. A chosen answer is dark ink, because green would look like "correct" before marking.
+- ✓ on the right option and ✗ on a wrong choice, so marking never depends on colour.
+- New fonts: Alegreya Sans for headings, Andika for text. About 63 KB more to download, once.
+- Letters on right and wrong options are readable in dark mode. Input boxes have a clearer edge. Cards lost their shadow, the header is solid, and warning icons match the theme instead of being emoji.
+
+**New in the project**
+- [DESIGN.md](../DESIGN.md) (colours, type, spacing, motion, icons) and [BRAND.md](BRAND.md) (name, voice, tagline, logo rules, font licences).
+- `src/tokens.css`: every colour, size and space in one place. `src/tokens.test.ts` checks readable contrast in both themes, that no colour is written anywhere else, and that the icon files use the same colours.
+- `docs/brand/`: the chosen logo as SVG, and [logos.html](brand/logos.html), which keeps the options that were not used.
+
+**Tested**
+- 61 unit tests (7 new) and 42 browser tests (14 paths at 320, 768 and 1440 px), all passing. One browser test now expects the new dark background.
+- Looked at in Edge at 375 and 1280 px, light and dark: all eight screens, and the icons at 16, 32, 192 and 512 px.
+
+**Failed and fixed on the way**
+- The bottom of the ق was cut off in the first version.
+- Atkinson Hyperlegible was dropped as the text font: its slashed zero looks like ∅ in maths.
+
+**Not tested:** real phones, Safari and Firefox (Step 11).
+**Not built yet:** working offline and an "Install" button (a later step). The manifest only prepares the name and icons.
+
 ## 21 December 2026 · Step 3 finished: managing quizzes, marking, answer disputes
 
 **New for students**

@@ -1,4 +1,5 @@
 // Small shared UI pieces: router, toast, dialog, rich text, icons.
+import { Logo, Wordmark } from './logo';
 import { useEffect, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { hasMath, mathReady, onMathReady, rich } from './lib/rich';
@@ -129,11 +130,22 @@ export function fmtDate(iso: string): string {
     : d.toLocaleDateString([], { day: 'numeric', month: 'short', year: d.getFullYear() === today.getFullYear() ? undefined : 'numeric' });
 }
 
-export function Logo({ size = 32 }: { size?: number }) {
+/** Problem levels differ by shape as well as colour. Same grid and stroke as the other icons (see DESIGN.md). */
+export function IssueIcon({ level }: { level: 'block' | 'major' | 'minor' }) {
   return (
-    <svg class="logo" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" rx="14" fill="var(--accent)" />
-      <path d="M18 33l9 9 19-20" fill="none" stroke="var(--paper)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      {level === 'major' ? <path d="M12 3.5 2.5 20h19zM12 10v4M12 17v.01" /> : <circle cx="12" cy="12" r="9" />}
+      {level === 'block' && <path d="m9 9 6 6M15 9l-6 6" />}
+      {level === 'minor' && <path d="M12 11v5M12 8v.01" />}
+    </svg>
+  );
+}
+
+/** Tick or cross on a marked option, so right and wrong never depend on colour. */
+export function Verdict({ right }: { right: boolean }) {
+  return (
+    <svg class="verdict" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label={right ? t.take.rightAnswer : t.take.wrongAnswer}>
+      <path d={right ? 'm5 13 4.5 5L19 6.5' : 'm6.5 6.5 11 11M17.5 6.5l-11 11'} />
     </svg>
   );
 }
@@ -144,7 +156,7 @@ export function Header({ children }: { children?: ComponentChildren }) {
       <div class="topbar-in">
         <a href="#/" class="brand" aria-label={t.common.homeAria}>
           <Logo size={28} />
-          <span>{t.appName}</span>
+          <Wordmark height={26} />
         </a>
         <div class="topbar-extra">
           {children}

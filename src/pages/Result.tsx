@@ -5,7 +5,7 @@ import { breakdown, gradeable, isDefaultMarking, isDisputed, markedScore, markin
 import { doubleCheckPrompt, explainErrorsPrompt } from '../lib/prompts';
 import type { Attempt, Question, Quiz } from '../lib/types';
 import { plain } from '../lib/rich';
-import { copyWithToast, fmtTime, go, Header, Rich, toast } from '../ui';
+import { copyWithToast, fmtTime, go, Header, Rich, toast, Verdict } from '../ui';
 
 const L = (i: number) => 'ABCDEF'[i];
 type Filter = 'all' | 'wrong' | 'skipped' | 'marked';
@@ -207,6 +207,7 @@ export function Result({ id }: { id: string }) {
                         <span class="letter">{L(i)}</span>
                         <Rich class="opt-text" text={o} />
                         {i === choice && <span class="you">{t.result.yourAnswer}</span>}
+                        {ok && (i === q.answer || i === choice) && <Verdict right={i === q.answer} />}
                       </>
                     );
                     return open ? (

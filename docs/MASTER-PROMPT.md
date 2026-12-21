@@ -82,7 +82,7 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | 1 | Foundations: tests, error screen, settings, Urdu, text file | ✅ Live |
 | 2 | Prompt builder, mock papers, double-check answers | ✅ Live |
 | 3 | Managing quizzes, marking, answer disputes, library | ✅ Live |
-| 4 | Brand | 🟡 In progress: see [UPDATES.md](UPDATES.md) |
+| 4 | Brand | ✅ Live: green ink tick with "Mashق", tagline "Roz ki mashq, pakki tayyari" ([BRAND.md](BRAND.md)) |
 | 5–10 | Skins, data, results, review, first visit | ⬜ Not started |
 | 11–14 | Quality, beta, launch | ⬜ Not started |
 
@@ -287,7 +287,7 @@ Announce. Watch feedback all day. Fix lost data and blocked users the same day; 
 
 | Before | Decision | Recommended |
 |---|---|---|
-| Step 4 | Logo, Roman Urdu tagline | Pick from three of each |
+| Step 4 | Logo, Roman Urdu tagline | ✅ Chosen: green ink tick, "Roz ki mashq, pakki tayyari" |
 | Step 6 | Paper skin: accidental taps | Short press and hold |
 | Step 6 | Paper skin: layout | Separate sheet on wide screens, bubbles under questions on phones |
 | Step 6 | Sounds | Off by default |

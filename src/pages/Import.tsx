@@ -5,9 +5,8 @@ import { parseQuestions } from '../lib/parse';
 import { clearPending, getPendingMeta, getPendingText, quizFromPaste } from '../lib/pending';
 import { doubleCheckPrompt, fixIssuesPrompt } from '../lib/prompts';
 import type { Issue } from '../lib/types';
-import { copyWithToast, go, Header, Rich, toast } from '../ui';
+import { copyWithToast, go, Header, IssueIcon, Rich, toast } from '../ui';
 
-const ICON = { block: '⛔', major: '⚠️', minor: 'ℹ️' } as const;
 const L = (i: number) => 'ABCDEF'[i];
 
 export function Import() {
@@ -45,7 +44,7 @@ export function Import() {
   const issueRow = (i: Issue, k: number) => (
     <li key={k} class={'issue ' + i.level}>
       <span class="issue-icon" aria-hidden="true">
-        {ICON[i.level]}
+        <IssueIcon level={i.level} />
       </span>
       <span>
         {i.n ? <b>{t.common.questionShort(i.n)}: </b> : null}

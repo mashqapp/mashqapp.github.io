@@ -13,6 +13,8 @@
     "check": "npm test && npm run test:e2e"
   },
   "dependencies": {
+    "@fontsource/alegreya-sans": "^5.3.1",
+    "@fontsource/andika": "^5.3.1",
     "@fontsource/noto-nastaliq-urdu": "^5.3.1",
     "dexie": "^4.4.7",
     "jsonrepair": "^3.15.0",

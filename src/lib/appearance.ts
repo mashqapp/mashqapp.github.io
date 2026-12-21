@@ -19,7 +19,7 @@ export function applyAppearance(a: Appearance) {
   if (a.size === 'm') delete root.dataset.size;
   else root.dataset.size = a.size;
   const dark = a.theme === 'dark' || (a.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#121212' : '#fdfbf5');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0c1612' : '#f6faf8');
 }
 
 function readMirror(): Partial<Appearance> | null {

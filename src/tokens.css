@@ -1,0 +1,125 @@
+/* Mashq design tokens. The reasons behind them are in DESIGN.md: change both together.
+   Every colour in the app comes from here (src/tokens.test.ts checks that, and the contrast).
+   Hex, not oklch(): older Android phones can't read oklch(). DESIGN.md lists the OKLCH values. */
+:root {
+  /* paper and ink */
+  --paper: #f6faf8;
+  --card: #ffffff;
+  --line: #d3e1da; /* dividers, card edges */
+  --edge: #6f877c; /* edges of boxes you type in */
+  --ink: #0f3d2f; /* bottle green: text, and what the student has marked */
+  --on-ink: #ffffff; /* on top of ink: the logo's tick, a chosen letter */
+  --ink-soft: #e6ecea; /* a chosen answer's background */
+  --muted: #4c675c;
+
+  /* emerald: things to press */
+  --accent: #16805a;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f3ea;
+  --tint: #eff8f3; /* an option under the pointer while picking a new key */
+
+  /* marking only, always with a tick, a cross or a word */
+  --good: #14703f;
+  --good-ink: #ffffff;
+  --good-soft: #dcf2e4;
+  --bad: #b3261e;
+  --bad-ink: #ffffff;
+  --bad-soft: #fbe5e3;
+
+  /* warnings and questions marked for later */
+  --warn: #835400;
+  --warn-soft: #fdf1c9;
+
+  --focus: #16805a;
+  --scrim: rgb(9 36 28 / 50%);
+  --float: 0 8px 28px rgb(9 36 28 / 24%); /* only things that float: dialogs, messages */
+
+  /* type */
+  --font-head: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-body: Andika, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Urdu Typesetting', serif;
+  --text-xs: 0.8rem;
+  --text-sm: 0.9rem;
+  --text-md: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.44rem;
+  --text-2xl: 2.07rem;
+  --text-3xl: 2.49rem;
+
+  /* spacing */
+  --s-05: 2px;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+
+  /* shape */
+  --radius: 12px; /* cards, dialogs */
+  --radius-s: 8px; /* everything inside them */
+  --radius-pill: 999px; /* tags, timer, tabs */
+  --tap: 48px;
+
+  /* motion */
+  --fast: 120ms;
+  --normal: 200ms;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Dark: the same desk at night. Forced with data-theme="dark", or by the device when the theme is "system".
+   Two copies on purpose: light-dark() is too new for many phones. The test checks they match. */
+:root[data-theme='dark'] {
+  --paper: #0c1612;
+  --card: #14211b;
+  --line: #283c33;
+  --edge: #6b8579;
+  --ink: #eaf4ef;
+  --on-ink: #0c1612;
+  --ink-soft: #2a3a33;
+  --muted: #a2b9ae;
+  --accent: #4fc98a;
+  --accent-ink: #0c1612;
+  --accent-soft: #1a3a2a;
+  --tint: #1a2b23;
+  --good: #72d79b;
+  --good-ink: #0c1612;
+  --good-soft: #173d28;
+  --bad: #f4938b;
+  --bad-ink: #2c0d0a;
+  --bad-soft: #3e2021;
+  --warn: #f2c14e;
+  --warn-soft: #3a2f12;
+  --focus: #4fc98a;
+  --scrim: rgb(3 8 6 / 65%);
+  --float: 0 8px 28px rgb(3 8 6 / 55%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #0c1612;
+    --card: #14211b;
+    --line: #283c33;
+    --edge: #6b8579;
+    --ink: #eaf4ef;
+    --on-ink: #0c1612;
+    --ink-soft: #2a3a33;
+    --muted: #a2b9ae;
+    --accent: #4fc98a;
+    --accent-ink: #0c1612;
+    --accent-soft: #1a3a2a;
+    --tint: #1a2b23;
+    --good: #72d79b;
+    --good-ink: #0c1612;
+    --good-soft: #173d28;
+    --bad: #f4938b;
+    --bad-ink: #2c0d0a;
+    --bad-soft: #3e2021;
+    --warn: #f2c14e;
+    --warn-soft: #3a2f12;
+    --focus: #4fc98a;
+    --scrim: rgb(3 8 6 / 65%);
+    --float: 0 8px 28px rgb(3 8 6 / 55%);
+  }
+}
