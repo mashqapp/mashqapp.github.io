@@ -4,6 +4,24 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 21 December 2026 · New logo and brand kit (not on the site yet)
+
+**The owner chose:** a rounder tile with a thick tick, "Mash" in General Sans Bold, and the ق in Vazirmatn Black. Same bottle green and emerald, same tagline.
+
+**New in the project:** `docs/brand/Brand Kit/`
+- `Mashq Brand Guide.pdf`: 13 pages covering the logo and its rules, colours, type, voice and examples. `Source/build-guide.mjs` builds it.
+- `Logo/`: full logo, icon, with tagline and stacked, each in light, dark, black and white, as SVG and PNG. There is an Illustrator master with live text and an EPS with outlines.
+
+**Tested**
+- Every page of the PDF was looked at. The master and the EPS were reopened in Illustrator, and all 16 versions were checked for stray shapes.
+- Illustrator writes the computer owner's name into `.ai` and `.eps` files. It was removed. Check for it again after every save, before a commit.
+
+**Not done yet**
+- The site, [BRAND.md](BRAND.md) and [DESIGN.md](../DESIGN.md) still use the Step 4 logo and Alegreya Sans headings.
+- Social media images, new app icons, and extras such as a poster.
+- Print sizes and CMYK colours have not been tried on paper.
+- General Sans has its own licence (Fontshare), so its font files are not in this repo.
+
 ## 21 December 2026 · Step 4 finished: brand
 
 **The owner chose:** the ink tick with "Mashق", in bottle green and emerald, and the tagline "Roz ki mashq, pakki tayyari".

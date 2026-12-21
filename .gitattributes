@@ -1,0 +1,4 @@
+# Design files must never have their line endings changed
+*.ai binary
+*.eps binary
+*.pdf binary
