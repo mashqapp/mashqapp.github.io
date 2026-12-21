@@ -127,6 +127,7 @@ export function Ask() {
         title: t.ask.mockTitle(`${exam.name}-style`, exam.streams.length > 1 ? stream.name : ''),
         time_limit: stream.minutes * 60,
         exam: exam.id,
+        ...(stream.marks ? { marking: stream.marks } : {}),
         expected: total,
       });
     go('import');

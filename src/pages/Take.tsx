@@ -1,8 +1,9 @@
 import { Fragment } from 'preact';
 import { t } from '../strings';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { liveQuery } from 'dexie';
 import { db } from '../lib/db';
-import { grade, gradeable } from '../lib/grade';
+import { grade, gradeable, moveAnswers } from '../lib/grade';
 import type { Attempt, Quiz } from '../lib/types';
 import { plain } from '../lib/rich';
 import { Dialog, fmtTime, go, Header, Rich, toast } from '../ui';
@@ -15,6 +16,7 @@ export function Take({ id }: { id: string }) {
   const [missing, setMissing] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const attRef = useRef<Attempt | null>(null);
+  const quizRef = useRef<Quiz | null>(null); // the questions on screen, which the answers in attRef point at
   const dirty = useRef(false);
   const submitting = useRef(false);
 
@@ -25,10 +27,31 @@ export function Take({ id }: { id: string }) {
       if (!a || !q) return setMissing(true);
       if (a.status === 'done') return go('result', a.id);
       attRef.current = a;
+      quizRef.current = q;
       setAtt(a);
       setQuiz(q);
     })();
   }, [id]);
+
+  // The quiz can change under an open test (a correction or a new key in another tab). Show the new questions and
+  // keep every answer on the option the student picked.
+  useEffect(() => {
+    if (!att) return;
+    const sub = liveQuery(() => db.quizzes.get(att.quiz_id)).subscribe(fresh => {
+      const shown = quizRef.current;
+      if (submitting.current || !attRef.current || !shown) return;
+      if (!fresh) {
+        attRef.current = null; // deleted by the student: don't write the attempt back
+        return setMissing(true);
+      }
+      if (fresh.updated === shown.updated) return;
+      const moved = moveAnswers(shown, fresh, attRef.current);
+      quizRef.current = fresh;
+      setQuiz(fresh);
+      if (moved !== attRef.current) update(() => moved, true);
+    });
+    return () => sub.unsubscribe();
+  }, [!!att]);
 
   const save = async () => {
     if (!attRef.current || !dirty.current) return;
@@ -45,12 +68,21 @@ export function Take({ id }: { id: string }) {
   };
 
   const submit = async (auto = false) => {
-    if (!quiz || !attRef.current || submitting.current) return;
+    const shown = quizRef.current;
+    const mine = attRef.current;
+    if (!shown || !mine || submitting.current) return;
     submitting.current = true;
-    const done = grade(quiz, { ...attRef.current, status: 'done', submitted: new Date().toISOString() });
+    const now = new Date().toISOString();
+    // Score against the stored quiz, in case its answer key changed since this page opened.
+    const done = await db.transaction('rw', db.quizzes, db.attempts, async () => {
+      const fresh = (await db.quizzes.get(shown.id)) ?? shown;
+      const graded = grade(fresh, { ...moveAnswers(shown, fresh, mine), status: 'done', submitted: now });
+      await db.attempts.put(graded);
+      await db.quizzes.update(shown.id, { updated: now });
+      return graded;
+    });
+    dirty.current = false;
     attRef.current = done;
-    await db.attempts.put(done);
-    await db.quizzes.update(quiz.id, { updated: new Date().toISOString() });
     if (auto) toast(t.take.timeUp);
     go('result', done.id);
   };

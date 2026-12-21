@@ -5,6 +5,7 @@ import { clearPending, getPendingText, setPending, setPendingText } from '../lib
 import { loadPromptOptions, savePromptOptions } from '../lib/promptPrefs';
 import { buildPracticeParts, DEFAULT_PROMPT_OPTIONS, type PromptOptions } from '../lib/prompts';
 import { examById } from '../lib/exams';
+import { groupQuizzes, SEARCH_FROM, searchQuizzes } from '../lib/library';
 import type { Attempt, Quiz } from '../lib/types';
 import { copyWithToast, Dialog, fmtDate, go, Header, toast } from '../ui';
 import { SAMPLE } from '../sample';
@@ -15,6 +16,75 @@ interface Row {
   active?: Attempt;
   best?: Attempt;
   last?: Attempt;
+}
+
+function Library({ rows, onDelete }: { rows: Row[]; onDelete: (quiz: Quiz) => void }) {
+  const [query, setQuery] = useState('');
+  const canSearch = rows.length >= SEARCH_FROM;
+  const byId = new Map(rows.map(r => [r.quiz.id, r]));
+  const groups = groupQuizzes(searchQuizzes(rows.map(r => r.quiz), canSearch ? query : ''));
+  const headings = groups.length > 1;
+  const Title = headings ? 'h4' : 'h3';
+
+  const item = (r: Row) => (
+    <li key={r.quiz.id} class="card lib-item">
+      <div class="lib-main">
+        <Title dir="auto">{r.quiz.title}</Title>
+        <p class="muted small">
+          {t.common.questions(r.quiz.questions.length)}
+          {r.last ? ` · ${t.home.last(r.last.score!, r.last.graded!)}` : ''}
+          {r.best && r.attempts.filter(a => a.status === 'done').length > 1 ? ` · ${t.home.best(r.best.score!, r.best.graded!)}` : ''}
+          {' · '}
+          {fmtDate(r.quiz.updated)}
+        </p>
+      </div>
+      <div class="row lib-actions">
+        {r.active ? (
+          <button class="btn primary" onClick={() => go('take', r.active!.id)}>
+            {t.home.resume}
+          </button>
+        ) : (
+          <button class="btn primary" onClick={() => go('quiz', r.quiz.id)}>
+            {t.home.start}
+          </button>
+        )}
+        {r.last && (
+          <button class="btn ghost" onClick={() => go('result', r.last!.id)}>
+            {t.home.results}
+          </button>
+        )}
+        <button class="btn ghost icon" aria-label={t.home.deleteAria(r.quiz.title)} title={t.common.delete} onClick={() => onDelete(r.quiz)}>
+          ✕
+        </button>
+      </div>
+    </li>
+  );
+
+  return (
+    <>
+      {canSearch && (
+        <input
+          type="search"
+          class="lib-search"
+          value={query}
+          onInput={e => setQuery((e.target as HTMLInputElement).value)}
+          placeholder={t.library.search}
+          aria-label={t.library.search}
+        />
+      )}
+      <div role="status">{groups.length === 0 && <p class="muted empty">{t.library.noMatch}</p>}</div>
+      {groups.map(g => (
+        <div key={g.name ?? ''} class="lib-group">
+          {headings && (
+            <h3 class="lib-group-h" dir="auto">
+              {g.name ?? t.library.other}
+            </h3>
+          )}
+          <ul class="library">{g.quizzes.map(q => item(byId.get(q.id)!))}</ul>
+        </div>
+      ))}
+    </>
+  );
 }
 
 export function Home() {
@@ -147,41 +217,7 @@ export function Home() {
           {rows === null ? null : rows.length === 0 ? (
             <p class="muted empty">{t.home.libraryEmpty}</p>
           ) : (
-            <ul class="library">
-              {rows.map(r => (
-                <li key={r.quiz.id} class="card lib-item">
-                  <div class="lib-main">
-                    <h3>{r.quiz.title}</h3>
-                    <p class="muted small">
-                      {t.common.questions(r.quiz.questions.length)}
-                      {r.last ? ` · ${t.home.last(r.last.score!, r.last.graded!)}` : ''}
-                      {r.best && r.attempts.filter(a => a.status === 'done').length > 1 ? ` · ${t.home.best(r.best.score!, r.best.graded!)}` : ''}
-                      {' · '}
-                      {fmtDate(r.quiz.updated)}
-                    </p>
-                  </div>
-                  <div class="row lib-actions">
-                    {r.active ? (
-                      <button class="btn primary" onClick={() => go('take', r.active!.id)}>
-                        {t.home.resume}
-                      </button>
-                    ) : (
-                      <button class="btn primary" onClick={() => go('quiz', r.quiz.id)}>
-                        {t.home.start}
-                      </button>
-                    )}
-                    {r.last && (
-                      <button class="btn ghost" onClick={() => go('result', r.last!.id)}>
-                        {t.home.results}
-                      </button>
-                    )}
-                    <button class="btn ghost icon" aria-label={t.home.deleteAria(r.quiz.title)} title={t.common.delete} onClick={() => setDel(r.quiz)}>
-                      ✕
-                    </button>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <Library rows={rows} onDelete={setDel} />
           )}
         </section>
       </main>

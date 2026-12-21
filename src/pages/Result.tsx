@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import { t } from '../strings';
-import { db, getSetting, setSetting } from '../lib/db';
-import { breakdown, gradeable } from '../lib/grade';
-import { explainErrorsPrompt } from '../lib/prompts';
-import type { Attempt, Quiz } from '../lib/types';
+import { changeQuiz, db, getSetting, setSetting } from '../lib/db';
+import { breakdown, gradeable, isDefaultMarking, isDisputed, markedScore, markingOf } from '../lib/grade';
+import { doubleCheckPrompt, explainErrorsPrompt } from '../lib/prompts';
+import type { Attempt, Question, Quiz } from '../lib/types';
+import { plain } from '../lib/rich';
 import { copyWithToast, fmtTime, go, Header, Rich, toast } from '../ui';
 
 const L = (i: number) => 'ABCDEF'[i];
@@ -16,6 +17,7 @@ export function Result({ id }: { id: string }) {
   const [filter, setFilter] = useState<Filter>('all');
   const [incSkipped, setIncSkipped] = useState(true);
   const [similar, setSimilar] = useState(true);
+  const [disputing, setDisputing] = useState<number | null>(null);
 
   useEffect(() => {
     (async () => {
@@ -60,6 +62,32 @@ export function Result({ id }: { id: string }) {
       return true;
     });
 
+  /** Change one question's answer key (or leave it out), then re-score every finished attempt of this quiz. */
+  const changeKey = async (qi: number, change: (q: Question) => Question) => {
+    const next = await changeQuiz(quiz.id, old => ({ ...old, questions: old.questions.map((q, i) => (i === qi ? change(q) : q)) }));
+    if (!next) return setMissing(true);
+    setAtt((await db.attempts.get(att.id)) ?? att);
+    setQuiz(next);
+    setDisputing(null);
+    toast(t.result.rescored);
+  };
+  // The key the AI gave is kept once, so "Undo" can always restore it.
+  const remember = (q: Question) => ('key_was' in (q.extra ?? {}) ? q.extra! : { ...(q.extra ?? {}), key_was: q.answer });
+  const setKey = (qi: number, answer: number) =>
+    changeKey(qi, q => {
+      const { disputed: _, ...extra } = remember(q);
+      return { ...q, answer, extra };
+    });
+  const dispute = (qi: number) => changeKey(qi, q => ({ ...q, extra: { ...remember(q), disputed: true } }));
+  const undoKey = (qi: number) =>
+    changeKey(qi, q => {
+      const { key_was, disputed: _, ...extra } = q.extra ?? {};
+      return { ...q, answer: key_was as number | null, extra };
+    });
+
+  const marking = markingOf(att);
+  const marked = !isDefaultMarking(marking) ? markedScore(b, marking) : null;
+
   const copyErrors = () => {
     setSetting('errorsPrompt', { incSkipped, similar });
     const text = explainErrorsPrompt(quiz, att, incSkipped, similar ? Math.min(10, Math.max(3, errorsCount)) : 0);
@@ -85,6 +113,7 @@ export function Result({ id }: { id: string }) {
                 {b.correct}
                 <small>/{graded}</small>
               </div>
+              {marked && <p class="marks">{t.result.marks(marked.score, marked.max, t.result.markingRule(marking.correct, marking.wrong))}</p>}
               <p class="muted small">{t.result.meta(att.mode === 'practice', att.attempt, fmtTime(att.seconds), graded ? fmtTime(att.seconds / Math.max(1, b.correct + b.wrong)) : null)}</p>
             </div>
           </div>
@@ -157,6 +186,8 @@ export function Result({ id }: { id: string }) {
           {list.map(({ qi, pos, q, choice }) => {
             const ok = gradeable(q);
             const status = !ok ? 'ungraded' : choice === null ? 'skipped' : choice === q.answer ? 'right' : 'wrong';
+            const changed = q.extra && 'key_was' in q.extra;
+            const open = disputing === qi;
             return (
               <li key={qi} class={'card question ' + status}>
                 <div class="q-top">
@@ -165,21 +196,58 @@ export function Result({ id }: { id: string }) {
                 </div>
                 <Rich as="div" class="q-text" text={q.q} />
                 {q.image && <img class="q-img" src={q.image} alt="" loading="lazy" />}
-                <div class="options static">
+                {open && <p class="key-help small">{t.result.keyHelp}</p>}
+                <div class={'options static' + (open ? ' picking' : '')}>
                   {q.options.map((o, i) => {
                     let cls = 'option';
                     if (ok && i === q.answer) cls += ' right';
                     else if (i === choice) cls += ' wrong';
-                    return (
-                      <div key={i} class={cls}>
+                    const body = (
+                      <>
                         <span class="letter">{L(i)}</span>
                         <Rich class="opt-text" text={o} />
                         {i === choice && <span class="you">{t.result.yourAnswer}</span>}
+                      </>
+                    );
+                    return open ? (
+                      <button key={i} class={cls} aria-label={t.take.optionAria(i, o)} onClick={() => setKey(qi, i)}>
+                        {body}
+                      </button>
+                    ) : (
+                      <div key={i} class={cls}>
+                        {body}
                       </div>
                     );
                   })}
                 </div>
+                {choice === null && att.answers[qi]?.removed_option && <p class="key-note small">{t.result.optionGone(plain(att.answers[qi].removed_option))}</p>}
                 {q.explanation && <Rich as="div" class="explain" text={q.explanation} />}
+                {changed ? (
+                  <p class="key-note small">
+                    {isDisputed(q) ? t.result.keyDisputed : t.result.keyChanged(q.answer ?? 0)}{' '}
+                    <button class="link" onClick={() => undoKey(qi)}>
+                      {t.result.undo}
+                    </button>
+                  </p>
+                ) : open ? (
+                  <div class="row wrap">
+                    <button class="btn ghost" onClick={() => dispute(qi)}>
+                      {t.result.notSure}
+                    </button>
+                    <button class="btn ghost" onClick={() => copyWithToast(doubleCheckPrompt([q]), t.result.askCopied)}>
+                      {t.result.askAI}
+                    </button>
+                    <button class="btn ghost" onClick={() => setDisputing(null)}>
+                      {t.result.cancel}
+                    </button>
+                  </div>
+                ) : (
+                  q.answer !== null && (
+                    <button class="link small key-link" onClick={() => setDisputing(qi)}>
+                      {t.result.keyWrong}
+                    </button>
+                  )
+                )}
               </li>
             );
           })}

@@ -36,7 +36,8 @@ export function Toasts() {
     let n = 0;
     pushToast = msg => {
       const id = ++n;
-      setItems(xs => [...xs.slice(-2), { id, msg }]);
+      // The same message again replaces the old one instead of stacking over the page.
+      setItems(xs => [...xs.filter(x => x.msg !== msg).slice(-2), { id, msg }]);
       setTimeout(() => setItems(xs => xs.filter(x => x.id !== id)), 2600);
     };
   }, []);

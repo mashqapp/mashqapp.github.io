@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'preact/hooks';
 import { t } from '../strings';
-import { db, getSetting, newId, nextAttemptNumber, setSetting } from '../lib/db';
-import { applyCorrections } from '../lib/corrections';
+import { changeQuiz, db, getSetting, newId, nextAttemptNumber, setSetting } from '../lib/db';
+import { DEFAULT_MARKING } from '../lib/grade';
+import { applyCorrections, mergeQuestions } from '../lib/corrections';
+import { parseQuestions } from '../lib/parse';
 import { doubleCheckPrompt } from '../lib/prompts';
-import type { Attempt, Quiz } from '../lib/types';
-import { copyWithToast, fmtTime, go, Header, toast } from '../ui';
+import type { Attempt, Marking, Quiz } from '../lib/types';
+import { copyWithToast, Dialog, fmtTime, go, Header, toast } from '../ui';
 
 type TimerChoice = 'per60' | 'per30' | 'per90' | 'none';
 interface StartPrefs {
@@ -13,6 +15,11 @@ interface StartPrefs {
   shuffle: boolean;
 }
 const DEFAULT_PREFS: StartPrefs = { mode: 'test', timer: 'per60', shuffle: false };
+
+const MARKING_PRESETS = { plain: { correct: 1, wrong: 0 }, ecat: { correct: 4, wrong: 0 }, quarter: { correct: 1, wrong: 0.25 }, third: { correct: 1, wrong: 1 / 3 }, minus1: { correct: 4, wrong: 1 } } as const;
+type MarkingKey = keyof typeof MARKING_PRESETS | 'custom';
+const presetOf = (m?: Marking): MarkingKey =>
+  !m ? 'plain' : ((Object.keys(MARKING_PRESETS) as (keyof typeof MARKING_PRESETS)[]).find(k => MARKING_PRESETS[k].correct === m.correct && Math.abs(MARKING_PRESETS[k].wrong - m.wrong) < 1e-9) ?? 'custom');
 
 function shuffled(n: number): number[] {
   const a = [...Array(n).keys()];
@@ -28,12 +35,19 @@ export function Start({ id }: { id: string }) {
   const [prefs, setPrefs] = useState<StartPrefs>(DEFAULT_PREFS);
   const [active, setActive] = useState<Attempt | undefined>();
   const [fixes, setFixes] = useState('');
+  const [more, setMore] = useState('');
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState({ title: '', subject: '', topics: '' });
+  const [subjects, setSubjects] = useState<string[]>([]);
+  const [customMarking, setCustomMarking] = useState(false);
 
   useEffect(() => {
     (async () => {
       setQuiz((await db.quizzes.get(id)) ?? null);
       setPrefs({ ...DEFAULT_PREFS, ...(await getSetting<Partial<StartPrefs>>('start', {})) });
       setActive(await db.attempts.where({ quiz_id: id, status: 'active' }).first());
+      const all = await db.quizzes.toArray();
+      setSubjects([...new Set(all.map(q => q.subject).filter((x): x is string => !!x))].sort());
     })();
   }, [id]);
 
@@ -64,6 +78,37 @@ export function Start({ id }: { id: string }) {
     setSetting('start', next);
   };
 
+  const change = async (fn: (q: Quiz) => Quiz) => setQuiz((await changeQuiz(quiz.id, fn)) ?? null);
+  const markingKey: MarkingKey = customMarking ? 'custom' : presetOf(quiz.marking);
+  const setMarking = (m: Marking) => change(q => ({ ...q, marking: m }));
+
+  const openEdit = () => {
+    setDraft({ title: quiz.title, subject: quiz.subject ?? '', topics: (quiz.topics ?? []).join(', ') });
+    setEditing(true);
+  };
+  const saveEdit = async () => {
+    const topics = draft.topics.split(/[,،]/).map(x => x.trim()).filter(Boolean);
+    await change(({ subject: _s, topics: _t, ...rest }) => ({
+      ...rest,
+      title: draft.title.trim() || rest.title,
+      ...(draft.subject.trim() ? { subject: draft.subject.trim() } : {}),
+      ...(topics.length ? { topics } : {}),
+    }));
+    setEditing(false);
+    toast(t.start.saved);
+  };
+
+  const addMore = async () => {
+    const r = parseQuestions(more);
+    const incoming = r.quiz.questions;
+    if (!incoming.length) return toast(t.start.addNothing);
+    let m = mergeQuestions(quiz, incoming);
+    await change(q => (m = mergeQuestions(q, incoming)).quiz);
+    setMore('');
+    const problems = r.issues.filter(i => i.level === 'major').length;
+    toast(t.start.added(m.added, m.replaced) + (problems ? t.start.addProblems(problems) : ''));
+  };
+
   const begin = async () => {
     const attempt: Attempt = {
       id: newId(),
@@ -76,6 +121,7 @@ export function Start({ id }: { id: string }) {
       order: prefs.shuffle ? shuffled(n) : [...Array(n).keys()],
       answers: {},
       flags: [],
+      marking: quiz.marking ?? DEFAULT_MARKING,
       total: n,
       status: 'active',
     };
@@ -91,8 +137,14 @@ export function Start({ id }: { id: string }) {
           {t.common.backToQuizzes}
         </a>
         <section class="card">
-          <h1>{quiz.title}</h1>
+          <div class="row between top">
+            <h1>{quiz.title}</h1>
+            <button class="btn ghost small-btn" onClick={openEdit}>
+              {t.start.edit}
+            </button>
+          </div>
           {quiz.subtitle && <p class="muted">{quiz.subtitle}</p>}
+          {(quiz.subject || quiz.topics?.length) && <p class="muted small">{[quiz.subject, ...(quiz.topics ?? [])].filter(Boolean).join(' · ')}</p>}
           <p class="muted">{t.start.summary(n, limit ? fmtTime(limit) : null)}</p>
 
           {active && (
@@ -128,6 +180,55 @@ export function Start({ id }: { id: string }) {
             </select>
           </label>
 
+          <label class="field">
+            <span>{t.start.marking}</span>
+            <select
+              value={markingKey}
+              onChange={e => {
+                const k = (e.target as HTMLSelectElement).value as MarkingKey;
+                setCustomMarking(k === 'custom');
+                if (k !== 'custom') setMarking(MARKING_PRESETS[k]);
+              }}
+            >
+              {(Object.keys(t.start.markingOptions) as MarkingKey[]).map(k => (
+                <option value={k}>{t.start.markingOptions[k]}</option>
+              ))}
+            </select>
+            {!!quiz.marking?.wrong && <small class="muted">{t.start.markingHelp}</small>}
+          </label>
+          {markingKey === 'custom' && (
+            <div class="row wrap two">
+              <label class="field">
+                <span>{t.start.marksRight}</span>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min={0.25}
+                  step={0.25}
+                  value={quiz.marking?.correct ?? 1}
+                  onChange={e => {
+                    const v = +(e.target as HTMLInputElement).value;
+                    if (v > 0) setMarking({ correct: v, wrong: quiz.marking?.wrong ?? 0 });
+                  }}
+                />
+              </label>
+              <label class="field">
+                <span>{t.start.marksWrong}</span>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min={0}
+                  step={0.25}
+                  value={+(quiz.marking?.wrong ?? 0).toFixed(2)}
+                  onChange={e => {
+                    const v = +(e.target as HTMLInputElement).value;
+                    if (v >= 0) setMarking({ correct: quiz.marking?.correct ?? 1, wrong: v });
+                  }}
+                />
+              </label>
+            </div>
+          )}
+
           <label class="check">
             <input type="checkbox" checked={prefs.shuffle} onChange={e => update({ shuffle: (e.target as HTMLInputElement).checked })} />
             {t.start.shuffle}
@@ -138,9 +239,18 @@ export function Start({ id }: { id: string }) {
           </button>
         </section>
 
-        {quiz.questions.some(q => q.answer !== null) && (
-          <section class="card">
-            <h2>{t.doubleCheck.button}</h2>
+        <section class="card">
+          <h2>{t.start.questionsTitle}</h2>
+          <details class="more">
+            <summary>{t.start.addTitle}</summary>
+            <p class="muted small">{t.start.addHelp}</p>
+            <textarea class="paste short" value={more} onInput={e => setMore((e.target as HTMLTextAreaElement).value)} spellcheck={false} aria-label={t.start.addTitle} />
+            <button class="btn primary" onClick={addMore}>
+              {t.start.add}
+            </button>
+          </details>
+          {quiz.questions.some(q => q.answer !== null) && (
+            <>
             <p class="muted small">{t.doubleCheck.help}</p>
             <button class="btn" onClick={() => copyWithToast(doubleCheckPrompt(quiz.questions.filter(q => q.answer !== null)), t.doubleCheck.copied)}>
               {t.doubleCheck.button}
@@ -152,11 +262,14 @@ export function Start({ id }: { id: string }) {
               <button
                 class="btn primary"
                 onClick={async () => {
-                  const r = applyCorrections(quiz, fixes);
+                  let r = applyCorrections(quiz, fixes);
+                  if (r.kind === 'updated')
+                    await change(q => {
+                      r = applyCorrections(q, fixes);
+                      return r.kind === 'updated' ? r.quiz : q;
+                    });
                   if (r.kind === 'all-correct') return toast(t.doubleCheck.allCorrect);
                   if (r.kind === 'none') return toast(t.doubleCheck.nothingApplied);
-                  await db.quizzes.put(r.quiz);
-                  setQuiz(r.quiz);
                   setFixes('');
                   toast(t.doubleCheck.applied(r.numbers));
                 }}
@@ -164,9 +277,29 @@ export function Start({ id }: { id: string }) {
                 {t.doubleCheck.apply}
               </button>
             </details>
-          </section>
-        )}
+            </>
+          )}
+        </section>
       </main>
+      <Dialog open={editing} title={t.start.editTitle} confirm={t.start.save} onCancel={() => setEditing(false)} onConfirm={saveEdit}>
+        <label class="field">
+          <span>{t.start.name}</span>
+          <input value={draft.title} maxLength={120} onInput={e => setDraft({ ...draft, title: (e.target as HTMLInputElement).value })} />
+        </label>
+        <label class="field">
+          <span>{t.start.subject}</span>
+          <input list="subjects" value={draft.subject} placeholder={t.start.subjectPlaceholder} onInput={e => setDraft({ ...draft, subject: (e.target as HTMLInputElement).value })} />
+          <datalist id="subjects">
+            {subjects.map(x => (
+              <option value={x} />
+            ))}
+          </datalist>
+        </label>
+        <label class="field">
+          <span>{t.start.topics}</span>
+          <input value={draft.topics} placeholder={t.start.topicsPlaceholder} onInput={e => setDraft({ ...draft, topics: (e.target as HTMLInputElement).value })} />
+        </label>
+      </Dialog>
     </>
   );
 }

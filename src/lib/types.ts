@@ -17,6 +17,12 @@ export interface Question {
   extra?: Record<string, unknown>;
 }
 
+/** Marks per correct answer and marks taken off per wrong answer. Skipped questions score 0. */
+export interface Marking {
+  correct: number;
+  wrong: number;
+}
+
 export interface Quiz {
   id: string;
   schema: 1;
@@ -28,6 +34,8 @@ export interface Quiz {
   exam?: string;
   /** Seconds for the whole test. */
   time_limit?: number;
+  /** Absent = 1 mark each, no negative marking. */
+  marking?: Marking;
   source?: string;
   note?: string;
   questions: Question[];
@@ -68,6 +76,8 @@ export interface AnswerRecord {
   /** Seconds spent on this question (accumulated while it was the focus). */
   time_sec?: number;
   at_sec?: number;
+  /** The text the student picked, when a later correction removed that option from the question. */
+  removed_option?: string;
 }
 
 export interface Attempt {
@@ -83,6 +93,8 @@ export interface Attempt {
   order: number[];
   answers: Record<number, AnswerRecord>;
   flags?: number[];
+  /** The quiz's marking when this attempt started. Absent on attempts from before marking existed: 1 mark each. */
+  marking?: Marking;
   score?: number;
   graded?: number;
   total: number;

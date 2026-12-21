@@ -2,9 +2,9 @@ import { useMemo, useState } from 'preact/hooks';
 import { t } from '../strings';
 import { contentId, db } from '../lib/db';
 import { parseQuestions } from '../lib/parse';
-import { clearPending, getPendingMeta, getPendingText } from '../lib/pending';
+import { clearPending, getPendingMeta, getPendingText, quizFromPaste } from '../lib/pending';
 import { doubleCheckPrompt, fixIssuesPrompt } from '../lib/prompts';
-import type { Issue, Quiz } from '../lib/types';
+import type { Issue } from '../lib/types';
 import { copyWithToast, go, Header, Rich, toast } from '../ui';
 
 const ICON = { block: '⛔', major: '⚠️', minor: 'ℹ️' } as const;
@@ -36,18 +36,7 @@ export function Import() {
     if (existing) {
       toast(t.import.alreadyHave);
     } else {
-      const quiz: Quiz = {
-        ...result.quiz,
-        title: name,
-        id,
-        source: result.quiz.source ?? 'ai',
-        ...(meta.time_limit && !result.quiz.time_limit ? { time_limit: meta.time_limit } : {}),
-        ...(meta.exam && !result.quiz.exam ? { exam: meta.exam } : {}),
-        ...(meta.subject && !result.quiz.subject ? { subject: meta.subject } : {}),
-        created: now,
-        updated: now,
-      };
-      await db.quizzes.add(quiz);
+      await db.quizzes.add(quizFromPaste(result.quiz, meta, id, name, now));
     }
     clearPending();
     go('quiz', id);

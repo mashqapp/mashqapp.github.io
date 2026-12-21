@@ -3,6 +3,7 @@
 // - Each schema change = a new this.version(N).stores(...).upgrade(tx => ...) that converts in place.
 // - Records keep unknown fields (`extra`), so newer data survives an older tab.
 import Dexie, { type Table } from 'dexie';
+import { moveAnswers, regradeAll } from './grade';
 import type { Attempt, Quiz } from './types';
 
 export interface KV {
@@ -68,6 +69,25 @@ export async function setSetting(key: string, value: unknown) {
 export async function nextAttemptNumber(quizId: string): Promise<number> {
   const all = await db.attempts.where('quiz_id').equals(quizId).toArray();
   return all.reduce((m, a) => Math.max(m, a.attempt), 0) + 1;
+}
+
+/**
+ * The one way to change a saved quiz. Works on the stored copy (another tab may have changed it), and when the
+ * questions changed, moves saved answers to the right options and re-scores finished attempts, all or nothing.
+ * `fn` must not wait for anything. Returns undefined when the quiz is no longer here.
+ */
+export async function changeQuiz(id: string, fn: (quiz: Quiz) => Quiz): Promise<Quiz | undefined> {
+  return db.transaction('rw', db.quizzes, db.attempts, async () => {
+    const old = await db.quizzes.get(id);
+    if (!old) return undefined;
+    const next: Quiz = { ...fn(old), id, updated: new Date().toISOString() };
+    await db.quizzes.put(next);
+    if (next.questions !== old.questions) {
+      const moved = (await db.attempts.where('quiz_id').equals(id).toArray()).map(a => moveAnswers(old, next, a));
+      await db.attempts.bulkPut([...moved.filter(a => a.status !== 'done'), ...regradeAll(next, moved)]);
+    }
+    return next;
+  });
 }
 
 /** Delete a quiz and its attempts. Only called from an explicit user action. */

@@ -21,4 +21,4 @@ Static site (GitHub Pages, account `mashqapp`, repo `mashqapp.github.io`): paste
 Preact + Vite + TypeScript. Planned: KaTeX, Dexie, jsonrepair, lz-string, vite-plugin-pwa, Playwright for viewport screenshots. Push to `main` deploys via `.github/workflows/deploy.yml`.
 
 ## Related
-The original local quiz tool is `E:\Claude\Study\Entry Test\data\tools\quiz.mjs`; its `Questions.json` files must keep importing.
+The original local quiz tool is `E:\Claude\Personal\Study\Entry Test\data\tools\quiz.mjs`; its `Questions.json` files must keep importing.

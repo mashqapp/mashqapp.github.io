@@ -50,11 +50,11 @@
 - **Must:** **Ask AI to double-check answers** prompt (AI answer keys are often wrong; this catches it before the test).
 - **Nice:** named presets ("ECAT Maths drill").
 
-### Thu 17 Dec · Managing quizzes + answer disputes
+### Thu 17 Dec · Managing quizzes + answer disputes ✅ (finished 21 Dec)
 - **Must:** **Add to quiz** (join multi-part replies; replace fixed questions). Edit quiz: rename, subject, topics. Library search and grouping by subject.
-- **Must:** **marking schemes**: marks per correct answer and negative marking per wrong answer, set per quiz or by exam preset (e.g. ECAT-style +4 / −1). Results show raw and marked scores.
+- **Must:** **marking schemes**: marks per correct answer and negative marking per wrong answer, set per quiz or by exam preset (e.g. ECAT-style: 4 marks each, no negative marking). Results show raw and marked scores. Each attempt keeps the marking it was taken with.
 - **Must:** **"I think this answer is wrong"** on results: mark a question's key as disputed or change it; the score updates and a prompt to ask the AI is offered.
-- **Nice:** duplicate a quiz; delete with undo.
+- **Nice (not built):** duplicate a quiz; delete with undo.
 
 ### Fri 18 Dec · Brand day
 - **How:** run the installed **frontend-design-deslop** skill: commit to brand words first, then a `DESIGN.md` of tokens every screen follows, so Mashq doesn't look like a generic AI-made site.
