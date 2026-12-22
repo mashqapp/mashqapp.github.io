@@ -5,3 +5,8 @@ dist/
 Thumbs.db
 test-results/
 playwright-report/
+
+# This repo is public. Only our own tests may go in library/; copyrighted or private ones must stay out.
+library/*
+!library/README.md
+!library/Mashq Tests/

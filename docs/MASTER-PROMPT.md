@@ -61,9 +61,10 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | Corrections, merging | `src/lib/corrections.ts` | Applies AI corrections; joins new questions into a saved quiz |
 | Scoring | `src/lib/grade.ts` | Score, right/wrong/skipped, negative marking, disputed questions, re-scoring, moving answers when options change |
 | Library | `src/lib/library.ts` | Search and grouping of saved quizzes on Home |
+| Ready-made tests | `library/`, `src/lib/readyMade.ts`, `vite.config.ts` | Public tests shipped with the site; each opens as a normal saved quiz ([rules](../library/README.md)) |
 | Storage | `src/lib/db.ts` | Three stores: quizzes, attempts, and `kv` for settings |
 | Appearance | `src/lib/appearance.ts` | Theme and text size, applied before the first paint |
-| Screens | `src/pages/` | Home, Ask, Import, Start, Take, Result, Settings |
+| Screens | `src/pages/` | Home, Library (ready-made tests), Ask, Import, Start, Take, Result, Settings |
 | Shared pieces | `src/ui.tsx` | Routing, dialogs, messages, rich text (maths and right-to-left Urdu) |
 
 **Traps already found:**

@@ -7,6 +7,7 @@ import { installErrorLogging, logError, problemReport } from './lib/report';
 import { Ask } from './pages/Ask';
 import { Home } from './pages/Home';
 import { Import } from './pages/Import';
+import { Library } from './pages/Library';
 import { Result } from './pages/Result';
 import { Settings } from './pages/Settings';
 import { Start } from './pages/Start';
@@ -71,6 +72,7 @@ export function App() {
   else if (page === 'result' && id) view = <Result key={id} id={id} />;
   else if (page === 'settings') view = <Settings />;
   else if (page === 'ask') view = <Ask />;
+  else if (page === 'library') view = <Library />;
   else view = <Home />;
 
   return (

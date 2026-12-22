@@ -1140,6 +1140,26 @@ button.link {
 .options.picking button.option:hover {
   background: var(--tint);
 }
+/* the parts of a ready-made test */
+.lib-item > details {
+  grid-column: 1 / -1;
+}
+.part-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--s-2);
+}
+.part-list .btn {
+  width: 100%;
+  justify-content: space-between;
+  text-align: start;
+  gap: var(--s-3);
+}
+.part-list .btn .small {
+  flex: none;
+}
 .lib-search {
   width: 100%;
   margin-bottom: var(--s-3);

@@ -4,6 +4,18 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 22 December 2026 · Ready-made tests
+
+**New for students**
+- **Ready-made tests**, from a card on the home page: tests that come with the site, by collection and subject. The first is Maths, Number Systems & Complex Numbers: 150 MCQs with explanations.
+- Take the whole test or **one part** of it (7 parts of 20 to 24 questions).
+- It opens as a normal quiz, so timer, marking, results and "Answer key wrong?" all work. Opening it again returns to the same saved copy.
+
+**New in the project**
+- `library/`: one file per test. To add one, drop in a file ([README](../library/README.md)). The build stops if a file has a problem.
+- Only the list loads with the site. Questions download when a test is opened.
+- The repo is public, so `.gitignore` lets in only `Mashq Tests`. Copyrighted questions stay out.
+
 ## 21 December 2026 · New logo on the site
 
 **New on screen**

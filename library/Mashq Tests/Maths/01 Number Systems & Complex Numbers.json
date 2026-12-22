@@ -1,0 +1,1848 @@
+{
+ "title": "Number Systems & Complex Numbers",
+ "subtitle": "Complete chapter practice: 150 MCQs",
+ "subject": "Maths",
+ "topics": [
+  "Number Systems",
+  "Complex Numbers"
+ ],
+ "level": "entry",
+ "source": "ai",
+ "sections": [
+  {
+   "name": "Types of Numbers",
+   "questions": [
+    {
+     "n": 1,
+     "q": "Which of these numbers is irrational?",
+     "options": {
+      "A": "$0.363636\\dots$",
+      "B": "$\\sqrt{7}$",
+      "C": "$\\sqrt{49}$",
+      "D": "$\\frac{22}{7}$"
+     },
+     "answer": "B",
+     "explanation": "7 is not a perfect square. The others are 7, a fraction and a recurring decimal."
+    },
+    {
+     "n": 2,
+     "q": "$\\mathbb{Q} \\cap \\mathbb{Q}'$ is equal to:",
+     "options": {
+      "A": "$\\{0\\}$",
+      "B": "$\\mathbb{R}$",
+      "C": "$\\phi$",
+      "D": "$\\mathbb{Q}$"
+     },
+     "answer": "C",
+     "explanation": "No number is both rational and irrational."
+    },
+    {
+     "n": 3,
+     "q": "Which of these is **not** a rational number?",
+     "options": {
+      "A": "$\\sqrt{0.9}$",
+      "B": "$0$",
+      "C": "$\\sqrt{0.09}$",
+      "D": "$\\sqrt{\\dfrac{4}{9}}$"
+     },
+     "answer": "A",
+     "explanation": "$\\sqrt{0.09} = 0.3$ and $\\sqrt{\\frac{4}{9}} = \\frac{2}{3}$, but $0.9 = \\frac{9}{10}$ is not a perfect square."
+    },
+    {
+     "n": 4,
+     "q": "Which of these numbers is neither prime nor composite?",
+     "options": {
+      "A": "$1$",
+      "B": "$3$",
+      "C": "$4$",
+      "D": "$2$"
+     },
+     "answer": "A",
+     "explanation": "1 has only one factor. A prime has exactly two."
+    },
+    {
+     "n": 5,
+     "q": "How many even numbers are prime?",
+     "options": {
+      "A": "$2$",
+      "B": "$0$",
+      "C": "$1$",
+      "D": "Infinitely many"
+     },
+     "answer": "C",
+     "explanation": "Only 2. Every other even number is divisible by 2."
+    },
+    {
+     "n": 6,
+     "q": "$0.888\\dots$ is equal to:",
+     "options": {
+      "A": "$\\frac{22}{25}$",
+      "B": "$\\frac{4}{5}$",
+      "C": "$\\frac{8}{9}$",
+      "D": "$\\frac{8}{11}$"
+     },
+     "answer": "C",
+     "explanation": "One repeating digit goes over one 9."
+    },
+    {
+     "n": 7,
+     "q": "$0.454545\\dots$ is equal to:",
+     "options": {
+      "A": "$\\frac{5}{9}$",
+      "B": "$\\frac{5}{11}$",
+      "C": "$\\frac{9}{20}$",
+      "D": "$\\frac{1}{2}$"
+     },
+     "answer": "B",
+     "explanation": "$\\frac{45}{99} = \\frac{5}{11}$"
+    },
+    {
+     "n": 8,
+     "q": "$0.2777\\dots$ is equal to:",
+     "options": {
+      "A": "$\\frac{27}{100}$",
+      "B": "$\\frac{3}{11}$",
+      "C": "$\\frac{5}{16}$",
+      "D": "$\\frac{5}{18}$"
+     },
+     "answer": "D",
+     "explanation": "$\\frac{27 - 2}{90} = \\frac{25}{90} = \\frac{5}{18}$"
+    },
+    {
+     "n": 9,
+     "q": "Which of these is a prime number?",
+     "options": {
+      "A": "$119$",
+      "B": "$143$",
+      "C": "$127$",
+      "D": "$133$"
+     },
+     "answer": "C",
+     "explanation": "$119 = 7 \\times 17$, $133 = 7 \\times 19$, $143 = 11 \\times 13$"
+    },
+    {
+     "n": 10,
+     "q": "Which of these is **not** a prime number?",
+     "options": {
+      "A": "$223$",
+      "B": "$221$",
+      "C": "$211$",
+      "D": "$227$"
+     },
+     "answer": "B",
+     "explanation": "$221 = 13 \\times 17$"
+    },
+    {
+     "n": 11,
+     "q": "To check whether 257 is prime, what is the largest prime you need to test?",
+     "options": {
+      "A": "$19$",
+      "B": "$11$",
+      "C": "$17$",
+      "D": "$13$"
+     },
+     "answer": "D",
+     "explanation": "$\\sqrt{257}$ is just over 16, and the largest prime below that is 13."
+    },
+    {
+     "n": 12,
+     "q": "The prime factorisation of 299 is:",
+     "options": {
+      "A": "$17 \\times 17$",
+      "B": "$7 \\times 43$",
+      "C": "$11 \\times 29$",
+      "D": "$13 \\times 23$"
+     },
+     "answer": "D",
+     "explanation": "Test for 13: $29 + 4 \\times 9 = 65$, which is divisible by 13."
+    },
+    {
+     "n": 13,
+     "q": "A decimal that never ends and never repeats represents:",
+     "options": {
+      "A": "a rational number",
+      "B": "a natural number",
+      "C": "an irrational number",
+      "D": "an integer"
+     },
+     "answer": "C",
+     "explanation": "Ending or repeating decimals are rational. The rest are irrational."
+    },
+    {
+     "n": 14,
+     "q": "The product of a non-zero rational number and an irrational number is always:",
+     "options": {
+      "A": "irrational",
+      "B": "zero",
+      "C": "an integer",
+      "D": "rational"
+     },
+     "answer": "A",
+     "explanation": "For example $3 \\times \\sqrt{2} = 3\\sqrt{2}$."
+    },
+    {
+     "n": 15,
+     "q": "$\\sqrt{2} \\times \\sqrt{8}$ is:",
+     "options": {
+      "A": "a negative integer",
+      "B": "a natural number",
+      "C": "an irrational number",
+      "D": "a recurring decimal"
+     },
+     "answer": "B",
+     "explanation": "$\\sqrt{16} = 4$"
+    },
+    {
+     "n": 16,
+     "q": "Which statement about 0 is true?",
+     "options": {
+      "A": "It is an even integer",
+      "B": "It is a positive integer",
+      "C": "It is an irrational number",
+      "D": "It is a prime number"
+     },
+     "answer": "A",
+     "explanation": "$0 = 2 \\times 0$, so it is even."
+    },
+    {
+     "n": 17,
+     "q": "The set of non-negative integers is the same as the set of:",
+     "options": {
+      "A": "whole numbers",
+      "B": "all integers",
+      "C": "positive integers",
+      "D": "natural numbers"
+     },
+     "answer": "A",
+     "explanation": "$\\{0, 1, 2, \\dots\\} = \\mathbb{W}$"
+    },
+    {
+     "n": 18,
+     "q": "How many prime numbers lie between 80 and 100?",
+     "options": {
+      "A": "$2$",
+      "B": "$3$",
+      "C": "$4$",
+      "D": "$5$"
+     },
+     "answer": "B",
+     "explanation": "83, 89 and 97. Note that $91 = 7 \\times 13$."
+    },
+    {
+     "n": 19,
+     "q": "Which of these fractions has a terminating decimal?",
+     "options": {
+      "A": "$\\frac{5}{12}$",
+      "B": "$\\frac{7}{30}$",
+      "C": "$\\frac{4}{15}$",
+      "D": "$\\frac{7}{40}$"
+     },
+     "answer": "D",
+     "explanation": "In lowest terms the bottom may only have the factors 2 and 5: $40 = 2^3 \\times 5$."
+    },
+    {
+     "n": 20,
+     "q": "Which statement is correct?",
+     "options": {
+      "A": "$\\pi$ is rational and $\\frac{22}{7}$ is irrational",
+      "B": "Both $\\pi$ and $\\frac{22}{7}$ are irrational",
+      "C": "Both $\\pi$ and $\\frac{22}{7}$ are rational",
+      "D": "$\\pi$ is irrational and $\\frac{22}{7}$ is rational"
+     },
+     "answer": "D",
+     "explanation": "$\\frac{22}{7}$ is only an approximation of $\\pi$."
+    }
+   ]
+  },
+  {
+   "name": "Properties of Real Numbers",
+   "questions": [
+    {
+     "n": 21,
+     "q": "The set $\\{1, -1\\}$ is closed under:",
+     "options": {
+      "A": "both addition and multiplication",
+      "B": "addition",
+      "C": "multiplication",
+      "D": "subtraction"
+     },
+     "answer": "C",
+     "explanation": "Products are only $1$ or $-1$, but $1 + 1 = 2$ is outside the set."
+    },
+    {
+     "n": 22,
+     "q": "Which of these sets is closed under subtraction?",
+     "options": {
+      "A": "Integers",
+      "B": "Natural numbers",
+      "C": "Whole numbers",
+      "D": "Odd integers"
+     },
+     "answer": "A",
+     "explanation": "$2 - 5 = -3$ is not in $\\mathbb{N}$ or $\\mathbb{W}$, and odd − odd is even."
+    },
+    {
+     "n": 23,
+     "q": "The set of odd integers is closed under:",
+     "options": {
+      "A": "addition",
+      "B": "division",
+      "C": "multiplication",
+      "D": "subtraction"
+     },
+     "answer": "C",
+     "explanation": "odd × odd = odd, but odd ± odd = even."
+    },
+    {
+     "n": 24,
+     "q": "The set of irrational numbers is closed under:",
+     "options": {
+      "A": "addition only",
+      "B": "both addition and multiplication",
+      "C": "neither addition nor multiplication",
+      "D": "multiplication only"
+     },
+     "answer": "C",
+     "explanation": "$\\sqrt{2} + (-\\sqrt{2}) = 0$ and $\\sqrt{2} \\times \\sqrt{2} = 2$ are both rational."
+    },
+    {
+     "n": 25,
+     "q": "The set $\\{0, 1\\}$ is closed under:",
+     "options": {
+      "A": "multiplication",
+      "B": "division",
+      "C": "subtraction",
+      "D": "addition"
+     },
+     "answer": "A",
+     "explanation": "Products are 0 or 1. But $1 + 1 = 2$, $0 - 1 = -1$, and $1 \\div 0$ is not defined."
+    },
+    {
+     "n": 26,
+     "q": "The set of real numbers is not closed under division because:",
+     "options": {
+      "A": "division is not commutative",
+      "B": "the answer may be irrational",
+      "C": "the answer may be negative",
+      "D": "division by 0 is not defined"
+     },
+     "answer": "D",
+     "explanation": "Irrational and negative answers are still real. Only division by 0 fails."
+    },
+    {
+     "n": 27,
+     "q": "The multiplicative inverse of $-\\dfrac{7}{4}$ is:",
+     "options": {
+      "A": "$\\frac{7}{4}$",
+      "B": "$1$",
+      "C": "$\\frac{4}{7}$",
+      "D": "$-\\frac{4}{7}$"
+     },
+     "answer": "D",
+     "explanation": "Flip the fraction and keep the sign."
+    },
+    {
+     "n": 28,
+     "q": "The additive inverse of $\\sqrt{3} - 2$ is:",
+     "options": {
+      "A": "$\\sqrt{3} - 2$",
+      "B": "$2 - \\sqrt{3}$",
+      "C": "$\\sqrt{3} + 2$",
+      "D": "$-\\sqrt{3} - 2$"
+     },
+     "answer": "B",
+     "explanation": "Change the sign of every term."
+    },
+    {
+     "n": 29,
+     "q": "$a(b + c) = ab + ac$ is the:",
+     "options": {
+      "A": "distributive property",
+      "B": "closure property",
+      "C": "commutative property",
+      "D": "associative property"
+     },
+     "answer": "A",
+     "explanation": "Multiplication is distributed over addition."
+    },
+    {
+     "n": 30,
+     "q": "$5 + (3 + x) = (5 + 3) + x$ is an example of the:",
+     "options": {
+      "A": "distributive property",
+      "B": "associative property of addition",
+      "C": "additive identity",
+      "D": "commutative property of addition"
+     },
+     "answer": "B",
+     "explanation": "Only the brackets move. The order stays the same."
+    },
+    {
+     "n": 31,
+     "q": "Which real number has no multiplicative inverse?",
+     "options": {
+      "A": "$-1$",
+      "B": "$\\sqrt{2}$",
+      "C": "$1$",
+      "D": "$0$"
+     },
+     "answer": "D",
+     "explanation": "$\\frac{1}{0}$ is not defined."
+    },
+    {
+     "n": 32,
+     "q": "Which of these sets is a field under addition and multiplication?",
+     "options": {
+      "A": "Rational numbers",
+      "B": "Natural numbers",
+      "C": "Integers",
+      "D": "Whole numbers"
+     },
+     "answer": "A",
+     "explanation": "Only $\\mathbb{Q}$ has an inverse for every non-zero member."
+    },
+    {
+     "n": 33,
+     "q": "The set of integers is not a field because:",
+     "options": {
+      "A": "most integers have no multiplicative inverse in the set",
+      "B": "multiplication of integers is not commutative",
+      "C": "it is not closed under addition",
+      "D": "it has no additive identity"
+     },
+     "answer": "A",
+     "explanation": "For example $\\frac{1}{2}$, the inverse of 2, is not an integer."
+    },
+    {
+     "n": 34,
+     "q": "Which of these is a unary operation?",
+     "options": {
+      "A": "Union of sets",
+      "B": "Addition",
+      "C": "Negation",
+      "D": "Multiplication"
+     },
+     "answer": "C",
+     "explanation": "Negation needs one number. The others need two inputs."
+    },
+    {
+     "n": 35,
+     "q": "$xz = yz \\Rightarrow x = y$ is valid for all real $x$ and $y$ if:",
+     "options": {
+      "A": "$x \\neq 0$",
+      "B": "$z \\neq 0$",
+      "C": "$z \\neq 1$",
+      "D": "$z$ is any real number"
+     },
+     "answer": "B",
+     "explanation": "If $z = 0$, both sides are 0 whatever $x$ and $y$ are."
+    },
+    {
+     "n": 36,
+     "q": "If $-3x > 12$, then:",
+     "options": {
+      "A": "$x > -4$",
+      "B": "$x > 4$",
+      "C": "$x < 4$",
+      "D": "$x < -4$"
+     },
+     "answer": "D",
+     "explanation": "Dividing by a negative number flips the sign."
+    },
+    {
+     "n": 37,
+     "q": "If $0 < a < b$, then which statement is true?",
+     "options": {
+      "A": "$-a < -b$",
+      "B": "$\\dfrac{1}{a} > \\dfrac{1}{b}$",
+      "C": "$a^2 > b^2$",
+      "D": "$\\dfrac{1}{a} < \\dfrac{1}{b}$"
+     },
+     "answer": "B",
+     "explanation": "Reciprocals of numbers with the same sign flip the inequality: $2 < 5$ but $\\frac{1}{2} > \\frac{1}{5}$."
+    },
+    {
+     "n": 38,
+     "q": "If $a > b$ and $c > d$, which statement is true for all real numbers?",
+     "options": {
+      "A": "$\\dfrac{a}{c} > \\dfrac{b}{d}$",
+      "B": "$a + c > b + d$",
+      "C": "$a - c > b - d$",
+      "D": "$ac > bd$"
+     },
+     "answer": "B",
+     "explanation": "Inequalities in the same direction can be added. Multiplying them needs all numbers positive."
+    },
+    {
+     "n": 39,
+     "q": "For real $a$ and $b$, exactly one of $a < b$, $a = b$, $a > b$ is true. This is the:",
+     "options": {
+      "A": "reflexive property",
+      "B": "transitive property",
+      "C": "trichotomy property",
+      "D": "cancellation property"
+     },
+     "answer": "C",
+     "explanation": "Trichotomy means three choices, of which exactly one holds."
+    },
+    {
+     "n": 40,
+     "q": "$x = y \\Rightarrow y = x$ is the:",
+     "options": {
+      "A": "reflexive property",
+      "B": "transitive property",
+      "C": "additive property",
+      "D": "symmetric property"
+     },
+     "answer": "D",
+     "explanation": "Reflexive is $x = x$. Transitive needs three numbers."
+    }
+   ]
+  },
+  {
+   "name": "Surds and Absolute Value",
+   "questions": [
+    {
+     "n": 41,
+     "q": "$\\sqrt{12} + \\sqrt{27}$ is equal to:",
+     "options": {
+      "A": "$5\\sqrt{3}$",
+      "B": "$\\sqrt{39}$",
+      "C": "$13\\sqrt{3}$",
+      "D": "$6\\sqrt{3}$"
+     },
+     "answer": "A",
+     "explanation": "$2\\sqrt{3} + 3\\sqrt{3}$"
+    },
+    {
+     "n": 42,
+     "q": "$\\sqrt{50} - \\sqrt{8} + \\sqrt{2}$ is equal to:",
+     "options": {
+      "A": "$6\\sqrt{2}$",
+      "B": "$4\\sqrt{2}$",
+      "C": "$\\sqrt{44}$",
+      "D": "$2\\sqrt{2}$"
+     },
+     "answer": "B",
+     "explanation": "$5\\sqrt{2} - 2\\sqrt{2} + \\sqrt{2}$"
+    },
+    {
+     "n": 43,
+     "q": "$(\\sqrt{7} + \\sqrt{3})(\\sqrt{7} - \\sqrt{3})$ is equal to:",
+     "options": {
+      "A": "$2\\sqrt{21}$",
+      "B": "$10$",
+      "C": "$4$",
+      "D": "$40$"
+     },
+     "answer": "C",
+     "explanation": "$a^2 - b^2 = 7 - 3$"
+    },
+    {
+     "n": 44,
+     "q": "$\\dfrac{1}{\\sqrt{6} - \\sqrt{5}}$ is equal to:",
+     "options": {
+      "A": "$\\sqrt{6} - \\sqrt{5}$",
+      "B": "$1$",
+      "C": "$\\sqrt{6} + \\sqrt{5}$",
+      "D": "$\\dfrac{\\sqrt{6} + \\sqrt{5}}{11}$"
+     },
+     "answer": "C",
+     "explanation": "Multiply by the conjugate. The bottom becomes $6 - 5 = 1$."
+    },
+    {
+     "n": 45,
+     "q": "$\\dfrac{6}{\\sqrt{5} + \\sqrt{2}}$ is equal to:",
+     "options": {
+      "A": "$2(\\sqrt{5} + \\sqrt{2})$",
+      "B": "$6(\\sqrt{5} - \\sqrt{2})$",
+      "C": "$\\dfrac{6(\\sqrt{5} - \\sqrt{2})}{7}$",
+      "D": "$2(\\sqrt{5} - \\sqrt{2})$"
+     },
+     "answer": "D",
+     "explanation": "$\\frac{6(\\sqrt{5} - \\sqrt{2})}{5 - 2}$"
+    },
+    {
+     "n": 46,
+     "q": "If $x = 2 + \\sqrt{3}$, then $x + \\dfrac{1}{x}$ is equal to:",
+     "options": {
+      "A": "$4 + 2\\sqrt{3}$",
+      "B": "$2\\sqrt{3}$",
+      "C": "$1$",
+      "D": "$4$"
+     },
+     "answer": "D",
+     "explanation": "$\\frac{1}{x} = 2 - \\sqrt{3}$, because $4 - 3 = 1$."
+    },
+    {
+     "n": 47,
+     "q": "The reciprocal of $3 - 2\\sqrt{2}$ is:",
+     "options": {
+      "A": "$3 + 2\\sqrt{2}$",
+      "B": "$\\dfrac{3 + 2\\sqrt{2}}{17}$",
+      "C": "$3 - 2\\sqrt{2}$",
+      "D": "$-3 + 2\\sqrt{2}$"
+     },
+     "answer": "A",
+     "explanation": "$9 - 8 = 1$, so the reciprocal is just the conjugate."
+    },
+    {
+     "n": 48,
+     "q": "$\\sqrt{8 + 2\\sqrt{15}}$ is equal to:",
+     "options": {
+      "A": "$\\sqrt{15} + 1$",
+      "B": "$\\sqrt{5} + \\sqrt{3}$",
+      "C": "$\\sqrt{8} + \\sqrt{15}$",
+      "D": "$\\sqrt{6} + \\sqrt{2}$"
+     },
+     "answer": "B",
+     "explanation": "Two numbers with sum 8 and product 15: 5 and 3."
+    },
+    {
+     "n": 49,
+     "q": "$\\sqrt{11 - 2\\sqrt{30}}$ is equal to:",
+     "options": {
+      "A": "$\\sqrt{10} - 1$",
+      "B": "$\\sqrt{11} - \\sqrt{30}$",
+      "C": "$\\sqrt{5} - \\sqrt{6}$",
+      "D": "$\\sqrt{6} - \\sqrt{5}$"
+     },
+     "answer": "D",
+     "explanation": "Sum 11 and product 30: 6 and 5. The bigger one goes first, because a square root is not negative."
+    },
+    {
+     "n": 50,
+     "q": "Which rule is true for all $a, b \\geq 0$?",
+     "options": {
+      "A": "$\\sqrt{a^2 + b^2} = a + b$",
+      "B": "$\\sqrt{a + b} = \\sqrt{a} + \\sqrt{b}$",
+      "C": "$\\sqrt{ab} = \\sqrt{a}\\,\\sqrt{b}$",
+      "D": "$\\sqrt{a} + \\sqrt{b} = \\sqrt{ab}$"
+     },
+     "answer": "C",
+     "explanation": "Roots split over multiplication, not addition: $\\sqrt{9 + 16} = 5$, not 7."
+    },
+    {
+     "n": 51,
+     "q": "$(\\sqrt{5} + \\sqrt{2})^2$ is equal to:",
+     "options": {
+      "A": "$7$",
+      "B": "$7 + 2\\sqrt{10}$",
+      "C": "$3$",
+      "D": "$7 + \\sqrt{10}$"
+     },
+     "answer": "B",
+     "explanation": "$5 + 2 + 2\\sqrt{10}$. Don't forget the middle term."
+    },
+    {
+     "n": 52,
+     "q": "The solution set of $|x| = 7$ is:",
+     "options": {
+      "A": "$\\{7\\}$",
+      "B": "$\\{-7\\}$",
+      "C": "$\\{-7, 7\\}$",
+      "D": "$\\phi$"
+     },
+     "answer": "C",
+     "explanation": "Both 7 and $-7$ are 7 steps from 0."
+    },
+    {
+     "n": 53,
+     "q": "The solution set of $|x - 3| = 8$ is:",
+     "options": {
+      "A": "$\\{5, 11\\}$",
+      "B": "$\\{-11, 5\\}$",
+      "C": "$\\{-5, 11\\}$",
+      "D": "$\\{11\\}$"
+     },
+     "answer": "C",
+     "explanation": "Go 8 steps each way from 3."
+    },
+    {
+     "n": 54,
+     "q": "The solution set of $|2x + 1| = 7$ is:",
+     "options": {
+      "A": "$\\{3, 4\\}$",
+      "B": "$\\{3\\}$",
+      "C": "$\\{-3, 4\\}$",
+      "D": "$\\{-4, 3\\}$"
+     },
+     "answer": "D",
+     "explanation": "$2x + 1 = 7$ gives 3, and $2x + 1 = -7$ gives $-4$."
+    },
+    {
+     "n": 55,
+     "q": "$|x - 4| < 3$ is equivalent to:",
+     "options": {
+      "A": "$1 < x < 7$",
+      "B": "$x < 7$",
+      "C": "$-3 < x < 3$",
+      "D": "$-7 < x < -1$"
+     },
+     "answer": "A",
+     "explanation": "$-3 < x - 4 < 3$, then add 4."
+    },
+    {
+     "n": 56,
+     "q": "$|x| > 5$ is equivalent to:",
+     "options": {
+      "A": "$-5 < x < 5$",
+      "B": "$x > 5$ only",
+      "C": "$x > -5$",
+      "D": "$x < -5$ or $x > 5$"
+     },
+     "answer": "D",
+     "explanation": "Greater than means outside the two ends."
+    },
+    {
+     "n": 57,
+     "q": "The equation $|x + 2| = -3$ has:",
+     "options": {
+      "A": "one solution, $x = 1$",
+      "B": "no solution",
+      "C": "two solutions, $x = -5$ and $x = 1$",
+      "D": "one solution, $x = -5$"
+     },
+     "answer": "B",
+     "explanation": "An absolute value is never negative."
+    },
+    {
+     "n": 58,
+     "q": "For every real number $x$, $\\sqrt{x^2}$ is equal to:",
+     "options": {
+      "A": "$\\pm x$",
+      "B": "$x$",
+      "C": "$|x|$",
+      "D": "$-x$"
+     },
+     "answer": "C",
+     "explanation": "The root is never negative: $\\sqrt{(-5)^2} = 5$."
+    },
+    {
+     "n": 59,
+     "q": "If $x < 0$, then $\\sqrt{x^2} + x$ is equal to:",
+     "options": {
+      "A": "$x^2$",
+      "B": "$2x$",
+      "C": "$-2x$",
+      "D": "$0$"
+     },
+     "answer": "D",
+     "explanation": "For negative $x$, $\\sqrt{x^2} = |x| = -x$."
+    },
+    {
+     "n": 60,
+     "q": "For which pair is $|a + b| < |a| + |b|$?",
+     "options": {
+      "A": "$a = 3,\\ b = -5$",
+      "B": "$a = 0,\\ b = -5$",
+      "C": "$a = 3,\\ b = 5$",
+      "D": "$a = -3,\\ b = -5$"
+     },
+     "answer": "A",
+     "explanation": "$|3 - 5| = 2$ but $3 + 5 = 8$. It is strictly less only when the signs are opposite."
+    },
+    {
+     "n": 61,
+     "q": "The distance between $x$ and $-3$ on the number line is:",
+     "options": {
+      "A": "$|x + 3|$",
+      "B": "$|x| + 3$",
+      "C": "$x + 3$",
+      "D": "$|x - 3|$"
+     },
+     "answer": "A",
+     "explanation": "$|x - (-3)| = |x + 3|$"
+    },
+    {
+     "n": 62,
+     "q": "How many integers satisfy $|x - 1| \\leq 4$?",
+     "options": {
+      "A": "$10$",
+      "B": "$9$",
+      "C": "$7$",
+      "D": "$8$"
+     },
+     "answer": "B",
+     "explanation": "$-3 \\leq x \\leq 5$, which is 9 integers."
+    }
+   ]
+  },
+  {
+   "name": "Complex Numbers and Powers of i",
+   "questions": [
+    {
+     "n": 63,
+     "q": "The imaginary part of $7 - 4i$ is:",
+     "options": {
+      "A": "$-4i$",
+      "B": "$7$",
+      "C": "$-4$",
+      "D": "$4$"
+     },
+     "answer": "C",
+     "explanation": "The imaginary part is $b$, not $bi$."
+    },
+    {
+     "n": 64,
+     "q": "If $(x - 1) + (y + 2)i = 4 - 3i$, then:",
+     "options": {
+      "A": "$x = 5,\\ y = -5$",
+      "B": "$x = 3,\\ y = -1$",
+      "C": "$x = 3,\\ y = -5$",
+      "D": "$x = 5,\\ y = -1$"
+     },
+     "answer": "A",
+     "explanation": "$x - 1 = 4$ and $y + 2 = -3$."
+    },
+    {
+     "n": 65,
+     "q": "$\\sqrt{-16} \\times \\sqrt{-25}$ is equal to:",
+     "options": {
+      "A": "$20i$",
+      "B": "$-20i$",
+      "C": "$20$",
+      "D": "$-20$"
+     },
+     "answer": "D",
+     "explanation": "$4i \\times 5i = 20i^2$. Take out $i$ first."
+    },
+    {
+     "n": 66,
+     "q": "$\\sqrt{-9} + \\sqrt{-16}$ is equal to:",
+     "options": {
+      "A": "$5i$",
+      "B": "$-5$",
+      "C": "$-7$",
+      "D": "$7i$"
+     },
+     "answer": "D",
+     "explanation": "$3i + 4i$"
+    },
+    {
+     "n": 67,
+     "q": "$i^{243}$ is equal to:",
+     "options": {
+      "A": "$-1$",
+      "B": "$-i$",
+      "C": "$1$",
+      "D": "$i$"
+     },
+     "answer": "B",
+     "explanation": "43 leaves remainder 3 when divided by 4, and $i^3 = -i$."
+    },
+    {
+     "n": 68,
+     "q": "$i^{1002}$ is equal to:",
+     "options": {
+      "A": "$-i$",
+      "B": "$i$",
+      "C": "$1$",
+      "D": "$-1$"
+     },
+     "answer": "D",
+     "explanation": "The last two digits, 02, leave remainder 2."
+    },
+    {
+     "n": 69,
+     "q": "$i^{-5}$ is equal to:",
+     "options": {
+      "A": "$i$",
+      "B": "$-i$",
+      "C": "$1$",
+      "D": "$-1$"
+     },
+     "answer": "B",
+     "explanation": "Add 8 to the power: $i^3 = -i$."
+    },
+    {
+     "n": 70,
+     "q": "$i^{20} + i^{21} + i^{22} + i^{23}$ is equal to:",
+     "options": {
+      "A": "$4i$",
+      "B": "$1$",
+      "C": "$4$",
+      "D": "$0$"
+     },
+     "answer": "D",
+     "explanation": "Any four powers in a row add to 0."
+    },
+    {
+     "n": 71,
+     "q": "$1 + i + i^2 + i^3 + \\dots + i^{50}$ is equal to:",
+     "options": {
+      "A": "$1$",
+      "B": "$0$",
+      "C": "$1 + i$",
+      "D": "$i$"
+     },
+     "answer": "D",
+     "explanation": "There are 51 terms. The first 48 cancel, leaving $1 + i - 1$."
+    },
+    {
+     "n": 72,
+     "q": "$(3 + 2i)(1 - 4i)$ is equal to:",
+     "options": {
+      "A": "$11 + 10i$",
+      "B": "$3 - 8i$",
+      "C": "$11 - 10i$",
+      "D": "$-5 - 10i$"
+     },
+     "answer": "C",
+     "explanation": "$3 - 12i + 2i - 8i^2 = 3 + 8 - 10i$"
+    },
+    {
+     "n": 73,
+     "q": "$(3 - 2i)^2$ is equal to:",
+     "options": {
+      "A": "$5 - 12i$",
+      "B": "$9 + 4i$",
+      "C": "$5$",
+      "D": "$13 - 12i$"
+     },
+     "answer": "A",
+     "explanation": "$(9 - 4) - 12i$"
+    },
+    {
+     "n": 74,
+     "q": "$(1 - i)^2$ is equal to:",
+     "options": {
+      "A": "$2$",
+      "B": "$-2i$",
+      "C": "$0$",
+      "D": "$2i$"
+     },
+     "answer": "B",
+     "explanation": "$1 - 2i + i^2$"
+    },
+    {
+     "n": 75,
+     "q": "$\\dfrac{5 + 5i}{2 - i}$ is equal to:",
+     "options": {
+      "A": "$1 + 3i$",
+      "B": "$3 + 3i$",
+      "C": "$1 - 3i$",
+      "D": "$3 + i$"
+     },
+     "answer": "A",
+     "explanation": "$\\frac{(5 + 5i)(2 + i)}{5} = (1 + i)(2 + i)$"
+    },
+    {
+     "n": 76,
+     "q": "$\\dfrac{1}{i^3}$ is equal to:",
+     "options": {
+      "A": "$-1$",
+      "B": "$i$",
+      "C": "$1$",
+      "D": "$-i$"
+     },
+     "answer": "B",
+     "explanation": "$\\frac{1}{-i} = i$"
+    },
+    {
+     "n": 77,
+     "q": "$\\left(\\dfrac{1 + i}{1 - i}\\right)^{10}$ is equal to:",
+     "options": {
+      "A": "$-i$",
+      "B": "$-1$",
+      "C": "$i$",
+      "D": "$1$"
+     },
+     "answer": "B",
+     "explanation": "$\\frac{1 + i}{1 - i} = i$, and $i^{10} = i^2$."
+    },
+    {
+     "n": 78,
+     "q": "$(2, 3)(1, -2)$ is equal to:",
+     "options": {
+      "A": "$(8, 7)$",
+      "B": "$(2, -6)$",
+      "C": "$(8, -1)$",
+      "D": "$(-4, -1)$"
+     },
+     "answer": "C",
+     "explanation": "$(ac - bd,\\ ad + bc) = (2 + 6,\\ -4 + 3)$"
+    },
+    {
+     "n": 79,
+     "q": "The multiplicative identity in the set of complex numbers is:",
+     "options": {
+      "A": "$(0, 0)$",
+      "B": "$(1, 0)$",
+      "C": "$(0, 1)$",
+      "D": "$(1, 1)$"
+     },
+     "answer": "B",
+     "explanation": "$1 = 1 + 0i$"
+    },
+    {
+     "n": 80,
+     "q": "The multiplicative inverse of $(4, -3)$ is:",
+     "options": {
+      "A": "$(\\frac{4}{25}, -\\frac{3}{25})$",
+      "B": "$(\\frac{1}{4}, -\\frac{1}{3})$",
+      "C": "$(\\frac{4}{25}, \\frac{3}{25})$",
+      "D": "$(-\\frac{4}{25}, \\frac{3}{25})$"
+     },
+     "answer": "C",
+     "explanation": "Flip the sign of $b$ and divide by $a^2 + b^2 = 25$."
+    },
+    {
+     "n": 81,
+     "q": "The additive inverse of $-2 + 5i$ is:",
+     "options": {
+      "A": "$2 - 5i$",
+      "B": "$5 - 2i$",
+      "C": "$2 + 5i$",
+      "D": "$-2 - 5i$"
+     },
+     "answer": "A",
+     "explanation": "Change both signs. (Changing only the imaginary sign gives the conjugate.)"
+    },
+    {
+     "n": 82,
+     "q": "Which statement is meaningful and true?",
+     "options": {
+      "A": "$3i > 2i$",
+      "B": "$i > 0$",
+      "C": "$|2 + i| < |3 + 4i|$",
+      "D": "$2 + i < 3 + 4i$"
+     },
+     "answer": "C",
+     "explanation": "Complex numbers have no order, but their moduli are real numbers and can be compared."
+    },
+    {
+     "n": 83,
+     "q": "The smallest positive integer $n$ for which $\\left(\\dfrac{1 + i}{1 - i}\\right)^n = 1$ is:",
+     "options": {
+      "A": "$4$",
+      "B": "$8$",
+      "C": "$1$",
+      "D": "$2$"
+     },
+     "answer": "A",
+     "explanation": "The bracket is $i$, and $i^4 = 1$."
+    },
+    {
+     "n": 84,
+     "q": "$(1 + i)^6$ is equal to:",
+     "options": {
+      "A": "$-8$",
+      "B": "$8$",
+      "C": "$-8i$",
+      "D": "$8i$"
+     },
+     "answer": "C",
+     "explanation": "$(2i)^3 = 8i^3$"
+    },
+    {
+     "n": 85,
+     "q": "The number $0 = 0 + 0i$ is:",
+     "options": {
+      "A": "neither real nor pure imaginary",
+      "B": "real but not pure imaginary",
+      "C": "pure imaginary but not real",
+      "D": "both real and pure imaginary"
+     },
+     "answer": "D",
+     "explanation": "Its imaginary part is 0, so it is real. Its real part is 0, so it is also pure imaginary."
+    },
+    {
+     "n": 86,
+     "q": "If $z = 1 + 2i$, then $z^2 - 2z + 5$ is equal to:",
+     "options": {
+      "A": "$0$",
+      "B": "$4i$",
+      "C": "$10$",
+      "D": "$5$"
+     },
+     "answer": "A",
+     "explanation": "$(-3 + 4i) - (2 + 4i) + 5$"
+    }
+   ]
+  },
+  {
+   "name": "Conjugate and Modulus",
+   "questions": [
+    {
+     "n": 87,
+     "q": "The conjugate of $-5 + 2i$ is:",
+     "options": {
+      "A": "$-5 - 2i$",
+      "B": "$5 - 2i$",
+      "C": "$5 + 2i$",
+      "D": "$2 - 5i$"
+     },
+     "answer": "A",
+     "explanation": "Change the sign of the imaginary part only."
+    },
+    {
+     "n": 88,
+     "q": "If $z = 4 - 7i$, then $z - \\bar{z}$ is equal to:",
+     "options": {
+      "A": "$8$",
+      "B": "$-14i$",
+      "C": "$14i$",
+      "D": "$-14$"
+     },
+     "answer": "B",
+     "explanation": "$2i\\,\\text{Im}(z) = 2i(-7)$. Keep the $i$."
+    },
+    {
+     "n": 89,
+     "q": "For every complex number $z$, $z + \\bar{z}$ is equal to:",
+     "options": {
+      "A": "$0$",
+      "B": "$2i\\,\\text{Im}(z)$",
+      "C": "$2\\,\\text{Re}(z)$",
+      "D": "$|z|^2$"
+     },
+     "answer": "C",
+     "explanation": "The imaginary parts cancel."
+    },
+    {
+     "n": 90,
+     "q": "If $z = 2 - 5i$, then $z\\bar{z}$ is equal to:",
+     "options": {
+      "A": "$-21$",
+      "B": "$29$",
+      "C": "$\\sqrt{29}$",
+      "D": "$21$"
+     },
+     "answer": "B",
+     "explanation": "$a^2 + b^2 = 4 + 25$"
+    },
+    {
+     "n": 91,
+     "q": "If $z = \\bar{z}$, then $z$ must be:",
+     "options": {
+      "A": "of modulus 1",
+      "B": "zero",
+      "C": "pure imaginary",
+      "D": "real"
+     },
+     "answer": "D",
+     "explanation": "$a + bi = a - bi$ gives $b = 0$."
+    },
+    {
+     "n": 92,
+     "q": "If $z \\neq 0$ and $z + \\bar{z} = 0$, then $z$ is:",
+     "options": {
+      "A": "equal to its conjugate",
+      "B": "real",
+      "C": "of modulus 1",
+      "D": "pure imaginary"
+     },
+     "answer": "D",
+     "explanation": "$2a = 0$, so only $bi$ is left."
+    },
+    {
+     "n": 93,
+     "q": "$|-6 + 8i|$ is equal to:",
+     "options": {
+      "A": "$\\sqrt{14}$",
+      "B": "$10$",
+      "C": "$2$",
+      "D": "$14$"
+     },
+     "answer": "B",
+     "explanation": "$\\sqrt{36 + 64}$"
+    },
+    {
+     "n": 94,
+     "q": "$\\left|\\dfrac{8 + 15i}{3 - 4i}\\right|$ is equal to:",
+     "options": {
+      "A": "$\\frac{23}{7}$",
+      "B": "$\\frac{17}{5}$",
+      "C": "$\\frac{17}{25}$",
+      "D": "$\\frac{5}{17}$"
+     },
+     "answer": "B",
+     "explanation": "Take each modulus: $17 \\div 5$."
+    },
+    {
+     "n": 95,
+     "q": "$|(1 + i)^6|$ is equal to:",
+     "options": {
+      "A": "$8$",
+      "B": "$6\\sqrt{2}$",
+      "C": "$64$",
+      "D": "$2\\sqrt{2}$"
+     },
+     "answer": "A",
+     "explanation": "$(\\sqrt{2})^6 = 2^3$"
+    },
+    {
+     "n": 96,
+     "q": "$|(3 - 4i)(12 + 5i)|$ is equal to:",
+     "options": {
+      "A": "$130$",
+      "B": "$65$",
+      "C": "$60$",
+      "D": "$18$"
+     },
+     "answer": "B",
+     "explanation": "$5 \\times 13$"
+    },
+    {
+     "n": 97,
+     "q": "For $z \\neq 0$, $\\dfrac{1}{z}$ is equal to:",
+     "options": {
+      "A": "$\\dfrac{\\bar{z}}{|z|}$",
+      "B": "$-\\dfrac{z}{|z|^2}$",
+      "C": "$\\dfrac{\\bar{z}}{|z|^2}$",
+      "D": "$\\dfrac{z}{|z|^2}$"
+     },
+     "answer": "C",
+     "explanation": "$z\\bar{z} = |z|^2$, so divide both sides by $z|z|^2$."
+    },
+    {
+     "n": 98,
+     "q": "If $|z| = 1$, then $\\dfrac{1}{z}$ is equal to:",
+     "options": {
+      "A": "$\\bar{z}$",
+      "B": "$z$",
+      "C": "$-z$",
+      "D": "$-\\bar{z}$"
+     },
+     "answer": "A",
+     "explanation": "$\\frac{1}{z} = \\frac{\\bar{z}}{|z|^2}$ and $|z|^2 = 1$."
+    },
+    {
+     "n": 99,
+     "q": "The conjugate of $(2 + i)(3 - i)$ is:",
+     "options": {
+      "A": "$5 - i$",
+      "B": "$5 + i$",
+      "C": "$7 - i$",
+      "D": "$7 + i$"
+     },
+     "answer": "C",
+     "explanation": "The product is $6 - 2i + 3i + 1 = 7 + i$."
+    },
+    {
+     "n": 100,
+     "q": "If $|z_1| = 4$ and $|z_2| = 7$, the least possible value of $|z_1 + z_2|$ is:",
+     "options": {
+      "A": "$28$",
+      "B": "$0$",
+      "C": "$3$",
+      "D": "$11$"
+     },
+     "answer": "C",
+     "explanation": "$\\big||z_1| - |z_2|\\big| = 3$, when they point in opposite directions."
+    },
+    {
+     "n": 101,
+     "q": "If $|z_1| = 2$ and $|z_2| = 6$, the greatest possible value of $|z_1 - z_2|$ is:",
+     "options": {
+      "A": "$12$",
+      "B": "$6$",
+      "C": "$4$",
+      "D": "$8$"
+     },
+     "answer": "D",
+     "explanation": "$|z_1 - z_2| \\leq |z_1| + |z_2| = 8$"
+    },
+    {
+     "n": 102,
+     "q": "The square roots of $5 + 12i$ are:",
+     "options": {
+      "A": "$\\pm(2 + 3i)$",
+      "B": "$\\pm(3 - 2i)$",
+      "C": "$\\pm(3 + 4i)$",
+      "D": "$\\pm(3 + 2i)$"
+     },
+     "answer": "D",
+     "explanation": "$|z| = 13$, so $\\sqrt{\\frac{13 + 5}{2}} = 3$ and $\\sqrt{\\frac{13 - 5}{2}} = 2$."
+    },
+    {
+     "n": 103,
+     "q": "The square roots of $-8 - 6i$ are:",
+     "options": {
+      "A": "$\\pm(1 - 3i)$",
+      "B": "$\\pm(1 + 3i)$",
+      "C": "$\\pm(3 - i)$",
+      "D": "$\\pm(3 + i)$"
+     },
+     "answer": "A",
+     "explanation": "$|z| = 10$ gives 1 and 3. The signs are opposite because $b$ is negative."
+    },
+    {
+     "n": 104,
+     "q": "$|z - (1 - 2i)| = 3$ represents a circle with:",
+     "options": {
+      "A": "centre $(1, -2)$, radius $9$",
+      "B": "centre $(-1, 2)$, radius $3$",
+      "C": "centre $(1, -2)$, radius $3$",
+      "D": "centre $(1, 2)$, radius $3$"
+     },
+     "answer": "C",
+     "explanation": "$|z - a| = r$ has centre $a$ and radius $r$."
+    },
+    {
+     "n": 105,
+     "q": "$|z - 3| = |z + 3|$ represents:",
+     "options": {
+      "A": "the imaginary axis",
+      "B": "the origin only",
+      "C": "a circle of radius 3",
+      "D": "the real axis"
+     },
+     "answer": "A",
+     "explanation": "Points at equal distance from 3 and $-3$."
+    },
+    {
+     "n": 106,
+     "q": "$|z - 4i| = |z|$ represents the line:",
+     "options": {
+      "A": "$x = 2$",
+      "B": "$y = -2$",
+      "C": "$y = 4$",
+      "D": "$y = 2$"
+     },
+     "answer": "D",
+     "explanation": "Halfway between $(0, 4)$ and $(0, 0)$."
+    },
+    {
+     "n": 107,
+     "q": "On the Argand diagram, $\\bar{z}$ is the reflection of $z$ in the:",
+     "options": {
+      "A": "line $y = x$",
+      "B": "origin",
+      "C": "imaginary axis",
+      "D": "real axis"
+     },
+     "answer": "D",
+     "explanation": "$(a, b)$ goes to $(a, -b)$."
+    },
+    {
+     "n": 108,
+     "q": "For every $z$, the numbers $z$, $-z$ and $\\bar{z}$ have the same:",
+     "options": {
+      "A": "argument",
+      "B": "modulus",
+      "C": "imaginary part",
+      "D": "real part"
+     },
+     "answer": "B",
+     "explanation": "$a^2 + b^2$ does not depend on the signs."
+    },
+    {
+     "n": 109,
+     "q": "If $z = -5 + bi$, $b > 0$ and $|z| = 13$, then $b$ is equal to:",
+     "options": {
+      "A": "$12$",
+      "B": "$18$",
+      "C": "$8$",
+      "D": "$\\sqrt{194}$"
+     },
+     "answer": "A",
+     "explanation": "$5, 12, 13$ is a Pythagorean triple."
+    },
+    {
+     "n": 110,
+     "q": "If $z = 3 + 4i$, then $z^{-1}$ is equal to:",
+     "options": {
+      "A": "$\\dfrac{3 - 4i}{5}$",
+      "B": "$\\dfrac{-3 + 4i}{25}$",
+      "C": "$\\dfrac{3 - 4i}{25}$",
+      "D": "$\\dfrac{3 + 4i}{25}$"
+     },
+     "answer": "C",
+     "explanation": "Conjugate over modulus squared."
+    }
+   ]
+  },
+  {
+   "name": "Argument and Polar Form",
+   "questions": [
+    {
+     "n": 111,
+     "q": "The principal argument $\\theta$ of a complex number satisfies:",
+     "options": {
+      "A": "$0 \\leq \\theta < 2\\pi$",
+      "B": "$-\\pi < \\theta \\leq \\pi$",
+      "C": "$-\\frac{\\pi}{2} < \\theta < \\frac{\\pi}{2}$",
+      "D": "$0 < \\theta \\leq \\pi$"
+     },
+     "answer": "B",
+     "explanation": "One full turn, measured from the positive real axis, with $\\pi$ included."
+    },
+    {
+     "n": 112,
+     "q": "The principal argument of $\\sqrt{3} + i$ is:",
+     "options": {
+      "A": "$\\frac{\\pi}{6}$",
+      "B": "$\\frac{\\pi}{4}$",
+      "C": "$\\frac{5\\pi}{6}$",
+      "D": "$\\frac{\\pi}{3}$"
+     },
+     "answer": "A",
+     "explanation": "$\\tan^{-1}\\frac{1}{\\sqrt{3}} = 30^\\circ$, first quadrant."
+    },
+    {
+     "n": 113,
+     "q": "The principal argument of $-1 + i$ is:",
+     "options": {
+      "A": "$-\\frac{\\pi}{4}$",
+      "B": "$\\frac{5\\pi}{4}$",
+      "C": "$\\frac{3\\pi}{4}$",
+      "D": "$\\frac{\\pi}{4}$"
+     },
+     "answer": "C",
+     "explanation": "Second quadrant: $180^\\circ - 45^\\circ$."
+    },
+    {
+     "n": 114,
+     "q": "The principal argument of $-1 - \\sqrt{3}\\,i$ is:",
+     "options": {
+      "A": "$\\frac{\\pi}{3}$",
+      "B": "$-\\frac{2\\pi}{3}$",
+      "C": "$\\frac{2\\pi}{3}$",
+      "D": "$-\\frac{\\pi}{3}$"
+     },
+     "answer": "B",
+     "explanation": "Third quadrant: $60^\\circ - 180^\\circ = -120^\\circ$."
+    },
+    {
+     "n": 115,
+     "q": "The principal argument of $2 - 2i$ is:",
+     "options": {
+      "A": "$-\\frac{\\pi}{4}$",
+      "B": "$-\\frac{3\\pi}{4}$",
+      "C": "$\\frac{\\pi}{4}$",
+      "D": "$\\frac{3\\pi}{4}$"
+     },
+     "answer": "A",
+     "explanation": "Fourth quadrant, so the angle is negative."
+    },
+    {
+     "n": 116,
+     "q": "The principal argument of $-7$ is:",
+     "options": {
+      "A": "$-\\pi$",
+      "B": "$0$",
+      "C": "$\\frac{\\pi}{2}$",
+      "D": "$\\pi$"
+     },
+     "answer": "D",
+     "explanation": "It lies on the negative real axis, and $-\\pi$ is not in the range."
+    },
+    {
+     "n": 117,
+     "q": "The principal argument of $-3i$ is:",
+     "options": {
+      "A": "$\\pi$",
+      "B": "$\\frac{\\pi}{2}$",
+      "C": "$0$",
+      "D": "$-\\frac{\\pi}{2}$"
+     },
+     "answer": "D",
+     "explanation": "It lies on the negative imaginary axis."
+    },
+    {
+     "n": 118,
+     "q": "The argument of the complex number 0 is:",
+     "options": {
+      "A": "$\\pi$",
+      "B": "$0$",
+      "C": "not defined",
+      "D": "$\\frac{\\pi}{2}$"
+     },
+     "answer": "C",
+     "explanation": "The origin has no direction."
+    },
+    {
+     "n": 119,
+     "q": "If $\\arg z_1 = 50^\\circ$ and $\\arg z_2 = 20^\\circ$, then $\\arg\\left(\\dfrac{z_1}{z_2}\\right)$ is:",
+     "options": {
+      "A": "$-30^\\circ$",
+      "B": "$70^\\circ$",
+      "C": "$2.5^\\circ$",
+      "D": "$30^\\circ$"
+     },
+     "answer": "D",
+     "explanation": "Divide the numbers, subtract the angles."
+    },
+    {
+     "n": 120,
+     "q": "If $\\arg z_1 = 100^\\circ$ and $\\arg z_2 = 150^\\circ$, the principal argument of $z_1 z_2$ is:",
+     "options": {
+      "A": "$110^\\circ$",
+      "B": "$-110^\\circ$",
+      "C": "$-50^\\circ$",
+      "D": "$250^\\circ$"
+     },
+     "answer": "B",
+     "explanation": "$250^\\circ - 360^\\circ$, to bring it back into range."
+    },
+    {
+     "n": 121,
+     "q": "If $\\arg z = \\dfrac{\\pi}{5}$, then $\\arg \\bar{z}$ is:",
+     "options": {
+      "A": "$-\\frac{\\pi}{5}$",
+      "B": "$-\\frac{4\\pi}{5}$",
+      "C": "$\\frac{\\pi}{5}$",
+      "D": "$\\frac{4\\pi}{5}$"
+     },
+     "answer": "A",
+     "explanation": "Reflection in the real axis changes the sign of the angle."
+    },
+    {
+     "n": 122,
+     "q": "If $\\arg z = 40^\\circ$, then $\\arg\\left(\\dfrac{z}{\\bar{z}}\\right)$ is:",
+     "options": {
+      "A": "$0^\\circ$",
+      "B": "$80^\\circ$",
+      "C": "$-80^\\circ$",
+      "D": "$40^\\circ$"
+     },
+     "answer": "B",
+     "explanation": "$40^\\circ - (-40^\\circ)$"
+    },
+    {
+     "n": 123,
+     "q": "The polar form of $1 + \\sqrt{3}\\,i$ is:",
+     "options": {
+      "A": "$\\sqrt{2}\\,\\text{cis}\\,60^\\circ$",
+      "B": "$2\\,\\text{cis}\\,30^\\circ$",
+      "C": "$2\\,\\text{cis}\\,60^\\circ$",
+      "D": "$4\\,\\text{cis}\\,60^\\circ$"
+     },
+     "answer": "C",
+     "explanation": "$r = \\sqrt{1 + 3} = 2$ and $\\tan\\theta = \\sqrt{3}$. ($\\text{cis}\\,\\theta = \\cos\\theta + i\\sin\\theta$)"
+    },
+    {
+     "n": 124,
+     "q": "$4(\\cos 150^\\circ + i\\sin 150^\\circ)$ is equal to:",
+     "options": {
+      "A": "$2\\sqrt{3} - 2i$",
+      "B": "$-2\\sqrt{3} - 2i$",
+      "C": "$-2\\sqrt{3} + 2i$",
+      "D": "$-2 + 2\\sqrt{3}\\,i$"
+     },
+     "answer": "C",
+     "explanation": "$\\cos 150^\\circ = -\\frac{\\sqrt{3}}{2}$ and $\\sin 150^\\circ = \\frac{1}{2}$."
+    },
+    {
+     "n": 125,
+     "q": "$\\dfrac{6\\,\\text{cis}\\,80^\\circ}{2\\,\\text{cis}\\,20^\\circ}$ is equal to:",
+     "options": {
+      "A": "$3\\,\\text{cis}\\,100^\\circ$",
+      "B": "$3\\,\\text{cis}\\,60^\\circ$",
+      "C": "$3\\,\\text{cis}\\,4^\\circ$",
+      "D": "$4\\,\\text{cis}\\,60^\\circ$"
+     },
+     "answer": "B",
+     "explanation": "Divide the moduli, subtract the angles. ($\\text{cis}\\,\\theta = \\cos\\theta + i\\sin\\theta$)"
+    },
+    {
+     "n": 126,
+     "q": "Multiplying a complex number by $i$ turns it about the origin by:",
+     "options": {
+      "A": "$90^\\circ$ anticlockwise",
+      "B": "$180^\\circ$",
+      "C": "$45^\\circ$ anticlockwise",
+      "D": "$90^\\circ$ clockwise"
+     },
+     "answer": "A",
+     "explanation": "$i$ has modulus 1 and argument $90^\\circ$."
+    },
+    {
+     "n": 127,
+     "q": "When the complex number $(4, 1)$ is multiplied by $i$, it becomes:",
+     "options": {
+      "A": "$(1, -4)$",
+      "B": "$(1, 4)$",
+      "C": "$(-4, -1)$",
+      "D": "$(-1, 4)$"
+     },
+     "answer": "D",
+     "explanation": "$i(4 + i) = 4i - 1$"
+    },
+    {
+     "n": 128,
+     "q": "$(\\cos 10^\\circ + i\\sin 10^\\circ)^9$ is equal to:",
+     "options": {
+      "A": "$i$",
+      "B": "$-i$",
+      "C": "$-1$",
+      "D": "$1$"
+     },
+     "answer": "A",
+     "explanation": "$\\cos 90^\\circ + i\\sin 90^\\circ$"
+    },
+    {
+     "n": 129,
+     "q": "$(1 + \\sqrt{3}\\,i)^6$ is equal to:",
+     "options": {
+      "A": "$32$",
+      "B": "$-64$",
+      "C": "$64$",
+      "D": "$64i$"
+     },
+     "answer": "C",
+     "explanation": "$2^6(\\cos 360^\\circ + i\\sin 360^\\circ)$"
+    },
+    {
+     "n": 130,
+     "q": "$e^{i\\pi}$ is equal to:",
+     "options": {
+      "A": "$0$",
+      "B": "$1$",
+      "C": "$i$",
+      "D": "$-1$"
+     },
+     "answer": "D",
+     "explanation": "$\\cos\\pi + i\\sin\\pi$"
+    }
+   ]
+  },
+  {
+   "name": "Mixed Practice",
+   "questions": [
+    {
+     "n": 131,
+     "q": "$(1 + i)^{10}$ is equal to:",
+     "options": {
+      "A": "$32i$",
+      "B": "$1024i$",
+      "C": "$32$",
+      "D": "$-32i$"
+     },
+     "answer": "A",
+     "explanation": "$(2i)^5 = 32i^5$"
+    },
+    {
+     "n": 132,
+     "q": "If $a + bi = \\dfrac{3 + 4i}{1 - 2i}$, then $a^2 + b^2$ is equal to:",
+     "options": {
+      "A": "$25$",
+      "B": "$\\frac{1}{5}$",
+      "C": "$5$",
+      "D": "$\\sqrt{5}$"
+     },
+     "answer": "C",
+     "explanation": "$a^2 + b^2$ is the modulus squared: $\\frac{25}{5}$. No division needed."
+    },
+    {
+     "n": 133,
+     "q": "$i^{99} + \\dfrac{1}{i^{99}}$ is equal to:",
+     "options": {
+      "A": "$0$",
+      "B": "$-2i$",
+      "C": "$2$",
+      "D": "$2i$"
+     },
+     "answer": "A",
+     "explanation": "$i^{99} = -i$ and $\\frac{1}{-i} = i$."
+    },
+    {
+     "n": 134,
+     "q": "If $x = \\sqrt{3} + \\sqrt{2}$, then $x^2 + \\dfrac{1}{x^2}$ is equal to:",
+     "options": {
+      "A": "$12$",
+      "B": "$8$",
+      "C": "$10$",
+      "D": "$4\\sqrt{6}$"
+     },
+     "answer": "C",
+     "explanation": "$x + \\frac{1}{x} = 2\\sqrt{3}$, so the answer is $12 - 2$."
+    },
+    {
+     "n": 135,
+     "q": "$\\dfrac{1}{1 + \\sqrt{2}} + \\dfrac{1}{\\sqrt{2} + \\sqrt{3}} + \\dfrac{1}{\\sqrt{3} + 2}$ is equal to:",
+     "options": {
+      "A": "$3$",
+      "B": "$2$",
+      "C": "$\\sqrt{3}$",
+      "D": "$1$"
+     },
+     "answer": "D",
+     "explanation": "$(\\sqrt{2} - 1) + (\\sqrt{3} - \\sqrt{2}) + (2 - \\sqrt{3})$"
+    },
+    {
+     "n": 136,
+     "q": "The real part of $\\dfrac{(1 + i)^2}{3 - i}$ is:",
+     "options": {
+      "A": "$\\frac{1}{5}$",
+      "B": "$-\\frac{3}{5}$",
+      "C": "$\\frac{3}{5}$",
+      "D": "$-\\frac{1}{5}$"
+     },
+     "answer": "D",
+     "explanation": "$\\frac{2i(3 + i)}{10} = \\frac{-2 + 6i}{10}$"
+    },
+    {
+     "n": 137,
+     "q": "The modulus of $\\dfrac{(1 + i)^4}{\\sqrt{3} + i}$ is:",
+     "options": {
+      "A": "$4$",
+      "B": "$\\sqrt{2}$",
+      "C": "$2$",
+      "D": "$1$"
+     },
+     "answer": "C",
+     "explanation": "$\\frac{(\\sqrt{2})^4}{2} = \\frac{4}{2}$"
+    },
+    {
+     "n": 138,
+     "q": "The principal argument of $(1 + i)(\\sqrt{3} + i)$ is:",
+     "options": {
+      "A": "$15^\\circ$",
+      "B": "$75^\\circ$",
+      "C": "$105^\\circ$",
+      "D": "$45^\\circ$"
+     },
+     "answer": "B",
+     "explanation": "$45^\\circ + 30^\\circ$"
+    },
+    {
+     "n": 139,
+     "q": "If $(2 + 3i)(k - 6i)$ is real, then the real number $k$ is equal to:",
+     "options": {
+      "A": "$9$",
+      "B": "$4$",
+      "C": "$-4$",
+      "D": "$-9$"
+     },
+     "answer": "B",
+     "explanation": "The imaginary part is $3k - 12 = 0$."
+    },
+    {
+     "n": 140,
+     "q": "For how many integers $n$ from 1 to 100 is $i^n = 1$?",
+     "options": {
+      "A": "$25$",
+      "B": "$4$",
+      "C": "$24$",
+      "D": "$50$"
+     },
+     "answer": "A",
+     "explanation": "Only the multiples of 4."
+    },
+    {
+     "n": 141,
+     "q": "If $2 < x < 5$, then $|x - 2| + |x - 5|$ is equal to:",
+     "options": {
+      "A": "$2x - 7$",
+      "B": "$7 - 2x$",
+      "C": "$7$",
+      "D": "$3$"
+     },
+     "answer": "D",
+     "explanation": "$(x - 2) + (5 - x)$. It is the distance from 2 to 5."
+    },
+    {
+     "n": 142,
+     "q": "The set $\\{-1, 0, 1\\}$ is closed under:",
+     "options": {
+      "A": "addition",
+      "B": "division",
+      "C": "subtraction",
+      "D": "multiplication"
+     },
+     "answer": "D",
+     "explanation": "$1 + 1 = 2$, $1 - (-1) = 2$, and division by 0 is not defined."
+    },
+    {
+     "n": 143,
+     "q": "Which of these is a rational number?",
+     "options": {
+      "A": "$(\\sqrt{5} - \\sqrt{3})(\\sqrt{5} + \\sqrt{3})$",
+      "B": "$(\\sqrt{5} - \\sqrt{3})^2$",
+      "C": "$\\sqrt{5} + \\sqrt{3}$",
+      "D": "$\\sqrt{5} \\times \\sqrt{3}$"
+     },
+     "answer": "A",
+     "explanation": "$5 - 3 = 2$"
+    },
+    {
+     "n": 144,
+     "q": "If $z = \\cos\\theta + i\\sin\\theta$, then $\\dfrac{1}{z}$ is equal to:",
+     "options": {
+      "A": "$\\sin\\theta - i\\cos\\theta$",
+      "B": "$\\cos\\theta - i\\sin\\theta$",
+      "C": "$-\\cos\\theta - i\\sin\\theta$",
+      "D": "$-\\cos\\theta + i\\sin\\theta$"
+     },
+     "answer": "B",
+     "explanation": "$|z| = 1$, so the inverse is the conjugate."
+    },
+    {
+     "n": 145,
+     "q": "If $z = \\cos\\theta + i\\sin\\theta$, then $z + \\dfrac{1}{z}$ is equal to:",
+     "options": {
+      "A": "$2i\\sin\\theta$",
+      "B": "$2\\sin\\theta$",
+      "C": "$2\\cos\\theta$",
+      "D": "$0$"
+     },
+     "answer": "C",
+     "explanation": "$\\frac{1}{z} = \\bar{z}$, and $z + \\bar{z} = 2\\,\\text{Re}(z)$."
+    },
+    {
+     "n": 146,
+     "q": "$|z - 3| = |z - 5|$ represents the line:",
+     "options": {
+      "A": "$x = 4$",
+      "B": "$x = 8$",
+      "C": "$x = 1$",
+      "D": "$y = 4$"
+     },
+     "answer": "A",
+     "explanation": "Halfway between 3 and 5 on the real axis."
+    },
+    {
+     "n": 147,
+     "q": "The number $-3 + 3i$ is turned $90^\\circ$ clockwise about the origin. The result is:",
+     "options": {
+      "A": "$-3 - 3i$",
+      "B": "$3 - 3i$",
+      "C": "$3 + 3i$",
+      "D": "$-3 + 3i$"
+     },
+     "answer": "C",
+     "explanation": "Multiply by $-i$: $3i - 3i^2 = 3 + 3i$."
+    },
+    {
+     "n": 148,
+     "q": "The solution set of $x^2 + 9 = 0$ in the complex numbers is:",
+     "options": {
+      "A": "$\\{3, -3\\}$",
+      "B": "$\\{3i, -3i\\}$",
+      "C": "$\\phi$",
+      "D": "$\\{9i, -9i\\}$"
+     },
+     "answer": "B",
+     "explanation": "$x^2 = -9$, so $x = \\pm 3i$."
+    },
+    {
+     "n": 149,
+     "q": "If $|x - a| < b$ has the solution $-2 < x < 8$, then:",
+     "options": {
+      "A": "$a = -2,\\ b = 8$",
+      "B": "$a = 3,\\ b = 10$",
+      "C": "$a = 5,\\ b = 3$",
+      "D": "$a = 3,\\ b = 5$"
+     },
+     "answer": "D",
+     "explanation": "$a$ is the middle of the interval and $b$ is half its length."
+    },
+    {
+     "n": 150,
+     "q": "If $z + 2\\bar{z} = 9 + 4i$, then $z$ is equal to:",
+     "options": {
+      "A": "$3 - 2i$",
+      "B": "$3 - 4i$",
+      "C": "$3 + 4i$",
+      "D": "$9 - 4i$"
+     },
+     "answer": "B",
+     "explanation": "$3a - bi = 9 + 4i$, so $a = 3$ and $b = -4$."
+    }
+   ]
+  }
+ ]
+}

@@ -173,6 +173,14 @@ export function Home() {
         </section>
 
         <section class="card">
+          <h2>{t.ready.title}</h2>
+          <p class="muted">{t.ready.help}</p>
+          <a class="btn" href="#/library">
+            {t.ready.browse}
+          </a>
+        </section>
+
+        <section class="card">
           <h2>{t.home.askTitle}</h2>
           <p class="muted">{t.home.askHelp}</p>
           <label class="field">

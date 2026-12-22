@@ -105,6 +105,16 @@ export const en = {
     patternNote: 'Pattern from recent public guides; sources sometimes disagree. Check the official site before your exam:',
     mockTitle: (exam: string, stream: string) => `${exam} mock${stream && stream !== exam ? ` — ${stream}` : ''}`,
   },
+  ready: {
+    title: 'Ready-made tests',
+    help: 'MCQs with answers and explanations, ready to take. No AI needed.',
+    browse: 'Browse tests',
+    intro: 'Open a test to choose the timer and marking. It is saved with your quizzes.',
+    open: 'Open',
+    openAria: (title: string) => `Open ${title}`,
+    parts: 'Take one part',
+    failed: "Couldn't load this test. Check your internet, reload the page and try again.",
+  },
   library: {
     search: 'Search your quizzes',
     noMatch: 'No quizzes match.',

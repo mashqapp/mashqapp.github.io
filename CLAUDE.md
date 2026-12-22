@@ -9,6 +9,7 @@ Static site (GitHub Pages, account `mashqapp`, repo `mashqapp.github.io`): paste
 - **Fewer tokens for the AI = fewer mistakes.** Plain-text format by default; explanations off by default.
 - **No server.** Everything runs and is stored in the browser. Export/import lets the user pick groups; import shows only groups the file has.
 - **Updates never lose user data (user, 2026-12-14).** Local data is deleted only when the user resets it themselves. Never delete or recreate the database on upgrade; every schema change is a Dexie version with an in-place `upgrade()` that keeps old data; never clear storage from the service worker; read old export files forever.
+- **Ready-made tests (user, 2026-12-22):** `library/<Collection>/<Subject>/` is public, on the site and in this repo. The user's own MCQs go in `library/Mashq Tests/`. **Copyrighted MCQs (books, academies) never enter this repo**, not even their names: they stay on the user's computer and are pasted into Mashq.
 - First-visit guide; share nudge after the 3rd test, no verification.
 - Preferences, subjects, sub-topics and presets are saved. Full onboarding comes later.
 
