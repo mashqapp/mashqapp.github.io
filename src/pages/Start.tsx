@@ -7,6 +7,7 @@ import { parseQuestions } from '../lib/parse';
 import { doubleCheckPrompt } from '../lib/prompts';
 import type { Attempt, Marking, Quiz } from '../lib/types';
 import { copyWithToast, Dialog, fmtTime, go, Header, toast } from '../ui';
+import { ShareDialog } from './ShareDialog';
 
 type TimerChoice = 'per60' | 'per30' | 'per90' | 'none';
 interface StartPrefs {
@@ -37,6 +38,7 @@ export function Start({ id }: { id: string }) {
   const [fixes, setFixes] = useState('');
   const [more, setMore] = useState('');
   const [editing, setEditing] = useState(false);
+  const [sharing, setSharing] = useState(false);
   const [draft, setDraft] = useState({ title: '', subject: '', topics: '' });
   const [subjects, setSubjects] = useState<string[]>([]);
   const [customMarking, setCustomMarking] = useState(false);
@@ -139,9 +141,14 @@ export function Start({ id }: { id: string }) {
         <section class="card">
           <div class="row between top">
             <h1>{quiz.title}</h1>
-            <button class="btn ghost small-btn" onClick={openEdit}>
-              {t.start.edit}
-            </button>
+            <span class="row">
+              <button class="btn ghost small-btn" onClick={() => setSharing(true)}>
+                {t.share.button}
+              </button>
+              <button class="btn ghost small-btn" onClick={openEdit}>
+                {t.start.edit}
+              </button>
+            </span>
           </div>
           {quiz.subtitle && <p class="muted">{quiz.subtitle}</p>}
           {(quiz.subject || quiz.topics?.length) && <p class="muted small">{[quiz.subject, ...(quiz.topics ?? [])].filter(Boolean).join(' · ')}</p>}
@@ -281,6 +288,7 @@ export function Start({ id }: { id: string }) {
           )}
         </section>
       </main>
+      {sharing && <ShareDialog quiz={quiz} onClose={() => setSharing(false)} />}
       <Dialog open={editing} title={t.start.editTitle} confirm={t.start.save} onCancel={() => setEditing(false)} onConfirm={saveEdit}>
         <label class="field">
           <span>{t.start.name}</span>

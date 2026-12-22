@@ -5,6 +5,7 @@ import { breakdown, gradeable, isDefaultMarking, isDisputed, markedScore, markin
 import { doubleCheckPrompt, explainErrorsPrompt } from '../lib/prompts';
 import type { Attempt, Question, Quiz } from '../lib/types';
 import { plain } from '../lib/rich';
+import { finishedCount, loadNudges, shareDue, updateNudges } from '../lib/nudges';
 import { copyWithToast, fmtTime, go, Header, Rich, toast, Verdict } from '../ui';
 
 const L = (i: number) => 'ABCDEF'[i];
@@ -18,6 +19,7 @@ export function Result({ id }: { id: string }) {
   const [incSkipped, setIncSkipped] = useState(true);
   const [similar, setSimilar] = useState(true);
   const [disputing, setDisputing] = useState<number | null>(null);
+  const [shareNudge, setShareNudge] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -28,6 +30,11 @@ export function Result({ id }: { id: string }) {
       setQuiz(q);
       const p = await getSetting('errorsPrompt', { incSkipped: true, similar: true });
       setIncSkipped(p.incSkipped);
+      // Shown once, ever, after the third finished test. Marked as shown straight away so it never comes back.
+      if (a.status === 'done' && shareDue(await finishedCount(), await loadNudges())) {
+        setShareNudge(true);
+        updateNudges(s => ({ ...s, shareShown: true }));
+      }
       setSimilar(p.similar);
     })();
   }, [id]);
@@ -165,6 +172,28 @@ export function Result({ id }: { id: string }) {
             </a>
           </div>
         </section>
+
+        {shareNudge && (
+          <section class="card nudge" role="status">
+            <h2>{t.nudge.shareTitle}</h2>
+            <p class="muted small">{t.nudge.shareBody}</p>
+            <div class="row wrap">
+              <button
+                class="btn primary"
+                onClick={() => {
+                  const url = location.origin + '/';
+                  if (typeof navigator.share === 'function') navigator.share({ title: t.appName, text: t.nudge.shareText, url }).catch(() => {});
+                  else copyWithToast(`${t.nudge.shareText} ${url}`, t.nudge.linkCopied);
+                }}
+              >
+                {t.nudge.shareGo}
+              </button>
+              <button class="btn ghost" onClick={() => setShareNudge(false)}>
+                {t.nudge.dismiss}
+              </button>
+            </div>
+          </section>
+        )}
 
         <div class="tabs" role="tablist">
           {(

@@ -1,20 +1,23 @@
 import { useEffect, useState } from 'preact/hooks';
+import { loadNudges } from '../lib/nudges';
 import { DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type Appearance, type Size, type Theme } from '../lib/appearance';
 import { APP_VERSION, BUILD_TIME, problemReport } from '../lib/report';
 import { t } from '../strings';
-import { copyWithToast, Header, Rich } from '../ui';
+import { copyWithToast, fmtDate, Header, Rich } from '../ui';
 
 export function Settings() {
   const [a, setA] = useState<Appearance>(DEFAULT_APPEARANCE);
   const [persisted, setPersisted] = useState<boolean | null>(null);
 
   const [ready, setReady] = useState(false);
+  const [lastExport, setLastExport] = useState<string | undefined>();
 
   useEffect(() => {
     loadAppearance().then(v => {
       setA(v);
       setReady(true);
     });
+    loadNudges().then(n => setLastExport(n.lastExport));
     navigator.storage?.persisted?.().then(setPersisted, () => setPersisted(false));
   }, []);
 
@@ -75,6 +78,10 @@ export function Settings() {
           <h2>{t.settings.data}</h2>
           <p class="muted">{t.settings.dataHelp}</p>
           {persisted !== null && <p class="small">{persisted ? t.settings.storageSafe : t.settings.storageMaybe}</p>}
+          <p class="small">{lastExport ? t.settings.lastExport(fmtDate(lastExport)) : t.settings.neverExported}</p>
+          <a class="btn" href="#/data">
+            {t.settings.dataOpen}
+          </a>
         </section>
 
         <section class="card">

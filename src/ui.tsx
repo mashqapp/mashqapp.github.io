@@ -9,7 +9,15 @@ import { t } from './strings';
 /* ---------------------------------------------------------------- router */
 
 export function useRoute(): string[] {
-  const read = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  // A pasted or hostile link may hold a broken %-escape; keep that part as written instead of crashing.
+  const safe = (s: string) => {
+    try {
+      return decodeURIComponent(s);
+    } catch {
+      return s;
+    }
+  };
+  const read = () => location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(safe);
   const [route, setRoute] = useState(read);
   useEffect(() => {
     const on = () => {
@@ -68,6 +76,8 @@ export function Dialog(props: {
   confirm: string;
   cancel?: string;
   danger?: boolean;
+  /** Keeps the confirm button off until, for example, a confirmation word is typed. */
+  confirmDisabled?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }) {
@@ -87,7 +97,7 @@ export function Dialog(props: {
           <button class="btn ghost" onClick={props.onCancel}>
             {props.cancel ?? t.common.cancel}
           </button>
-          <button class={'btn ' + (props.danger ? 'danger' : 'primary')} onClick={props.onConfirm} autoFocus>
+          <button class={'btn ' + (props.danger ? 'danger' : 'primary')} onClick={props.onConfirm} disabled={props.confirmDisabled} autoFocus={!props.confirmDisabled}>
             {props.confirm}
           </button>
         </div>

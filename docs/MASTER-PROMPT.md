@@ -84,7 +84,8 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | 2 | Prompt builder, mock papers, double-check answers | ✅ Live |
 | 3 | Managing quizzes, marking, answer disputes, library | ✅ Live |
 | 4 | Brand | ✅ Live: thick tick in a green tile with "Mashق", tagline "Roz ki mashq, pakki tayyari" ([BRAND.md](BRAND.md)) |
-| 5–10 | Skins, data, results, review, first visit | ⬜ Not started |
+| 7 | Your data and sharing: export, import, automatic copies, reset, backup reminder, share links | ✅ Done 22 December |
+| 5, 6, 8–10 | Skins, results, review, first visit | ⬜ Not started |
 | 11–14 | Quality, beta, launch | ⬜ Not started |
 
 ### Proposed schedule
@@ -94,11 +95,12 @@ The original plan froze features on 24 December. Seven build steps and the end o
 | Date | Step |
 |---|---|
 | Mon 21 | 3. Finish managing quizzes · 4. Brand (logo choice needed from the owner) |
-| Tue 22 | 5. Skin system, Default skin, NUST-like skin |
-| Wed 23 | 6. Paper (OMR) skin, Minimal skin, sounds |
-| Thu 24 | 7. Export, import, reset, sharing |
-| Fri 25 | 8. Results, progress, calculators |
-| Sat 26 | 9. Mistake bank, spaced review |
+| Tue 22 | Ready-made tests (first 150 Maths questions) ✅ |
+| Tue 22 – Wed 23 | 7. Export, import, reset, sharing ✅ |
+| Wed 23 – Thu 24 | 8. Results, progress, calculators |
+| Thu 24 | 9. Mistake bank, spaced review |
+| Fri 25 | 5. Skin system, Default skin, NUST-like skin |
+| Sat 26 | 6. Paper (OMR) skin, Minimal skin, sounds |
 | Sun 27 | 10. First visit, offline, public pages. **Feature freeze** |
 | Mon 28 | 11. Quality pass, exam fact-check, real AI replies |
 | Tue 29 | 12. Private beta, round 1 fixes |
@@ -106,7 +108,7 @@ The original plan froze features on 24 December. Seven build steps and the end o
 | Thu 31 | 14. Release candidate, `v1.0.0` |
 | Fri 1 Jan | 15. Launch 🚀 |
 
-**Why this order:** export, import and reset now come before the results and review features. Students must be able to protect their data before launch; calculators can follow later if time runs out.
+**Why this order:** the owner moved the skins later (22 December). Data safety, results and the mistake bank come first; the skins follow on 25–26 December, before the freeze. Step numbers stay the same, so "do Step 7" still means export and import. Students must be able to protect their data before launch; calculators can follow later if time runs out.
 
 ---
 
@@ -138,7 +140,7 @@ The original plan froze features on 24 December. Seven build steps and the end o
 **Tests:** add part 2 to a quiz; +4/−1 score; change a key, see the score change, undo it; leave a question out; rename and set a subject; search and group.
 **Extra if quick:** duplicate a quiz; delete with undo.
 
-### Step 4: Brand
+### Step 4: Brand ✅ Done 21 December
 
 **Brief.** Give Mashq one recognisable, local character that every later screen follows. This comes before the skins because it supplies their colours, type and icons.
 
@@ -192,7 +194,7 @@ The original plan froze features on 24 December. Seven build steps and the end o
 
 **Feel:** short sounds for tap, right, wrong, submit and finish; vibration in Practice; a small celebration for a high score or new best. Sounds are **off by default**. Nothing moves when the device asks for reduced motion.
 
-### Step 7: Your data and sharing
+### Step 7: Your data and sharing ✅ Done 22 December
 
 **Brief.** With no server, the export file is the student's only backup. This step needs the most careful testing in the project.
 
@@ -328,4 +330,4 @@ Custom sidebars, more skins (VU-style, Focus, Sepia, high contrast), Urdu interf
 
 ---
 
-**Begin now:** follow section 3 for the step you were asked to do. If no step was named, take the first one in section 5 that isn't finished.
+**Begin now:** follow section 3 for the step you were asked to do. If no step was named, take the first one in the schedule in section 5 that isn't finished.

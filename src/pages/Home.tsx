@@ -9,6 +9,7 @@ import { groupQuizzes, SEARCH_FROM, searchQuizzes } from '../lib/library';
 import type { Attempt, Quiz } from '../lib/types';
 import { copyWithToast, Dialog, fmtDate, go, Header, toast } from '../ui';
 import { SAMPLE } from '../sample';
+import { backupDue, loadNudges, updateNudges } from '../lib/nudges';
 
 interface Row {
   quiz: Quiz;
@@ -93,6 +94,8 @@ export function Home() {
   const [del, setDel] = useState<Quiz | null>(null);
   const [po, setPo] = useState<PromptOptions>(DEFAULT_PROMPT_OPTIONS);
   const [poReady, setPoReady] = useState(false);
+  /** Finished tests, when a backup reminder is due. */
+  const [backupNudge, setBackupNudge] = useState<number | null>(null);
   const updatePo = (p: Partial<PromptOptions>) =>
     setPo(prev => {
       const next = { ...prev, ...p };
@@ -103,6 +106,8 @@ export function Home() {
   const load = async () => {
     const quizzes = await db.quizzes.orderBy('updated').reverse().toArray();
     const attempts = await db.attempts.toArray();
+    const done = attempts.filter(a => a.status === 'done').length;
+    setBackupNudge(backupDue(done, await loadNudges()) ? done : null);
     setRows(
       quizzes.map(quiz => {
         const mine = attempts.filter(a => a.quiz_id === quiz.id).sort((a, b) => b.started.localeCompare(a.started));
@@ -222,6 +227,27 @@ export function Home() {
 
         <section>
           <h2 class="section-h">{t.home.libraryTitle}</h2>
+          {backupNudge !== null && (
+            <div class="card nudge" role="status">
+              <h3>{t.nudge.backupTitle}</h3>
+              <p class="muted small">{t.nudge.backupBody(backupNudge)}</p>
+              <div class="row wrap">
+                <a class="btn primary" href="#/data">
+                  {t.nudge.backupGo}
+                </a>
+                <button
+                  class="btn ghost"
+                  onClick={() => {
+                    const done = backupNudge;
+                    setBackupNudge(null);
+                    updateNudges(s => ({ ...s, backupAt: done }));
+                  }}
+                >
+                  {t.nudge.dismiss}
+                </button>
+              </div>
+            </div>
+          )}
           {rows === null ? null : rows.length === 0 ? (
             <p class="muted empty">{t.home.libraryEmpty}</p>
           ) : (

@@ -1183,3 +1183,172 @@ button.link {
   font-size: var(--text-lg);
   color: var(--muted);
 }
+
+/* your data */
+.visually-hidden {
+  /* !important: the general input rule above sets a full width. */
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.data-groups {
+  list-style: none;
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  display: grid;
+}
+.data-groups > li {
+  border-top: 1px solid var(--line);
+  padding: var(--s-1) 0;
+}
+.data-groups > li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.data-check {
+  padding: var(--s-1) 0;
+}
+.data-check:has(input:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+.data-name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.data-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  min-width: 2ch;
+  text-align: end;
+}
+.data-mode {
+  margin: 0 0 var(--s-2) calc(20px + var(--s-3));
+}
+.data-groups > li.off .data-name b {
+  color: var(--muted);
+}
+.data-review h3 {
+  font-size: var(--text-md);
+  margin: var(--s-2) 0;
+}
+.data-done ul {
+  margin: 0 0 var(--s-2);
+  padding-inline-start: var(--s-5);
+}
+.bad-notice {
+  background: var(--bad-soft);
+  margin: var(--s-4) 0 0;
+}
+.data-backups {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.data-backups li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  border-top: 1px solid var(--line);
+  padding-top: var(--s-3);
+}
+.btn.danger-outline {
+  color: var(--bad);
+  border-color: var(--bad);
+  background: transparent;
+}
+.btn.danger-outline:hover {
+  background: var(--bad-soft);
+}
+.reset-word {
+  margin-top: var(--s-4);
+}
+.dialog > .btn {
+  margin-bottom: var(--s-2);
+}
+
+/* reminders */
+.nudge {
+  background: var(--accent-soft);
+  border-color: transparent;
+  margin-bottom: var(--s-4);
+}
+.nudge h2,
+.nudge h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--s-1);
+}
+.nudge .btn.ghost:hover {
+  background: var(--card);
+}
+
+/* sharing */
+.share-dialog {
+  max-height: calc(100dvh - 2 * var(--s-3));
+  overflow-y: auto;
+}
+.share-dialog .row.wrap {
+  margin-bottom: var(--s-3);
+}
+.share-url {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs) !important;
+  margin-bottom: var(--s-3);
+  text-overflow: ellipsis;
+}
+.qr {
+  width: min(100%, 280px);
+  aspect-ratio: 1;
+  margin: 0 auto var(--s-3);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: var(--radius-s);
+}
+/* Dark modules on a light square in every theme: some phone cameras can't read a light-on-dark code. */
+:root[data-theme='dark'] .qr {
+  background: var(--ink);
+  color: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .qr {
+    background: var(--ink);
+    color: var(--paper);
+  }
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.share-honest {
+  border-top: 1px solid var(--line);
+  padding-top: var(--s-3);
+}
+.shared-preview {
+  padding-inline-start: var(--s-5);
+  display: grid;
+  gap: var(--s-3);
+  margin: 0 0 var(--s-4);
+}
+.shared-preview ul {
+  list-style: none;
+  padding: 0;
+  margin: var(--s-2) 0 0;
+  display: grid;
+  gap: var(--s-1);
+  color: var(--muted);
+}
+.small-h {
+  font-size: var(--text-md);
+  margin-top: var(--s-4);
+}

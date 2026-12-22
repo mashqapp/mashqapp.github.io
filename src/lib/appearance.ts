@@ -53,6 +53,21 @@ export async function loadAppearance(): Promise<Appearance> {
   return a;
 }
 
+/**
+ * After an import or a reset, the database is the truth: copy it into the mirror (which wins on load) and apply it.
+ * Without this, a reload would bring back the old theme.
+ */
+export async function adoptStoredAppearance(): Promise<Appearance> {
+  const a = { ...DEFAULT_APPEARANCE, ...(await getSetting<Partial<Appearance>>('appearance', {})) };
+  applyAppearance(a);
+  try {
+    localStorage.setItem(MIRROR, JSON.stringify(a));
+  } catch {
+    /* private mode */
+  }
+  return a;
+}
+
 export async function saveAppearance(a: Appearance) {
   applyAppearance(a);
   try {
