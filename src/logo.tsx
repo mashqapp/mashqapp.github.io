@@ -1,4 +1,4 @@
-// The Mashq logo as outlines, so it looks the same on every device. Copied from docs/brand/Brand Kit/Logo; rules: docs/BRAND.md.
+// The Mashq logo as outlines, so it looks the same on every device. Copied from the brand kit (not in this repo); where it is and the rules: docs/BRAND.md.
 /** The full logo: tile, "Mash" and the qaf. `height` is the tile's height. Anything that shows it must be labelled "Mashq". */
 export function Logo({ height = 32 }: { height?: number }) {
   return (

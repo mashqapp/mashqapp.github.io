@@ -42,7 +42,7 @@ Local comes from the Urdu script, the Roman Urdu line and knowing the exams. Not
 Exam looks are "NUST NET-style", "ECAT-style" and so on. No university logos or crests, and never a hint that Mashq is approved by them.
 
 ## Logo
-Chosen by the owner on 21 December 2026: a **thick tick in a rounded tile**, with the wordmark **Mashق** ("Mash" in General Sans Bold, then a ق in Vazirmatn Black). The full rules are in the [brand guide](brand/Brand%20Kit/Mashq%20Brand%20Guide.pdf) and every version is in `docs/brand/Brand Kit/Logo/`. The first logo (thin ink tick, Nastaliq ق) is kept for reference in `docs/brand/logo/` and [brand/logos.html](brand/logos.html). Don't use it.
+Chosen by the owner on 21 December 2026: a **thick tick in a rounded tile**, with the wordmark **Mashق** ("Mash" in General Sans Bold, then a ق in Vazirmatn Black). The brand kit is not in this repo: it is on the owner's computer in `E:\Claude\Personal\Data\Branding\Mashq`. The full rules are in `Brand Spec.md` and `Mashq Brand Kit.pdf`, and every version is in `Logo\`. Don't use the first logo (thin ink tick, Nastaliq ق).
 
 | | On light | On dark |
 |---|---|---|
@@ -62,8 +62,9 @@ Chosen by the owner on 21 December 2026: a **thick tick in a rounded tile**, wit
 | `public/icon-192.png`, `icon-512.png` | Installed app |
 | `public/icon-maskable-512.png` | Android: the tick stays inside every icon shape |
 | `public/apple-touch-icon.png` | iPhone home screen |
+| `public/link-preview.png` | Picture shown when the link is shared (WhatsApp, Facebook, X) |
 
-`docs/brand/Brand Kit/Source/build-icons.mjs` makes everything in `public/` from the kit. Illustrator writes the computer owner's name into `.ai` and `.eps` files: remove it before a commit.
+`Source\build-icons.mjs` in the brand kit makes the icons in `public/`; the link preview is a copy of `Website\Link Preview 1200x630.png`. Illustrator writes the computer owner's name into `.ai` and `.eps` files: remove it before sharing them.
 
 ## Fonts and licences
 General Sans (logo and brand headlines) has its own licence from Fontshare. Only outlines of it are used on the site, and its font files must not go in this public repo.

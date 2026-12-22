@@ -4,6 +4,13 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 23 December 2026 · Link preview, and brand kit moved out of the project
+
+- **New:** sharing the Mashq link now shows a picture with the logo and tagline.
+- `docs/brand/` is now on the owner's computer; [BRAND.md](BRAND.md) says where. Older entries below still name the old place.
+- The kit was reorganized: new file names, a 2-page brand kit and one `Brand Spec.md`. The old logo and the 13-page guide are gone from it.
+- Its two build scripts now find this project by its full path (or `MASHQ_REPO`).
+
 ## 22 December 2026 · Ready-made tests
 
 **New for students**
@@ -65,7 +72,7 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 **New in the project**
 - [DESIGN.md](../DESIGN.md) (colours, type, spacing, motion, icons) and [BRAND.md](BRAND.md) (name, voice, tagline, logo rules, font licences).
 - `src/tokens.css`: every colour, size and space in one place. `src/tokens.test.ts` checks readable contrast in both themes, that no colour is written anywhere else, and that the icon files use the same colours.
-- `docs/brand/`: the chosen logo as SVG, and [logos.html](brand/logos.html), which keeps the options that were not used.
+- `docs/brand/`: the chosen logo as SVG, and `logos.html`, which keeps the options that were not used.
 
 **Tested**
 - 61 unit tests (7 new) and 42 browser tests (14 paths at 320, 768 and 1440 px), all passing. One browser test now expects the new dark background.
