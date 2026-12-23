@@ -413,8 +413,8 @@ export async function clearEverything() {
 }
 
 /** Hand a file to the browser to save. */
-export function downloadFile(name: string, text: string, type = 'application/json') {
-  const url = URL.createObjectURL(new Blob([text], { type }));
+export function downloadFile(name: string, content: string | Blob, type = 'application/json') {
+  const url = URL.createObjectURL(typeof content === 'string' ? new Blob([content], { type }) : content);
   const a = document.createElement('a');
   a.href = url;
   a.download = name;

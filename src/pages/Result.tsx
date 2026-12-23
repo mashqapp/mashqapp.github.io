@@ -6,10 +6,13 @@ import { doubleCheckPrompt, explainErrorsPrompt } from '../lib/prompts';
 import type { Attempt, Question, Quiz } from '../lib/types';
 import { plain } from '../lib/rich';
 import { finishedCount, loadNudges, shareDue, updateNudges } from '../lib/nudges';
+import { answerTimes, pace } from '../lib/stats';
+import { Insights } from './Insights';
+import { ScoreCardDialog } from './ScoreCardDialog';
 import { copyWithToast, fmtTime, go, Header, Rich, toast, Verdict } from '../ui';
 
 const L = (i: number) => 'ABCDEF'[i];
-type Filter = 'all' | 'wrong' | 'skipped' | 'marked';
+type Filter = 'all' | 'wrong' | 'skipped' | 'marked' | 'slow' | 'fast';
 
 export function Result({ id }: { id: string }) {
   const [quiz, setQuiz] = useState<Quiz | null>(null);
@@ -20,6 +23,7 @@ export function Result({ id }: { id: string }) {
   const [similar, setSimilar] = useState(true);
   const [disputing, setDisputing] = useState<number | null>(null);
   const [shareNudge, setShareNudge] = useState(false);
+  const [card, setCard] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -60,12 +64,17 @@ export function Result({ id }: { id: string }) {
   const mood = pct >= 80 ? 'great' : pct >= 50 ? 'ok' : 'low';
   const errorsCount = b.wrong + (incSkipped ? b.skipped : 0);
 
+  const times = answerTimes(att);
+  const speed = pace(quiz, att);
+
   const list = att.order
     .map((qi, pos) => ({ qi, pos, q: quiz.questions[qi], choice: att.answers[qi]?.choice ?? null }))
     .filter(({ q, choice, qi }) => {
       if (filter === 'wrong') return gradeable(q) && choice !== null && choice !== q.answer;
       if (filter === 'skipped') return choice === null;
       if (filter === 'marked') return flags.has(qi);
+      if (filter === 'slow') return !!speed?.slowRight.includes(qi);
+      if (filter === 'fast') return !!speed?.fastWrong.includes(qi);
       return true;
     });
 
@@ -167,6 +176,11 @@ export function Result({ id }: { id: string }) {
             <button class="btn" onClick={() => go('quiz', quiz.id)}>
               {t.result.retake}
             </button>
+            {graded > 0 && (
+              <button class="btn" onClick={() => setCard(true)}>
+                {t.card.open}
+              </button>
+            )}
             <a class="btn ghost" href="#/">
               {t.result.newQuestions}
             </a>
@@ -195,13 +209,25 @@ export function Result({ id }: { id: string }) {
           </section>
         )}
 
-        <div class="tabs" role="tablist">
+        <Insights
+          quiz={quiz}
+          attempt={att}
+          pace={speed}
+          onShow={f => {
+            setFilter(f);
+            document.getElementById('review')?.scrollIntoView({ block: 'start' });
+          }}
+        />
+
+        <div class="tabs" role="tablist" id="review">
           {(
             [
               ['all', t.result.tabAll(att.order.length)],
               ['wrong', t.result.tabWrong(b.wrong)],
               ['skipped', t.result.tabSkipped(b.skipped)],
               ...(flags.size ? [['marked', t.result.tabMarked(flags.size)]] : []),
+              ...(speed?.slowRight.length ? [['slow', t.result.tabSlow(speed.slowRight.length)]] : []),
+              ...(speed?.fastWrong.length ? [['fast', t.result.tabFast(speed.fastWrong.length)]] : []),
             ] as [Filter, string][]
           ).map(([f, label]) => (
             <button role="tab" aria-selected={filter === f} class={filter === f ? 'on' : ''} onClick={() => setFilter(f)}>
@@ -221,7 +247,15 @@ export function Result({ id }: { id: string }) {
               <li key={qi} class={'card question ' + status}>
                 <div class="q-top">
                   <span class="q-num">{pos + 1}</span>
-                  <span class={'tag ' + status}>{t.result.status[status]}</span>
+                  <span class="row">
+                    {times.has(qi) && (
+                      <span class="q-time muted small" title={t.result.timeOnQuestion}>
+                        <span class="visually-hidden">{t.result.timeOnQuestion}: </span>
+                        {fmtTime(times.get(qi)!)}
+                      </span>
+                    )}
+                    <span class={'tag ' + status}>{t.result.status[status]}</span>
+                  </span>
                 </div>
                 <Rich as="div" class="q-text" text={q.q} />
                 {q.image && <img class="q-img" src={q.image} alt="" loading="lazy" />}
@@ -283,6 +317,7 @@ export function Result({ id }: { id: string }) {
           })}
         </ol>
       </main>
+      {card && <ScoreCardDialog quiz={quiz} attempt={att} onClose={() => setCard(false)} />}
     </>
   );
 }

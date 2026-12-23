@@ -170,6 +170,13 @@ export function Header({ children }: { children?: ComponentChildren }) {
         <div class="topbar-extra">
           {children}
           {!children && (
+            <a href="#/progress" class="btn ghost icon" aria-label={t.progress.title} title={t.progress.title}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20h16M7 16v-4M12 16V5M17 16V9" />
+              </svg>
+            </a>
+          )}
+          {!children && (
             <a href="#/settings" class="btn ghost icon" aria-label={t.common.settings} title={t.common.settings}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="3" />

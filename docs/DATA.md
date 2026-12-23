@@ -11,7 +11,7 @@ Three Dexie stores: `quizzes`, `attempts` and `kv` (key/value). Export groups ma
 | `quizzes` | Quizzes | every row of `quizzes` |
 | `records` | Results | `attempts` with status `done` |
 | `progress` | Unfinished tests | `attempts` with status `active` |
-| `preferences` | Choices | every `kv` key not listed below (prompt builder, timer, marking…) |
+| `preferences` | Choices | every `kv` key not listed below (prompt builder, timer, marking, `dailyGoal`, `aggregate` marks…) |
 | `settings` | Settings | `kv` keys `appearance` (theme, text size) and `nudges` (reminder state, last backup date) |
 
 Private `kv` keys are never exported or imported: `backup:<time>` (automatic copies) and `aside:<group>` (unknown groups kept from a newer file).

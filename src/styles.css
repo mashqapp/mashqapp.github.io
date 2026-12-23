@@ -821,9 +821,8 @@ button.option:hover {
 }
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--s-2);
-  overflow-x: auto;
-  scrollbar-width: none;
   padding: var(--s-05);
 }
 .tabs button {
@@ -1351,4 +1350,276 @@ button.link {
 .small-h {
   font-size: var(--text-md);
   margin-top: var(--s-4);
+}
+
+/* results breakdown, progress, calculators. Chart marks use the student's ink: green and red stay for right and wrong. */
+.row.section-h h2 {
+  margin: 0;
+}
+.insights > h2:not(:first-child) {
+  margin-top: var(--s-5);
+}
+.bars {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--s-3);
+  display: grid;
+  gap: var(--s-4);
+}
+.bars + .btn {
+  margin-top: var(--s-2);
+}
+.nowrap {
+  white-space: nowrap;
+}
+.bar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-3);
+  margin-bottom: var(--s-1);
+}
+.bar-head > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bar-value {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.bar {
+  height: 10px;
+  background: var(--line);
+  border-radius: 0 var(--s-1) var(--s-1) 0;
+}
+.bar > div {
+  height: 100%;
+  background: var(--ink);
+  border-radius: inherit;
+}
+.pace {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--s-4);
+}
+.pace li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+.pace li > div {
+  display: grid;
+  flex: 1 1 14rem;
+}
+#review {
+  scroll-margin-top: 72px;
+}
+.q-time {
+  font-variant-numeric: tabular-nums;
+}
+.trend {
+  position: relative;
+  /* room for the tooltip, so it never covers the text above */
+  padding-top: var(--s-5);
+  margin-bottom: var(--s-2);
+}
+.trend svg {
+  display: block;
+}
+.trend .grid {
+  stroke: var(--line);
+}
+.trend .tick,
+.trend .end {
+  fill: var(--muted);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.trend .end {
+  fill: var(--ink);
+  font-weight: 700;
+}
+.trend .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.trend .dot {
+  fill: var(--ink);
+  stroke: var(--card);
+  stroke-width: 2;
+}
+.trend .hit {
+  fill: transparent;
+  cursor: pointer;
+}
+.tip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-xs);
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--radius-s);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.attempts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.attempts li > * {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 44px;
+  padding: var(--s-1) 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+}
+.goal-count {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin-bottom: var(--s-2);
+}
+.meter {
+  height: 12px;
+  background: var(--line);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin-bottom: var(--s-2);
+}
+.meter > div {
+  height: 100%;
+  background: var(--ink);
+  border-radius: inherit;
+}
+.goal-pick {
+  max-width: 16rem;
+}
+.stats.totals {
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+}
+.stats.totals > div {
+  background: var(--card);
+}
+.stats.totals b {
+  font-variant-numeric: lining-nums;
+}
+@media (min-width: 640px) {
+  .stats.totals {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+.week {
+  --plot: 120px;
+  position: relative;
+  padding-top: var(--s-5);
+}
+.week ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.week li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: var(--s-1);
+  min-width: 0;
+}
+.week .col {
+  height: var(--plot);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border-bottom: 1px solid var(--edge);
+}
+.week .col > div {
+  flex: none;
+  width: min(24px, 70%);
+  background: var(--ink);
+  border-radius: var(--s-1) var(--s-1) 0 0;
+}
+.week .cap {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.week .day {
+  font-size: var(--text-xs);
+  color: var(--muted);
+}
+.week .today .day {
+  color: var(--ink);
+  font-weight: 700;
+}
+.goal-line {
+  position: absolute;
+  inset-inline: 0;
+  margin-bottom: calc(var(--text-xs) * 1.5 + var(--s-1));
+  border-top: 1.5px dashed var(--muted);
+}
+.calc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--s-3);
+}
+.calc-list .btn {
+  justify-content: space-between;
+  min-height: var(--tap);
+}
+.mark {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--s-5);
+  min-width: 0;
+}
+.mark legend {
+  font-weight: 700;
+  padding: 0;
+  margin-bottom: var(--s-1);
+}
+.mark-in {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-3);
+}
+.mark input[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+.problem {
+  color: var(--bad);
+  margin: var(--s-1) 0 0;
+}
+.score-card {
+  aspect-ratio: 9 / 16;
+  width: min(100%, 240px);
+  max-height: 50dvh;
+  margin: 0 auto var(--s-3);
+}
+.score-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
 }

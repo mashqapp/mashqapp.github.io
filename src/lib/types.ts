@@ -73,8 +73,9 @@ export interface ParseResult {
 export interface AnswerRecord {
   choice: number | null;
   correct?: boolean;
-  /** Seconds spent on this question (accumulated while it was the focus). */
+  /** Seconds spent on this question: the time since the previous answer was tapped, added up when the answer changes. */
   time_sec?: number;
+  /** The test clock when the answer was last tapped. */
   at_sec?: number;
   /** The text the student picked, when a later correction removed that option from the question. */
   removed_option?: string;

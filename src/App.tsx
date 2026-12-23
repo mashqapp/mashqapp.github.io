@@ -4,11 +4,13 @@ import { loadAppearance } from './lib/appearance';
 import { requestPersistentStorage } from './lib/db';
 import { loadMath } from './lib/rich';
 import { installErrorLogging, logError, problemReport } from './lib/report';
+import { Aggregate } from './pages/Aggregate';
 import { Ask } from './pages/Ask';
 import { Data } from './pages/Data';
 import { Home } from './pages/Home';
 import { Import } from './pages/Import';
 import { Library } from './pages/Library';
+import { Progress } from './pages/Progress';
 import { Result } from './pages/Result';
 import { Settings } from './pages/Settings';
 import { Shared } from './pages/Shared';
@@ -77,6 +79,8 @@ export function App() {
   else if (page === 's' && id) view = <Shared key={id} payload={id} />;
   else if (page === 'ask') view = <Ask />;
   else if (page === 'library') view = <Library />;
+  else if (page === 'progress') view = <Progress />;
+  else if (page === 'aggregate') view = <Aggregate key={id} id={id} />;
   else view = <Home />;
 
   return (

@@ -68,6 +68,7 @@ Written as hex in the code because older phones can't read `oklch()`. OKLCH (lig
 - **Buttons:** one emerald button per card at most. Others are outlined or plain text. Red only for deleting.
 - **Options:** edge, letter and background change together when chosen. After marking, the right option carries a ✓ and a wrong choice a ✗, never colour alone.
 - **Inputs:** card background, `--edge` border (3:1 or more), label always visible above.
+- **Charts:** one series, drawn in `--ink` on a `--line` track, so green and red keep meaning right and wrong. Every value is also written as text. No legend, no second axis.
 - **Every control** has hover, keyboard focus (visible ring), pressed and disabled states.
 - **Empty, error and loading** screens say what happened and what to do next.
 
@@ -119,6 +120,7 @@ Checked 21 December 2026, phone and desktop, light and dark.
 | Placeholder logo | Replaced by the owner's choice |
 
 ## Changelog
+- **24 December 2026:** charts added (bars, attempt line, 7-day columns). Rule under Components.
 - **21 December 2026, new logo:** thicker tick, rounder tile, wordmark in General Sans and Vazirmatn as outlines. Colours, fonts and layout did not change.
 - **21 December 2026, final:** the owner chose the green logo and shades. Blue became bottle green and emerald, chosen answers dark ink, and right and wrong got ✓ and ✗.
 - **21 December 2026:** first version, in blue. Tokens, fonts and rules above. No behaviour changed.

@@ -4,6 +4,29 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 24 December 2026 · Results, progress, calculators, score picture (Step 8)
+
+**New on screen**
+- **Results** now answer "what next?": score by subject and topic, the one topic to work on (with a button that fills in the prompt builder), "slow but right" and "fast but wrong", time on each question, and a chart of your attempts.
+- **Progress** (chart icon in the header): today's questions against a daily goal you choose, totals, days in a row, the last 7 days, accuracy by subject. A missed day is never mentioned.
+- **Aggregate calculators** for NUST, MDCAT, FAST, GIKI and PIEAS. School marks are typed once. Each shows its official source and the date it was checked.
+- A mock of 30 or more questions shows what the score would mean for your aggregate.
+- **Share score:** a 1080 × 1920 picture for WhatsApp status and Instagram stories. Never questions or answers.
+
+**In the project**
+- `src/lib/stats.ts` (all numbers, from saved attempts), `src/lib/aggregate.ts` (formulas as data), `src/lib/scoreCard.ts` (the picture), `src/pages/charts.tsx`.
+- The time per question is now saved during a test. For older attempts it is worked out from when each answer was tapped.
+- No database change. New saved choices: `dailyGoal` and `aggregate`.
+- The filter buttons on results wrap on small screens instead of scrolling out of sight.
+
+**Tested:** 111 unit tests and 93 browser tests (31 at each of three widths), all passing. No sideways scrolling on the new pages from 320 to 2560 px. Looked at in Edge at 360 and 1280 px, light and dark.
+
+**Not done**
+- **UET (ECAT) calculator.** The 2025 prospectus says ECAT 33%, First Year 50%, Matric 17%, but UET's current FAQ names only First Year and ECAT, and the 2026 prospectus would not download. The page says "Not confirmed yet" and links to UET.
+- Calculators can't be found by search engines yet: that needs the real addresses planned in Step 10.
+- Milestones (first 100 questions, 7-day streak).
+- The phone share sheet with the picture has not been tried on a real phone.
+
 ## 23 December 2026 · Link preview, and brand kit moved out of the project
 
 - **New:** sharing the Mashq link now shows a picture with the logo and tagline.

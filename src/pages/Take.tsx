@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { liveQuery } from 'dexie';
 import { db } from '../lib/db';
 import { grade, gradeable, moveAnswers } from '../lib/grade';
+import { timeOnAnswer } from '../lib/stats';
 import type { Attempt, Quiz } from '../lib/types';
 import { plain } from '../lib/rich';
 import { Dialog, fmtTime, go, Header, Rich, toast, Verdict } from '../ui';
@@ -134,7 +135,7 @@ export function Take({ id }: { id: string }) {
     const cur = att.answers[qi]?.choice ?? null;
     if (practice && cur !== null) return; // locked once answered in practice
     const choice = cur === i ? null : i;
-    update(a => ({ ...a, answers: { ...a.answers, [qi]: { choice, at_sec: a.seconds } } }), true);
+    update(a => ({ ...a, answers: { ...a.answers, [qi]: { choice, at_sec: a.seconds, time_sec: timeOnAnswer(a, qi, a.seconds) } } }), true);
   };
   const toggleFlag = (qi: number) =>
     update(a => {

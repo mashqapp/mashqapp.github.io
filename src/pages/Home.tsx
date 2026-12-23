@@ -226,7 +226,10 @@ export function Home() {
         </section>
 
         <section>
-          <h2 class="section-h">{t.home.libraryTitle}</h2>
+          <div class="row between section-h">
+            <h2>{t.home.libraryTitle}</h2>
+            {rows?.some(r => r.last) && <a href="#/progress">{t.progress.see}</a>}
+          </div>
           {backupNudge !== null && (
             <div class="card nudge" role="status">
               <h3>{t.nudge.backupTitle}</h3>
@@ -253,6 +256,13 @@ export function Home() {
           ) : (
             <Library rows={rows} onDelete={setDel} />
           )}
+        </section>
+        <section class="card">
+          <h2>{t.aggregate.homeTitle}</h2>
+          <p class="muted">{t.aggregate.homeHelp}</p>
+          <a class="btn" href="#/aggregate">
+            {t.aggregate.homeGo}
+          </a>
         </section>
         <p class="tagline" lang="ur-Latn">
           {t.tagline}

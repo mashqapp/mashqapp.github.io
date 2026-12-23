@@ -60,11 +60,14 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | Prompts | `src/lib/prompts.ts`, `exams.ts` | Practice prompts, mock papers, fix-this, double-check, explain-my-mistakes |
 | Corrections, merging | `src/lib/corrections.ts` | Applies AI corrections; joins new questions into a saved quiz |
 | Scoring | `src/lib/grade.ts` | Score, right/wrong/skipped, negative marking, disputed questions, re-scoring, moving answers when options change |
+| Statistics | `src/lib/stats.ts` | Subject and topic scores, weak spot, pace, attempt history, progress and streak. Worked out from saved attempts, never stored |
+| Aggregate formulas | `src/lib/aggregate.ts` | One entry per exam, with official source and date checked |
+| Score picture | `src/lib/scoreCard.ts` | Draws the shareable 1080 × 1920 image |
 | Library | `src/lib/library.ts` | Search and grouping of saved quizzes on Home |
 | Ready-made tests | `library/`, `src/lib/readyMade.ts`, `vite.config.ts` | Public tests shipped with the site; each opens as a normal saved quiz ([rules](../library/README.md)) |
 | Storage | `src/lib/db.ts` | Three stores: quizzes, attempts, and `kv` for settings |
 | Appearance | `src/lib/appearance.ts` | Theme and text size, applied before the first paint |
-| Screens | `src/pages/` | Home, Library (ready-made tests), Ask, Import, Start, Take, Result, Settings |
+| Screens | `src/pages/` | Home, Library (ready-made tests), Ask, Import, Start, Take, Result, Progress, Aggregate, Settings |
 | Shared pieces | `src/ui.tsx` | Routing, dialogs, messages, rich text (maths and right-to-left Urdu) |
 
 **Traps already found:**
@@ -76,7 +79,7 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 
 **Reference docs:** [FORMAT.md](FORMAT.md) (question format), [PROMPT.md](PROMPT.md) (prompt builder), [DATA.md](DATA.md) (storage, export, import), [PLAN.md](PLAN.md) (original day-by-day plan), [UPDATES.md](UPDATES.md) (running log of every change), [ROADMAP.md](ROADMAP.md) (after launch).
 
-## 5. Where things stand (21 December 2026)
+## 5. Where things stand (24 December 2026)
 
 | Step | Work | Status |
 |---|---|---|
@@ -85,7 +88,8 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | 3 | Managing quizzes, marking, answer disputes, library | ✅ Live |
 | 4 | Brand | ✅ Live: thick tick in a green tile with "Mashق", tagline "Roz ki mashq, pakki tayyari" ([BRAND.md](BRAND.md)) |
 | 7 | Your data and sharing: export, import, automatic copies, reset, backup reminder, share links | ✅ Done 22 December |
-| 5, 6, 8–10 | Skins, results, review, first visit | ⬜ Not started |
+| 8 | Results, progress, calculators, score picture | ✅ Done 24 December, except the UET (ECAT) calculator: formula not confirmed |
+| 5, 6, 9, 10 | Skins, review, first visit | ⬜ Not started |
 | 11–14 | Quality, beta, launch | ⬜ Not started |
 
 ### Proposed schedule
@@ -97,7 +101,7 @@ The original plan froze features on 24 December. Seven build steps and the end o
 | Mon 21 | 3. Finish managing quizzes · 4. Brand (logo choice needed from the owner) |
 | Tue 22 | Ready-made tests (first 150 Maths questions) ✅ |
 | Tue 22 – Wed 23 | 7. Export, import, reset, sharing ✅ |
-| Wed 23 – Thu 24 | 8. Results, progress, calculators |
+| Wed 23 – Thu 24 | 8. Results, progress, calculators ✅ |
 | Thu 24 | 9. Mistake bank, spaced review |
 | Fri 25 | 5. Skin system, Default skin, NUST-like skin |
 | Sat 26 | 6. Paper (OMR) skin, Minimal skin, sounds |
@@ -215,7 +219,9 @@ The original plan froze features on 24 December. Seven build steps and the end o
 
 **Tests:** export → reset → import gives back exactly the same data; an old file still imports; a damaged file changes nothing; merging twice makes no duplicates; imported theme survives a reload; a hostile share link does nothing harmful.
 
-### Step 8: Results, progress, calculators
+### Step 8: Results, progress, calculators ✅ Done 24 December
+
+*Kept for reference. Still open: the UET (ECAT) formula. Read UET's official page again, then replace the `unconfirmed` entry in `src/lib/aggregate.ts`. Re-check every formula there when a new admission year opens.*
 
 **Brief.** Turn a score into "what should I do next?".
 
