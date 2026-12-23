@@ -22,8 +22,9 @@ export interface GroupScore {
   total: number;
 }
 
-const keyOf = (s: string) => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
-const subjectOf = (quiz: Quiz, qi: number) => quiz.questions[qi]?.section?.trim() || quiz.subject?.trim() || null;
+/** Two spellings of the same name (case, spaces) are one group. */
+export const keyOf = (s: string) => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+export const subjectOf = (quiz: Quiz, qi: number) => quiz.questions[qi]?.section?.trim() || quiz.subject?.trim() || null;
 
 function addTo(groups: Map<string, GroupScore>, key: string, name: string | null, result: 'correct' | 'wrong' | 'skipped') {
   let g = groups.get(key);
@@ -136,7 +137,7 @@ export interface HistoryPoint {
 }
 
 /** A date we can trust: when it was submitted, else when it started. */
-const finishedAt = (a: Attempt) => (a.submitted && !Number.isNaN(Date.parse(a.submitted)) ? a.submitted : a.started);
+export const finishedAt = (a: Attempt) => (a.submitted && !Number.isNaN(Date.parse(a.submitted)) ? a.submitted : a.started);
 
 /** Finished attempts of one quiz, oldest first. */
 export function history(quiz: Quiz, attempts: Attempt[]): HistoryPoint[] {

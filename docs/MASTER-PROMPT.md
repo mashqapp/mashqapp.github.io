@@ -57,17 +57,18 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | Part | Where | What it does |
 |---|---|---|
 | Reading questions | `src/lib/parse.ts` | Text or JSON → a quiz, plus problems and repairs, each with a code |
-| Prompts | `src/lib/prompts.ts`, `exams.ts` | Practice prompts, mock papers, fix-this, double-check, explain-my-mistakes |
+| Prompts | `src/lib/prompts.ts`, `exams.ts` | Practice prompts, mock papers, fix-this, double-check, explain-my-mistakes, explain-my-weak-topics |
 | Corrections, merging | `src/lib/corrections.ts` | Applies AI corrections; joins new questions into a saved quiz |
 | Scoring | `src/lib/grade.ts` | Score, right/wrong/skipped, negative marking, disputed questions, re-scoring, moving answers when options change |
 | Statistics | `src/lib/stats.ts` | Subject and topic scores, weak spot, pace, attempt history, progress and streak. Worked out from saved attempts, never stored |
+| Mistake bank, review | `src/lib/mistakes.ts` | What is still to be learned and when it is due, replayed from saved attempts, never stored. Builds retests, and keeps their copied questions in step with the originals |
 | Aggregate formulas | `src/lib/aggregate.ts` | One entry per exam, with official source and date checked |
 | Score picture | `src/lib/scoreCard.ts` | Draws the shareable 1080 × 1920 image |
 | Library | `src/lib/library.ts` | Search and grouping of saved quizzes on Home |
 | Ready-made tests | `library/`, `src/lib/readyMade.ts`, `vite.config.ts` | Public tests shipped with the site; each opens as a normal saved quiz ([rules](../library/README.md)) |
 | Storage | `src/lib/db.ts` | Three stores: quizzes, attempts, and `kv` for settings |
 | Appearance | `src/lib/appearance.ts` | Theme and text size, applied before the first paint |
-| Screens | `src/pages/` | Home, Library (ready-made tests), Ask, Import, Start, Take, Result, Progress, Aggregate, Settings |
+| Screens | `src/pages/` | Home, Library (ready-made tests), Ask, Import, Start, Take, Result, Mistakes, Progress, Aggregate, Settings |
 | Shared pieces | `src/ui.tsx` | Routing, dialogs, messages, rich text (maths and right-to-left Urdu) |
 
 **Traps already found:**
@@ -75,6 +76,7 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 - Theme and text size are mirrored in localStorage, and **the mirror wins on load**. Anything that imports settings must update it too.
 - Attempts refer to questions by **position** in the quiz. Never reorder or remove questions in a saved quiz; add at the end or replace in place.
 - Change a saved quiz only through `changeQuiz` (`db.ts`). It moves saved answers when options change and re-scores finished attempts, in one transaction.
+- A retest is a hidden quiz (id `retest-…`) holding **copies** of questions. Anything that lists or counts quizzes must decide about `isRetest`.
 - `t` is the text object. Don't reuse the name for a local variable.
 
 **Reference docs:** [FORMAT.md](FORMAT.md) (question format), [PROMPT.md](PROMPT.md) (prompt builder), [DATA.md](DATA.md) (storage, export, import), [PLAN.md](PLAN.md) (original day-by-day plan), [UPDATES.md](UPDATES.md) (running log of every change), [ROADMAP.md](ROADMAP.md) (after launch).
@@ -89,7 +91,8 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | 4 | Brand | ✅ Live: thick tick in a green tile with "Mashق", tagline "Roz ki mashq, pakki tayyari" ([BRAND.md](BRAND.md)) |
 | 7 | Your data and sharing: export, import, automatic copies, reset, backup reminder, share links | ✅ Done 22 December |
 | 8 | Results, progress, calculators, score picture | ✅ Done 24 December, except the UET (ECAT) calculator: formula not confirmed |
-| 5, 6, 9, 10 | Skins, review, first visit | ⬜ Not started |
+| 9 | Mistake bank, spaced review, retests, weak topics prompt | ✅ Done 24 December |
+| 5, 6, 10 | Skins, first visit | ⬜ Not started |
 | 11–14 | Quality, beta, launch | ⬜ Not started |
 
 ### Proposed schedule
@@ -102,7 +105,7 @@ The original plan froze features on 24 December. Seven build steps and the end o
 | Tue 22 | Ready-made tests (first 150 Maths questions) ✅ |
 | Tue 22 – Wed 23 | 7. Export, import, reset, sharing ✅ |
 | Wed 23 – Thu 24 | 8. Results, progress, calculators ✅ |
-| Thu 24 | 9. Mistake bank, spaced review |
+| Thu 24 | 9. Mistake bank, spaced review ✅ |
 | Fri 25 | 5. Skin system, Default skin, NUST-like skin |
 | Sat 26 | 6. Paper (OMR) skin, Minimal skin, sounds |
 | Sun 27 | 10. First visit, offline, public pages. **Feature freeze** |
@@ -232,7 +235,9 @@ The original plan froze features on 24 December. Seven build steps and the end o
 
 **Approach:** compute everything from saved attempts instead of storing totals that can drift. Use the student's local day for streaks. Load the `dataviz` skill before drawing charts, if available. Ignore very small samples when naming a weak topic.
 
-### Step 9: Mistake bank and spaced review
+### Step 9: Mistake bank and spaced review ✅ Done 24 December
+
+*Kept for reference. Built without a new database store: the bank is replayed from saved attempts, so there was nothing to migrate and nothing that can drift.*
 
 **Brief.** The reason to come back tomorrow.
 
@@ -242,7 +247,7 @@ The original plan froze features on 24 December. Seven build steps and the end o
 4. A **Due today** card on Home, shown only when something is due.
 5. **Explain my weak topics** prompt built from the bank.
 
-**Approach:** add a store in a new Dexie version, and fill it from existing attempts on upgrade so early users start with their past mistakes. Write the migration test first. Keep the schedule as a plain function that takes the current date, so tests can move time. Decide what happens when a quiz is deleted (default: its mistakes go too, and the delete message says so). Correcting an answer key must also correct the bank.
+**Original approach:** add a store in a new Dexie version, and fill it from existing attempts on upgrade so early users start with their past mistakes. Write the migration test first. Keep the schedule as a plain function that takes the current date, so tests can move time. Decide what happens when a quiz is deleted (default: its mistakes go too, and the delete message says so). Correcting an answer key must also correct the bank.
 
 ### Step 10: First visit, offline, public pages. Then freeze
 

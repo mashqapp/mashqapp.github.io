@@ -140,6 +140,9 @@ export function Progress() {
                 )}
               </section>
             )}
+            <a class="btn" href="#/mistakes">
+              {t.mistakes.link}
+            </a>
             <p class="muted small">{t.progress.note}</p>
           </>
         )}

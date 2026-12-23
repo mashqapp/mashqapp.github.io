@@ -5,6 +5,7 @@ import { breakdown, gradeable, isDefaultMarking, isDisputed, markedScore, markin
 import { doubleCheckPrompt, explainErrorsPrompt } from '../lib/prompts';
 import type { Attempt, Question, Quiz } from '../lib/types';
 import { plain } from '../lib/rich';
+import { isRetest } from '../lib/mistakes';
 import { finishedCount, loadNudges, shareDue, updateNudges } from '../lib/nudges';
 import { answerTimes, pace } from '../lib/stats';
 import { Insights } from './Insights';
@@ -172,10 +173,22 @@ export function Result({ id }: { id: string }) {
             </div>
           )}
 
+          {b.wrong > 0 && !isRetest(quiz) && (
+            <p class="muted small">
+              {t.mistakes.fromResult} <a href="#/mistakes">{t.mistakes.link}</a>
+            </p>
+          )}
+
           <div class="row wrap">
-            <button class="btn" onClick={() => go('quiz', quiz.id)}>
-              {t.result.retake}
-            </button>
+            {isRetest(quiz) ? (
+              <a class="btn" href="#/mistakes">
+                {t.mistakes.backTo}
+              </a>
+            ) : (
+              <button class="btn" onClick={() => go('quiz', quiz.id)}>
+                {t.result.retake}
+              </button>
+            )}
             {graded > 0 && (
               <button class="btn" onClick={() => setCard(true)}>
                 {t.card.open}

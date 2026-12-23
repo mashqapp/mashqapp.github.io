@@ -10,6 +10,7 @@ import { Data } from './pages/Data';
 import { Home } from './pages/Home';
 import { Import } from './pages/Import';
 import { Library } from './pages/Library';
+import { Mistakes } from './pages/Mistakes';
 import { Progress } from './pages/Progress';
 import { Result } from './pages/Result';
 import { Settings } from './pages/Settings';
@@ -80,6 +81,7 @@ export function App() {
   else if (page === 'ask') view = <Ask />;
   else if (page === 'library') view = <Library />;
   else if (page === 'progress') view = <Progress />;
+  else if (page === 'mistakes') view = <Mistakes />;
   else if (page === 'aggregate') view = <Aggregate key={id} id={id} />;
   else view = <Home />;
 

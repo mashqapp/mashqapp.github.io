@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { EXAMS, streamTotal } from './exams';
+import type { Mistake } from './mistakes';
 import { parseQuestions } from './parse';
-import { buildMockParts, buildPracticeParts, DEFAULT_PROMPT_OPTIONS, doubleCheckPrompt, splitCount } from './prompts';
+import { buildMockParts, buildPracticeParts, DEFAULT_PROMPT_OPTIONS, doubleCheckPrompt, splitCount, weakTopicsPrompt } from './prompts';
 
 describe('splitCount', () => {
   it('keeps small sets in one part and splits evenly', () => {
@@ -87,5 +88,19 @@ describe('double-check prompt', () => {
     expect(text).toContain('Answer: B');
     expect(text).toContain('Answer: D');
     expect(text).toContain('All answers are correct');
+  });
+});
+
+describe('weak topics prompt', () => {
+  const m = (i: number, p: Partial<Mistake> = {}): Mistake => ({
+    ref: { quiz: 'z', q: i }, question: { n: i, q: `Question ${i}?`, options: ['a', 'b', 'c', 'd'], answer: 2, type: 'mcq' }, quizTitle: 'z', subject: 'Physics', topic: 'Waves', times: 1, choice: 1, step: 0, due: '2026-12-02', ...p,
+  });
+  it('counts topics, quotes the most missed first and says how many are left out', () => {
+    const text = weakTopicsPrompt([...Array.from({ length: 14 }, (_, i) => m(i)), m(20, { topic: 'Optics', times: 3, choice: null })]);
+    expect(text).toContain('- Physics: Waves: 14\n- Physics: Optics: 1');
+    expect(text).toContain('Here are 12 of my 15 mistakes');
+    expect(text).toContain('1. Question 20?');
+    expect(text).toContain('My answer: skipped\nCorrect answer: C\nTimes wrong: 3');
+    expect(weakTopicsPrompt([])).toBe('');
   });
 });

@@ -1623,3 +1623,29 @@ button.link {
   border: 1px solid var(--line);
   border-radius: var(--radius-s);
 }
+/* mistakes */
+.section-links {
+  gap: var(--s-1) var(--s-4);
+}
+.section-links a {
+  padding: var(--s-2) 0;
+}
+.mistake-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.mistake-list li {
+  padding: var(--s-3) 0;
+  border-top: 1px solid var(--line);
+}
+.mistake-list li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.mistake-list p {
+  margin: var(--s-1) 0 0;
+}
+.retest-pick {
+  margin-bottom: var(--s-4);
+}

@@ -4,6 +4,28 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 24 December 2026 · Mistake bank and spaced review (Step 9)
+
+**New on screen**
+- **Due today**, at the top of Home, only when something is due: questions you got wrong, 20 at most at a time. If you stop halfway it says **Continue** instead.
+- **Your mistakes** (linked from Home, Progress and results): every question still to be learned, how often it was missed and when it comes back.
+- A question returns after 1, 3 and 7 days. Wrong again starts it over; right at 7 days and it leaves. A right answer before its day changes nothing.
+- **Retest my mistakes** any time, by subject, with answers after each question or at the end.
+- **Explain my weak topics:** a prompt with your own mistakes, for your AI to find what they have in common.
+- Skipped questions count only if you tick the box.
+- Deleting a quiz deletes its mistakes, and the message says so.
+
+**In the project**
+- `src/lib/mistakes.ts`, `src/pages/Mistakes.tsx`. **No database change:** the bank is worked out from saved attempts, so mistakes from before today are already in it, and backups needed no new part.
+- Retests are hidden quizzes holding copies of questions. Correcting an answer key in either place corrects both, re-scores both and updates the bank.
+- Reviews count towards the daily goal and progress. New saved choice: `mistakes`.
+
+**Tested:** 128 unit tests and 111 browser tests (37 at each of three widths), all passing. The browser tests move the clock through days 1, 2, 5 and 12. A backup restores the same bank. No sideways scrolling at 320, 640 and 2560 px. Looked at in Edge at 360 and 1280 px, light and dark.
+
+**Not done**
+- No reminder outside the app: Mashq has no server, so a student sees what is due only when they open it.
+- Not tried on a real phone.
+
 ## 24 December 2026 · Results, progress, calculators, score picture (Step 8)
 
 **New on screen**

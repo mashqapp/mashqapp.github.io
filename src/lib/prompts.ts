@@ -1,4 +1,5 @@
 // Prompts Mashq writes for the user to paste back into their AI. See docs/PROMPT.md.
+import type { Mistake } from './mistakes';
 import type { Attempt, Issue, Question, Quiz } from './types';
 
 const L = (i: number) => 'ABCDEF'[i] ?? '?';
@@ -225,6 +226,44 @@ ${affected.map(n => questionAsText(questions[n - 1])).join('\n\n')}`);
   }
   if (!parts.length) parts.push('Please check these questions and resend any that have mistakes.');
   return parts.join('\n\n') + '\n\n' + FORMAT_RULES;
+}
+
+/** Mistakes quoted in full; more would push the request out of a free AI's reach. */
+const EXAMPLES = 12;
+
+/** "Explain my weak topics" on the mistakes page: which topics go wrong most, with real mistakes as evidence. */
+export function weakTopicsPrompt(bank: Mistake[]): string {
+  if (!bank.length) return '';
+  const counts = new Map<string, number>();
+  for (const m of bank) {
+    const name = [m.subject, m.topic].filter(Boolean).join(': ') || 'Not labelled';
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  const topics = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const shown = [...bank].sort((a, b) => b.times - a.times).slice(0, EXAMPLES);
+  const rows = shown.map((m, i) =>
+    [
+      `${i + 1}. ${m.question.q}`,
+      ...m.question.options.map((o, k) => `${L(k)}) ${o}`),
+      `My answer: ${m.choice === null ? 'skipped' : L(m.choice)}`,
+      `Correct answer: ${L(m.question.answer!)}`,
+      ...(m.times > 1 ? [`Times wrong: ${m.times}`] : []),
+    ].join('\n'),
+  );
+  return `These are the topics I keep getting wrong in multiple-choice practice, with the number of questions I got wrong:
+
+${topics.map(([name, n]) => `- ${name}: ${n}`).join('\n')}
+
+${shown.length < bank.length ? `Here are ${shown.length} of my ${bank.length} mistakes` : 'Here are my mistakes'}:
+
+${rows.join('\n\n')}
+
+Look for what these mistakes have in common. Then, for each weak idea (at most 5, most important first):
+1. Say in one sentence what I am misunderstanding.
+2. Explain the idea simply, with one short worked example.
+3. Give me one thing to remember in the exam.
+
+If you think a "correct answer" above is wrong, tell me. Keep the whole reply short enough to read in five minutes.`;
 }
 
 /** "Copy errors" on the results page. */

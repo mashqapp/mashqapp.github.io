@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { t } from '../strings';
 import { changeQuiz, db, getSetting, newId, nextAttemptNumber, setSetting } from '../lib/db';
 import { DEFAULT_MARKING } from '../lib/grade';
+import { isRetest } from '../lib/mistakes';
 import { applyCorrections, mergeQuestions } from '../lib/corrections';
 import { parseQuestions } from '../lib/parse';
 import { doubleCheckPrompt } from '../lib/prompts';
@@ -44,6 +45,8 @@ export function Start({ id }: { id: string }) {
   const [customMarking, setCustomMarking] = useState(false);
 
   useEffect(() => {
+    // A retest is started from the mistakes page; it has no start page of its own.
+    if (isRetest({ id })) return go('mistakes');
     (async () => {
       setQuiz((await db.quizzes.get(id)) ?? null);
       setPrefs({ ...DEFAULT_PREFS, ...(await getSetting<Partial<StartPrefs>>('start', {})) });

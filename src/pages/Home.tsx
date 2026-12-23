@@ -9,6 +9,8 @@ import { groupQuizzes, SEARCH_FROM, searchQuizzes } from '../lib/library';
 import type { Attempt, Quiz } from '../lib/types';
 import { copyWithToast, Dialog, fmtDate, go, Header, toast } from '../ui';
 import { SAMPLE } from '../sample';
+import { DueCard, loadMistakes, type MistakeData } from './Mistakes';
+import { isRetest } from '../lib/mistakes';
 import { backupDue, loadNudges, updateNudges } from '../lib/nudges';
 
 interface Row {
@@ -96,6 +98,7 @@ export function Home() {
   const [poReady, setPoReady] = useState(false);
   /** Finished tests, when a backup reminder is due. */
   const [backupNudge, setBackupNudge] = useState<number | null>(null);
+  const [mistakes, setMistakes] = useState<MistakeData | null>(null);
   const updatePo = (p: Partial<PromptOptions>) =>
     setPo(prev => {
       const next = { ...prev, ...p };
@@ -104,8 +107,11 @@ export function Home() {
     });
 
   const load = async () => {
-    const quizzes = await db.quizzes.orderBy('updated').reverse().toArray();
+    const all = await db.quizzes.orderBy('updated').reverse().toArray();
     const attempts = await db.attempts.toArray();
+    setMistakes(await loadMistakes(all, attempts));
+    // Retests live on the mistakes page, not among the student's quizzes.
+    const quizzes = all.filter(q => !isRetest(q));
     const done = attempts.filter(a => a.status === 'done').length;
     setBackupNudge(backupDue(done, await loadNudges()) ? done : null);
     setRows(
@@ -128,6 +134,10 @@ export function Home() {
       setPo(p);
       setPoReady(true);
     });
+    // Left open overnight: what is due must be the new day's when the student comes back.
+    const back = () => !document.hidden && load();
+    document.addEventListener('visibilitychange', back);
+    return () => document.removeEventListener('visibilitychange', back);
   }, []);
 
   const copyQuickPrompt = () => {
@@ -151,6 +161,7 @@ export function Home() {
     <>
       <Header />
       <main class="page">
+        {mistakes && <DueCard data={mistakes} />}
         <section class="card hero">
           <h1>{t.home.pasteTitle}</h1>
           <p class="muted">{t.home.pasteHelp}</p>
@@ -228,7 +239,12 @@ export function Home() {
         <section>
           <div class="row between section-h">
             <h2>{t.home.libraryTitle}</h2>
-            {rows?.some(r => r.last) && <a href="#/progress">{t.progress.see}</a>}
+            {rows?.some(r => r.last) && (
+              <span class="row wrap section-links">
+                <a href="#/mistakes">{t.mistakes.link}</a>
+                <a href="#/progress">{t.progress.see}</a>
+              </span>
+            )}
           </div>
           {backupNudge !== null && (
             <div class="card nudge" role="status">

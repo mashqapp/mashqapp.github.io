@@ -16,7 +16,9 @@ Three Dexie stores: `quizzes`, `attempts` and `kv` (key/value). Export groups ma
 
 Private `kv` keys are never exported or imported: `backup:<time>` (automatic copies) and `aside:<group>` (unknown groups kept from a newer file).
 
-Presets, the mistake bank and the review schedule will join these groups when they are built; each will get its own group key.
+**The mistake bank and review schedule are not stored.** They are replayed from finished attempts (`src/lib/mistakes.ts`), so a backup needs only `quizzes` and `records` to bring them back exactly. Retests are ordinary rows in `quizzes`, with an id starting `retest-` and each question's original in `extra.mashq_from`. They are hidden from the quiz list but are in backups, and in the Quizzes count of the checklist. The choices on the mistakes page are the `kv` key `mistakes`.
+
+Presets will join these groups when they are built, with their own group key.
 
 ## Export
 
