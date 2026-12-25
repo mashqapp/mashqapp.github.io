@@ -29,7 +29,8 @@ Your quizzes and results stay in your browser. Export a backup any time.
 
 - `index.html` → `/`, the landing page. It passes old `/#/…` links on to the app.
 - `mcqs/index.html` → `/mcqs/`, the app.
-- `head.html` is the shared `<head>`; `vite.config.ts` puts it in both.
+- `help/`, `about/`, `privacy/`, `terms/`, `licences/`, `calculators/…/`: public pages. Their text is in `src/site/pages.ts` and is written into the HTML at build time.
+- `head.html` is the shared `<head>`; `vite.config.ts` puts it in every page.
 
 ## Develop
 
@@ -38,4 +39,8 @@ npm install
 npm run dev
 ```
 
-Every push to `main` builds and deploys to GitHub Pages.
+`npm test` runs the unit tests and `npm run test:e2e` the browser tests. Every push to `main` builds and deploys to GitHub Pages.
+
+## Licence
+
+© 2026 Mashq, all rights reserved. See [LICENSE.md](LICENSE.md). Fonts and libraries keep [their own licences](https://mashqapp.github.io/licences/).

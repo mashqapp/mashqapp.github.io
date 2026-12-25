@@ -13,7 +13,7 @@ import {
   type PromptPart,
 } from '../lib/prompts';
 import { t } from '../strings';
-import { copyWithToast, go, Header, toast } from '../ui';
+import { copyWithToast, go, Header, longDate, toast } from '../ui';
 
 type Tab = 'practice' | 'mock';
 
@@ -293,13 +293,13 @@ export function Ask() {
               </tfoot>
             </table>
             <p class="small">
-              {t.ask.time(stream.minutes)} · {stream.marks ? t.ask.marking(stream.marks.correct, stream.marks.wrong) : t.ask.noNegative}
+              {t.ask.time(stream.minutes)} · {stream.marks ? t.ask.marking(stream.marks.correct, stream.marks.wrong) : stream.negative ? t.ask.negative[stream.negative] : t.ask.noNegative}
               {stream.note ? ` · ${stream.note}` : ''}
             </p>
             <p class="muted small">
-              {t.ask.patternNote}{' '}
-              <a href={exam.official} target="_blank" rel="noopener noreferrer">
-                {exam.official.replace(/^https:\/\//, '')}
+              {exam.unconfirmed ? t.ask.unconfirmed[exam.id] : t.ask.patternNote(longDate(exam.checked))}{' '}
+              <a href={exam.source} target="_blank" rel="noopener noreferrer">
+                {t.ask.patternSource(exam.name)}
               </a>
             </p>
             <label class="field">

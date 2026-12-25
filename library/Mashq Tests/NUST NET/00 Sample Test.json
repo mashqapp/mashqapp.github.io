@@ -1,0 +1,385 @@
+{
+ "title": "NUST NET Sample Test (Engineering)",
+ "subtitle": "30 original questions in the subject balance of the real test",
+ "exam": "nust-net",
+ "level": "entry",
+ "source": "ai",
+ "time_limit": 1620,
+ "sections": [
+  {
+   "name": "Mathematics",
+   "questions": [
+    {
+     "n": 1,
+     "q": "$(1 + i)^2$ equals:",
+     "options": {
+      "A": "$2i$",
+      "B": "$-2i$",
+      "C": "$2$",
+      "D": "$0$"
+     },
+     "answer": "A",
+     "explanation": "$1 + 2i + i^2 = 1 + 2i - 1 = 2i$."
+    },
+    {
+     "n": 2,
+     "q": "$i^{23}$ equals:",
+     "options": {
+      "A": "$i$",
+      "B": "$-1$",
+      "C": "$-i$",
+      "D": "$1$"
+     },
+     "answer": "C",
+     "explanation": "$23 = 4 \\times 5 + 3$, so $i^{23} = i^3 = -i$."
+    },
+    {
+     "n": 3,
+     "q": "The domain of the real function $f(x) = \\sqrt{x - 3}$ is:",
+     "options": {
+      "A": "$x > 3$",
+      "B": "all real numbers",
+      "C": "$x \\le 3$",
+      "D": "$x \\ge 3$"
+     },
+     "answer": "D",
+     "explanation": "The number under the root can’t be negative, but it can be zero."
+    },
+    {
+     "n": 4,
+     "q": "$\\log_2 32 + \\log_2 \\frac{1}{8}$ equals:",
+     "options": {
+      "A": "$-2$",
+      "B": "$2$",
+      "C": "$4$",
+      "D": "$8$"
+     },
+     "answer": "B",
+     "explanation": "$5 + (-3) = 2$."
+    },
+    {
+     "n": 5,
+     "q": "If $f(x) = 2x - 5$, then $f^{-1}(x)$ is:",
+     "options": {
+      "A": "$\\frac{x + 5}{2}$",
+      "B": "$2x + 5$",
+      "C": "$\\frac{x - 5}{2}$",
+      "D": "$\\frac{1}{2x - 5}$"
+     },
+     "answer": "A",
+     "explanation": "Put $y = 2x - 5$ and solve for $x$: $x = \\frac{y + 5}{2}$."
+    },
+    {
+     "n": 6,
+     "q": "$A$ is a $3 \\times 3$ matrix with $|A| = 2$. Then $|3A|$ is:",
+     "options": {
+      "A": "$18$",
+      "B": "$6$",
+      "C": "$54$",
+      "D": "$8$"
+     },
+     "answer": "C",
+     "explanation": "Each of the three rows is multiplied by 3, so $|3A| = 3^3 \\times 2 = 54$."
+    },
+    {
+     "n": 7,
+     "q": "The sum of the first 20 natural numbers is:",
+     "options": {
+      "A": "$420$",
+      "B": "$200$",
+      "C": "$190$",
+      "D": "$210$"
+     },
+     "answer": "D",
+     "explanation": "$\\frac{n(n + 1)}{2} = \\frac{20 \\times 21}{2} = 210$."
+    },
+    {
+     "n": 8,
+     "q": "How many diagonals does an octagon have?",
+     "options": {
+      "A": "$28$",
+      "B": "$20$",
+      "C": "$16$",
+      "D": "$40$"
+     },
+     "answer": "B",
+     "explanation": "There are $\\binom{8}{2} = 28$ lines between corners, and 8 of them are sides."
+    },
+    {
+     "n": 9,
+     "q": "Two fair dice are thrown. The probability that the total is 7 is:",
+     "options": {
+      "A": "$\\frac{7}{36}$",
+      "B": "$\\frac{1}{7}$",
+      "C": "$\\frac{1}{12}$",
+      "D": "$\\frac{1}{6}$"
+     },
+     "answer": "D",
+     "explanation": "6 of the 36 results give 7."
+    },
+    {
+     "n": 10,
+     "q": "The period of $\\cos 4x$ is:",
+     "options": {
+      "A": "$\\frac{\\pi}{2}$",
+      "B": "$2\\pi$",
+      "C": "$8\\pi$",
+      "D": "$\\frac{\\pi}{4}$"
+     },
+     "answer": "A",
+     "explanation": "The period of $\\cos kx$ is $\\frac{2\\pi}{k}$."
+    },
+    {
+     "n": 11,
+     "q": "$\\cos 120°$ equals:",
+     "options": {
+      "A": "$\\frac{\\sqrt{3}}{2}$",
+      "B": "$-\\frac{\\sqrt{3}}{2}$",
+      "C": "$-\\frac{1}{2}$",
+      "D": "$\\frac{1}{2}$"
+     },
+     "answer": "C",
+     "explanation": "$\\cos(180° - 60°) = -\\cos 60° = -\\frac{1}{2}$."
+    },
+    {
+     "n": 12,
+     "q": "The derivative of $\\ln(x^2 + 1)$ is:",
+     "options": {
+      "A": "$\\frac{x}{x^2 + 1}$",
+      "B": "$\\frac{2x}{x^2 + 1}$",
+      "C": "$\\frac{1}{x^2 + 1}$",
+      "D": "$2x$"
+     },
+     "answer": "B",
+     "explanation": "By the chain rule, it is the derivative of the inside divided by the inside."
+    },
+    {
+     "n": 13,
+     "q": "$\\int_1^{e^2} \\frac{1}{x}\\,dx$ equals:",
+     "options": {
+      "A": "$2$",
+      "B": "$e^2$",
+      "C": "$1$",
+      "D": "$2e$"
+     },
+     "answer": "A",
+     "explanation": "$\\ln e^2 - \\ln 1 = 2$."
+    },
+    {
+     "n": 14,
+     "q": "The slope of a line perpendicular to $2x - 5y = 7$ is:",
+     "options": {
+      "A": "$\\frac{2}{5}$",
+      "B": "$-\\frac{5}{2}$",
+      "C": "$\\frac{5}{2}$",
+      "D": "$-\\frac{2}{5}$"
+     },
+     "answer": "B",
+     "explanation": "The given line has slope $\\frac{2}{5}$, and perpendicular slopes multiply to $-1$."
+    },
+    {
+     "n": 15,
+     "q": "The radius of the circle $x^2 + y^2 - 6x + 8y = 0$ is:",
+     "options": {
+      "A": "$\\sqrt{7}$",
+      "B": "$25$",
+      "C": "$5$",
+      "D": "$10$"
+     },
+     "answer": "C",
+     "explanation": "It is $(x - 3)^2 + (y + 4)^2 = 25$, so $r = 5$."
+    }
+   ]
+  },
+  {
+   "name": "Physics",
+   "questions": [
+    {
+     "n": 16,
+     "q": "The dimensions of momentum are:",
+     "options": {
+      "A": "$[ML^2T^{-1}]$",
+      "B": "$[ML^2T^{-2}]$",
+      "C": "$[MLT^{-2}]$",
+      "D": "$[MLT^{-1}]$"
+     },
+     "answer": "D",
+     "explanation": "Momentum is mass times velocity: $[M][LT^{-1}]$."
+    },
+    {
+     "n": 17,
+     "q": "Two non-zero vectors have a scalar (dot) product of zero. The angle between them is:",
+     "options": {
+      "A": "180°",
+      "B": "45°",
+      "C": "90°",
+      "D": "0°"
+     },
+     "answer": "C",
+     "explanation": "$AB\\cos\\theta = 0$ needs $\\cos\\theta = 0$."
+    },
+    {
+     "n": 18,
+     "q": "A 1000 kg car moving at 20 m/s stops in 5 s. The size of the average force on it is:",
+     "options": {
+      "A": "5000 N",
+      "B": "20 000 N",
+      "C": "200 N",
+      "D": "4000 N"
+     },
+     "answer": "D",
+     "explanation": "$F = \\frac{m\\,\\Delta v}{t} = \\frac{1000 \\times 20}{5} = 4000$ N."
+    },
+    {
+     "n": 19,
+     "q": "The length of a simple pendulum is made four times as long. Its period:",
+     "options": {
+      "A": "doubles",
+      "B": "stays the same",
+      "C": "halves",
+      "D": "becomes four times as long"
+     },
+     "answer": "A",
+     "explanation": "$T = 2\\pi\\sqrt{\\frac{l}{g}}$, and $\\sqrt{4} = 2$."
+    },
+    {
+     "n": 20,
+     "q": "Compared with a satellite in a small circular orbit, a satellite in a larger circular orbit around the Earth moves:",
+     "options": {
+      "A": "at the same speed",
+      "B": "more slowly",
+      "C": "faster only if it is heavier",
+      "D": "faster"
+     },
+     "answer": "B",
+     "explanation": "$v = \\sqrt{\\frac{GM}{r}}$, so the speed falls as $r$ grows. The satellite’s mass does not matter."
+    },
+    {
+     "n": 21,
+     "q": "A 5 μF capacitor is charged to 100 V. The charge on it is:",
+     "options": {
+      "A": "105 μC",
+      "B": "50 μC",
+      "C": "20 μC",
+      "D": "500 μC"
+     },
+     "answer": "D",
+     "explanation": "$Q = CV = 5 \\times 100 = 500$ μC."
+    },
+    {
+     "n": 22,
+     "q": "An electric heater of resistance 44 Ω works at 220 V. Its power is:",
+     "options": {
+      "A": "9680 W",
+      "B": "5 W",
+      "C": "1100 W",
+      "D": "264 W"
+     },
+     "answer": "C",
+     "explanation": "$P = \\frac{V^2}{R} = \\frac{220^2}{44} = 1100$ W."
+    },
+    {
+     "n": 23,
+     "q": "Light above the threshold frequency falls on a metal. Making it brighter, with the same frequency, increases:",
+     "options": {
+      "A": "the number of electrons given out each second",
+      "B": "the maximum kinetic energy of the electrons",
+      "C": "the threshold frequency",
+      "D": "the work function of the metal"
+     },
+     "answer": "A",
+     "explanation": "More photons arrive each second, but each has the same energy."
+    },
+    {
+     "n": 24,
+     "q": "The efficiency of a Carnot engine working between 600 K and 300 K is:",
+     "options": {
+      "A": "100%",
+      "B": "50%",
+      "C": "25%",
+      "D": "75%"
+     },
+     "answer": "B",
+     "explanation": "$1 - \\frac{300}{600} = 0.5$."
+    }
+   ]
+  },
+  {
+   "name": "English",
+   "questions": [
+    {
+     "n": 25,
+     "q": "Choose the word most nearly opposite in meaning to “scarcity”.",
+     "options": {
+      "A": "abundance",
+      "B": "hunger",
+      "C": "poverty",
+      "D": "shortage"
+     },
+     "answer": "A",
+     "explanation": "Scarcity means there is too little; abundance means there is plenty."
+    },
+    {
+     "n": 26,
+     "q": "Change to the passive voice: “They are building a bridge.”",
+     "options": {
+      "A": "A bridge was built.",
+      "B": "A bridge has been built.",
+      "C": "A bridge is built.",
+      "D": "A bridge is being built."
+     },
+     "answer": "D",
+     "explanation": "The present continuous becomes “is being” with the past participle."
+    },
+    {
+     "n": 27,
+     "q": "If I ___ you, I would apologise.",
+     "options": {
+      "A": "had been",
+      "B": "were",
+      "C": "am",
+      "D": "will be"
+     },
+     "answer": "B",
+     "explanation": "An imagined situation in the present uses “were”."
+    },
+    {
+     "n": 28,
+     "q": "Which spelling is correct?",
+     "options": {
+      "A": "acomodate",
+      "B": "accomodate",
+      "C": "accommodate",
+      "D": "acommodate"
+     },
+     "answer": "C",
+     "explanation": "It has a double c and a double m."
+    },
+    {
+     "n": 29,
+     "q": "Thermometer is to temperature as barometer is to:",
+     "options": {
+      "A": "pressure",
+      "B": "height",
+      "C": "speed",
+      "D": "weight"
+     },
+     "answer": "A",
+     "explanation": "Each instrument is paired with what it measures. A barometer measures air pressure."
+    },
+    {
+     "n": 30,
+     "q": "“The decision was unanimous” means that:",
+     "options": {
+      "A": "most people disagreed",
+      "B": "nobody was asked",
+      "C": "it was made in secret",
+      "D": "everyone agreed"
+     },
+     "answer": "D",
+     "explanation": "A unanimous decision has the support of every person who votes."
+    }
+   ]
+  }
+ ]
+}

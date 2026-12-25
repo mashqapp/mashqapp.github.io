@@ -52,7 +52,7 @@ test('full mock: NUST NET Engineering is 200 questions in 9 parts; replies impor
     '```\nSection: English\n\n' + Array.from({ length: to - from + 1 }, (_, k) => `Q${from + k}. Word ${from + k}?\nA) a\nB) b\nC) c\nD) d\nAnswer: A`).join('\n\n') + '\n```';
   await page.getByLabel(/paste the ai/i).fill(reply(161, 180) + '\n\nNext part:\n' + reply(181, 200));
   await page.getByRole('button', { name: /read questions/i }).click();
-  await expect(page.locator('.title-input')).toHaveValue('NUST NET-style mock — Engineering');
+  await expect(page.locator('.title-input')).toHaveValue('NUST NET-style mock: Engineering');
   await expect(page.locator('.issue.major')).toContainText('Found 40 of the 200');
   await page.getByRole('button', { name: /^continue$/i }).click();
   await expect(page.locator('main')).toContainText('40 questions · 3:00:00 total');

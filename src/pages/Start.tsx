@@ -163,7 +163,7 @@ export function Start({ id }: { id: string }) {
         <section class="card">
           <div class="row between top">
             <h1>{quiz.title}</h1>
-            <span class="row">
+            <span class="row wrap">
               <button class="btn ghost small-btn" onClick={() => setSharing(true)}>
                 {t.share.button}
               </button>

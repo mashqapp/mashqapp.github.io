@@ -16,11 +16,9 @@ import {
 } from '../lib/aggregate';
 import { getSetting, setSetting } from '../lib/db';
 import { t } from '../strings';
-import { Header } from '../ui';
+import { Header, longDate } from '../ui';
 
-const longDate = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-
-function Calculator({ f }: { f: Formula }) {
+export function Calculator({ f }: { f: Formula }) {
   // Shown only once the saved marks have loaded, so they can't overwrite what is being typed.
   const [m, setM] = useState<AggregateMarks | null>(null);
   useEffect(() => {

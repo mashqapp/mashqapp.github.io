@@ -1,6 +1,7 @@
 // The landing page. Its words and layout are plain HTML (index.html); this adds only what depends on this device.
 import './base';
 import './landing.css';
+import './site/page.css';
 import { paintBar } from './lib/bar';
 
 paintBar();

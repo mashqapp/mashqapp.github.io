@@ -8,6 +8,7 @@ import { installErrorLogging, logError, problemReport } from './lib/report';
 import { Aggregate } from './pages/Aggregate';
 import { Ask } from './pages/Ask';
 import { Data } from './pages/Data';
+import { Guide } from './pages/Guide';
 import { Home } from './pages/Home';
 import { Import } from './pages/Import';
 import { Library } from './pages/Library';
@@ -19,6 +20,7 @@ import { Shared } from './pages/Shared';
 import { Start } from './pages/Start';
 import { Take } from './pages/Take';
 import { t } from './strings';
+import { UpdateBar } from './UpdateBar';
 import { copyWithToast, Header, Toasts, useRoute } from './ui';
 
 function ErrorScreen({ error, reset }: { error: unknown; reset: () => void }) {
@@ -89,6 +91,7 @@ export function App() {
   else if (page === 'result' && id) view = <Result key={id} id={id} />;
   else if (page === 'print' && id) view = <PrintPage key={id} id={id} />;
   else if (page === 'settings') view = <Settings />;
+  else if (page === 'guide') view = <Guide />;
   else if (page === 'data') view = <Data />;
   else if (page === 's' && id) view = <Shared key={id} payload={id} />;
   else if (page === 'ask') view = <Ask />;
@@ -101,6 +104,7 @@ export function App() {
   return (
     <>
       {view}
+      <UpdateBar page={page} />
       <Toasts />
     </>
   );

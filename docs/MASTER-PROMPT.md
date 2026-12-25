@@ -69,8 +69,12 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | Storage | `src/lib/db.ts` | Three stores: quizzes, attempts, and `kv` for settings |
 | Appearance | `src/lib/appearance.ts` | Theme, text size and skin, applied before the first paint |
 | Test engine | `src/lib/engine.ts` | Everything about a running test except how it looks: answers, clock, marks, saving, submitting, time per question |
-| Skins | `src/skins/` | `index.ts` lists them. Each folder has a component, its styles and its own token values. An unknown skin falls back to Default |
-| Screens | `src/pages/` | Home, Library (ready-made tests), Ask, Import, Start, Take, Result, Mistakes, Progress, Aggregate, Settings |
+| Skins | `src/skins/` | `index.ts` lists them. Each folder has a component, its styles and its own token values. An unknown skin falls back to Default ("Same as the site") |
+| Screens | `src/pages/` | Home, Library (ready-made tests), Ask, Import, Start, Take, Result, Print, Mistakes, Progress, Aggregate, Shared, Data, Settings |
+| First-visit guide | `src/pages/Guide.tsx`, `src/demo.ts` | Runs in memory and never touches the database, except to save the exam and subjects |
+| Offline and updates | `src/lib/offline.ts`, `src/UpdateBar.tsx`, `offline()` in `vite.config.ts` | Saves the site’s files; a new version waits for a tap and never reloads during a test |
+| Public pages | `src/site/`, `help/`, `about/`, `privacy/`, `terms/`, `licences/`, `calculators/` | Plain HTML made at build time. Their words are in `src/site/pages.ts`, not `en.ts`, so they don’t ship inside the app |
+| Feedback address | `src/links.ts` | One place. Empty means everything about feedback is hidden |
 | Shared pieces | `src/ui.tsx` | Routing, dialogs, messages, rich text (maths and right-to-left Urdu) |
 
 **Traps already found:**
@@ -95,9 +99,12 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | 7 | Your data and sharing: export, import, automatic copies, reset, backup reminder, share links | ✅ Done 22 December |
 | 8 | Results, progress, calculators, score picture | ✅ Done 24 December, except the UET (ECAT) calculator: formula not confirmed |
 | 9 | Mistake bank, spaced review, retests, weak topics prompt | ✅ Done 24 December |
-| 5 | Skin system, Notebook (Default) and NUST-like skins, jump buttons, keyboard | ✅ Built 26 December |
-| 6, 10 | Paper and Minimal skins, first visit | ⬜ Not started |
-| 11–14 | Quality, beta, launch | ⬜ Not started |
+| 5 | Skin system, Default and NUST-like skins, jump buttons, keyboard | ✅ Built 26 December |
+| 6 | Paper skin, sounds, site themes (Mashq green, Notebook, Minimal) | ✅ Live 26 December |
+| 10 | First visit, offline, public pages, Home button | ✅ Built and tested 26 December. Feature freeze from here. Waiting for the feedback form address (`src/links.ts`) |
+| 11 | Quality pass | 🟡 Exam facts, accessibility, speed and design done 26 December. Left: real AI replies, real phones |
+| 12 | Beta, starter packs | 🟡 Three sample tests done. Left: the beta |
+| 13–15 | Launch kit, release, launch | ⬜ Not started |
 
 ### Proposed schedule
 
@@ -297,6 +304,8 @@ The original plan froze features on 24 December. Seven build steps and the end o
 ### Step 14: Release candidate
 
 Code freeze at noon. Then check on the live site, in every skin: a full test, export → reset → import, an update without losing data, offline use, a share link, printing. Set the version to 1.0.0, tag `v1.0.0`, and write down how to return to the previous version.
+
+**Going back:** `git revert` the bad commits and push; the site redeploys and open pages offer Refresh. Never force-push, and never go back to a version from before a database change: an old version can’t open a newer database. Don’t delete `sw.js` either: visitors who have it would keep the bad version.
 
 ### Step 15: Launch
 

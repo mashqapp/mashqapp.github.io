@@ -26,7 +26,7 @@ Every choice is remembered as the user's preference. Named **presets** ("ECAT Ma
 
 ## Full mock papers
 
-The **Full mock paper** tab builds a whole paper from an exam blueprint (`src/lib/exams.ts`: NUST NET's 5 streams, ECAT, MDCAT, FAST, GIKI, PIEAS). Each subject is split into parts of at most 25, numbered across the paper (Q1–Q200), and each part asks the AI to start with `Section: {subject}` so the paper imports with its sections. The paper gets the exam's title and time limit. Blueprints come from public guides and are re-checked against official sites before launch.
+The **Full mock paper** tab builds a whole paper from an exam blueprint (`src/lib/exams.ts`: NUST NET's 5 streams, ECAT's 5 subject combinations, MDCAT, FAST, GIKI, PIEAS's 4 papers). Each subject is split into parts of at most 25, numbered across the paper (Q1–Q200), and each part asks the AI to start with `Section: {subject}` so the paper imports with its sections. The paper gets the exam's title and time limit. Blueprints were checked on official pages on 26 December 2026; each names its source and date. What the official page doesn’t give (FAST’s and GIKI’s counts and times) is marked `unconfirmed` and labelled on the screen.
 
 ## Double-check answers
 

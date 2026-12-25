@@ -90,6 +90,15 @@ function Library({ rows, onDelete }: { rows: Row[]; onDelete: (quiz: Quiz) => vo
   );
 }
 
+/** Nothing of Mashq's is on this device yet (the app saves its appearance on the first visit). */
+function firstVisit() {
+  try {
+    return !localStorage.getItem('mashq.appearance');
+  } catch {
+    return false;
+  }
+}
+
 export function Home() {
   const [text, setText] = useState(getPendingText);
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -99,6 +108,8 @@ export function Home() {
   /** Finished tests, when a backup reminder is due. */
   const [backupNudge, setBackupNudge] = useState<number | null>(null);
   const [mistakes, setMistakes] = useState<MistakeData | null>(null);
+  // On the very first visit the offer is there at once, so it doesn't push the page down when the storage has been read.
+  const [offerGuide, setOfferGuide] = useState(firstVisit);
   const updatePo = (p: Partial<PromptOptions>) =>
     setPo(prev => {
       const next = { ...prev, ...p };
@@ -113,7 +124,9 @@ export function Home() {
     // Retests live on the mistakes page, not among the student's quizzes.
     const quizzes = all.filter(q => !isRetest(q));
     const done = attempts.filter(a => a.status === 'done').length;
-    setBackupNudge(backupDue(done, await loadNudges()) ? done : null);
+    const nudges = await loadNudges();
+    setBackupNudge(backupDue(done, nudges) ? done : null);
+    setOfferGuide(all.length === 0 && !nudges.guideSeen);
     setRows(
       quizzes.map(quiz => {
         const mine = attempts.filter(a => a.quiz_id === quiz.id).sort((a, b) => b.started.localeCompare(a.started));
@@ -162,6 +175,28 @@ export function Home() {
       <Header />
       <main class="page">
         {mistakes && <DueCard data={mistakes} />}
+        {offerGuide && (
+          <section class="card offer">
+            <div>
+              <h2>{t.guide.offerTitle}</h2>
+              <p class="muted">{t.guide.offerBody}</p>
+            </div>
+            <div class="row wrap">
+              <a class="btn" href="#/guide">
+                {t.guide.offerGo}
+              </a>
+              <button
+                class="btn ghost"
+                onClick={() => {
+                  setOfferGuide(false);
+                  updateNudges(s => ({ ...s, guideSeen: true }));
+                }}
+              >
+                {t.guide.offerNo}
+              </button>
+            </div>
+          </section>
+        )}
         <section class="card hero">
           <h1>{t.home.pasteTitle}</h1>
           <p class="muted">{t.home.pasteHelp}</p>

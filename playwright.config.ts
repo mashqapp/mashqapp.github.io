@@ -11,6 +11,8 @@ export default defineConfig({
     // Locally, use the Edge already installed (no 150 MB download). CI installs its own Chromium.
     ...(process.env.CI ? {} : { channel: 'msedge' }),
     baseURL: 'http://localhost:4173',
+    // Tests that intercept files need the real requests; offline.spec.ts turns the service worker on.
+    serviceWorkers: 'block',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },

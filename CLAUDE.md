@@ -21,7 +21,7 @@ Static site (GitHub Pages, account `mashqapp`, repo `mashqapp.github.io`): paste
 - Exam looks are "NUST NET-style", "VU-style", etc.: no university logos, no implied affiliation. Exam rules must be checked against official sources.
 
 ## Stack
-Preact + Vite + TypeScript. Planned: KaTeX, Dexie, jsonrepair, lz-string, vite-plugin-pwa, Playwright for viewport screenshots. Push to `main` deploys via `.github/workflows/deploy.yml`.
+Preact + Vite + TypeScript, KaTeX, Dexie, jsonrepair, lz-string, vite-plugin-pwa; Vitest and Playwright for tests. Push to `main` deploys via `.github/workflows/deploy.yml`.
 
 ## Related
 The original local quiz tool is `E:\Claude\Personal\Study\Entry Test\System\Tools\quiz.mjs`; its `Questions.json` files must keep importing.

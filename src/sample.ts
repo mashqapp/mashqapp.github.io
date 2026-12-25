@@ -1,7 +1,7 @@
 // A short sample for first-time visitors. Includes one deliberate mistake (Q4 has no answer) so the warnings can be seen.
 export const SAMPLE = `Sure! Here are 6 MCQs for practice:
 
-Title: Sample — Mixed Entry Test
+Title: Sample: Mixed Entry Test
 
 Q1. What is $i^2$?
 A) 1

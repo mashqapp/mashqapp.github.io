@@ -3,6 +3,7 @@ import { canVibrate, type Feel, loadFeel, play, saveFeel } from '../lib/feel';
 import { loadNudges } from '../lib/nudges';
 import { DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type Appearance, type Size, type Theme } from '../lib/appearance';
 import { APP_VERSION, BUILD_TIME, problemReport } from '../lib/report';
+import { FEEDBACK_URL } from '../links';
 import { SkinPicker, ThemePicker } from './LookPicker';
 import { t } from '../strings';
 import { copyWithToast, fmtDate, Header, Rich } from '../ui';
@@ -115,6 +116,19 @@ export function Settings() {
 
         <section class="card">
           <h2>{t.settings.help}</h2>
+          <div class="row wrap help-links">
+            <a class="btn" href="#/guide">
+              {t.settings.guideAgain}
+            </a>
+            <a class="btn" href="/help/">
+              {t.settings.helpPages}
+            </a>
+            {FEEDBACK_URL && (
+              <a class="btn" href={FEEDBACK_URL} target="_blank" rel="noopener noreferrer">
+                {t.settings.feedback}
+              </a>
+            )}
+          </div>
           <p class="muted small">{t.settings.reportHelp}</p>
           <button class="btn" onClick={async () => copyWithToast(await problemReport(), t.settings.reportCopied)}>
             {t.settings.report}

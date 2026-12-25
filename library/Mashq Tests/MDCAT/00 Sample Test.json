@@ -1,0 +1,515 @@
+{
+ "title": "MDCAT Sample Test",
+ "subtitle": "40 original questions, close to the subject balance of the real test",
+ "exam": "mdcat",
+ "level": "entry",
+ "source": "ai",
+ "time_limit": 2400,
+ "sections": [
+  {
+   "name": "Biology",
+   "questions": [
+    {
+     "n": 1,
+     "q": "Where in the cell are proteins made?",
+     "options": {
+      "A": "Centrioles",
+      "B": "Lysosomes",
+      "C": "Vacuoles",
+      "D": "Ribosomes"
+     },
+     "answer": "D",
+     "explanation": "Ribosomes join amino acids in the order given by mRNA."
+    },
+    {
+     "n": 2,
+     "q": "Well above its optimum temperature, a human enzyme works more slowly mainly because:",
+     "options": {
+      "A": "the molecules stop moving",
+      "B": "its substrate gets used up",
+      "C": "it loses its shape",
+      "D": "it turns into a substrate"
+     },
+     "answer": "C",
+     "explanation": "Heat breaks the bonds that hold the active site in shape. The enzyme is denatured."
+    },
+    {
+     "n": 3,
+     "q": "Which vessel carries oxygen-rich blood from the lungs to the heart?",
+     "options": {
+      "A": "Pulmonary vein",
+      "B": "Vena cava",
+      "C": "Pulmonary artery",
+      "D": "Aorta"
+     },
+     "answer": "A",
+     "explanation": "The pulmonary veins open into the left atrium."
+    },
+    {
+     "n": 4,
+     "q": "Two heterozygous tall pea plants (Tt × Tt) are crossed. What fraction of the offspring is expected to be short?",
+     "options": {
+      "A": "None",
+      "B": "$\\frac{1}{4}$",
+      "C": "$\\frac{1}{2}$",
+      "D": "$\\frac{3}{4}$"
+     },
+     "answer": "B",
+     "explanation": "The cross gives TT, Tt, Tt and tt. Only tt is short."
+    },
+    {
+     "n": 5,
+     "q": "The functional unit of the kidney is the:",
+     "options": {
+      "A": "nephron",
+      "B": "villus",
+      "C": "alveolus",
+      "D": "neuron"
+     },
+     "answer": "A",
+     "explanation": "Each kidney has about a million nephrons, which filter blood and form urine."
+    },
+    {
+     "n": 6,
+     "q": "In DNA, adenine pairs with:",
+     "options": {
+      "A": "guanine",
+      "B": "uracil",
+      "C": "cytosine",
+      "D": "thymine"
+     },
+     "answer": "D",
+     "explanation": "A pairs with T, and C pairs with G. Uracil is found in RNA."
+    },
+    {
+     "n": 7,
+     "q": "How many chromosomes does a normal human sperm cell have?",
+     "options": {
+      "A": "22",
+      "B": "23",
+      "C": "46",
+      "D": "44"
+     },
+     "answer": "B",
+     "explanation": "Meiosis halves the 46 chromosomes of a body cell."
+    },
+    {
+     "n": 8,
+     "q": "Which cells make insulin?",
+     "options": {
+      "A": "Cells of the adrenal cortex",
+      "B": "Follicle cells of the thyroid",
+      "C": "Beta cells of the pancreas",
+      "D": "Alpha cells of the pancreas"
+     },
+     "answer": "C",
+     "explanation": "Alpha cells make glucagon, which has the opposite effect on blood sugar."
+    },
+    {
+     "n": 9,
+     "q": "Where do the light-dependent reactions of photosynthesis take place?",
+     "options": {
+      "A": "Mitochondrial matrix",
+      "B": "Stroma",
+      "C": "Cell wall",
+      "D": "Thylakoid membranes"
+     },
+     "answer": "D",
+     "explanation": "Chlorophyll sits in the thylakoid membranes. The Calvin cycle runs in the stroma."
+    },
+    {
+     "n": 10,
+     "q": "What is the net gain of ATP from glycolysis for each glucose molecule?",
+     "options": {
+      "A": "2",
+      "B": "36",
+      "C": "0",
+      "D": "4"
+     },
+     "answer": "A",
+     "explanation": "Four ATP are made, but two are used at the start."
+    },
+    {
+     "n": 11,
+     "q": "Which vitamin does the body need for normal blood clotting?",
+     "options": {
+      "A": "Vitamin A",
+      "B": "Vitamin C",
+      "C": "Vitamin K",
+      "D": "Vitamin D"
+     },
+     "answer": "C",
+     "explanation": "The liver needs vitamin K to make several clotting factors."
+    },
+    {
+     "n": 12,
+     "q": "In which stage of mitosis do the chromosomes line up at the middle of the cell?",
+     "options": {
+      "A": "Anaphase",
+      "B": "Metaphase",
+      "C": "Telophase",
+      "D": "Prophase"
+     },
+     "answer": "B",
+     "explanation": "In the next stage, anaphase, the sister chromatids are pulled apart."
+    },
+    {
+     "n": 13,
+     "q": "Red blood cells of which group can usually be given to any patient in an emergency?",
+     "options": {
+      "A": "AB positive",
+      "B": "B positive",
+      "C": "O negative",
+      "D": "A negative"
+     },
+     "answer": "C",
+     "explanation": "They carry no A, B or RhD antigens."
+    },
+    {
+     "n": 14,
+     "q": "The capsid of a virus is made of:",
+     "options": {
+      "A": "chitin",
+      "B": "lipid",
+      "C": "cellulose",
+      "D": "protein"
+     },
+     "answer": "D",
+     "explanation": "The protein capsid surrounds the DNA or RNA."
+    },
+    {
+     "n": 15,
+     "q": "Which substance strengthens the cell walls of most bacteria?",
+     "options": {
+      "A": "Peptidoglycan",
+      "B": "Chitin",
+      "C": "Cellulose",
+      "D": "Starch"
+     },
+     "answer": "A",
+     "explanation": "Cellulose is found in plant cell walls and chitin in those of fungi."
+    },
+    {
+     "n": 16,
+     "q": "The junction where a signal passes from one neuron to the next is called:",
+     "options": {
+      "A": "a myelin sheath",
+      "B": "a synapse",
+      "C": "an axon",
+      "D": "a node of Ranvier"
+     },
+     "answer": "B",
+     "explanation": "At most synapses a chemical transmitter crosses the gap."
+    },
+    {
+     "n": 17,
+     "q": "A man has red-green colour blindness, an X-linked recessive condition. His wife is not a carrier and has normal vision. What is the chance that their son is colour-blind?",
+     "options": {
+      "A": "50%",
+      "B": "0%",
+      "C": "25%",
+      "D": "100%"
+     },
+     "answer": "B",
+     "explanation": "A son gets his X chromosome from his mother, and hers are both normal."
+    },
+    {
+     "n": 18,
+     "q": "Bile is made in the:",
+     "options": {
+      "A": "stomach",
+      "B": "gall bladder",
+      "C": "pancreas",
+      "D": "liver"
+     },
+     "answer": "D",
+     "explanation": "The gall bladder only stores bile."
+    }
+   ]
+  },
+  {
+   "name": "Chemistry",
+   "questions": [
+    {
+     "n": 19,
+     "q": "How many molecules are there in 0.5 mol of a gas?",
+     "options": {
+      "A": "$3.01 \\times 10^{23}$",
+      "B": "$3.01 \\times 10^{22}$",
+      "C": "$6.02 \\times 10^{23}$",
+      "D": "$1.20 \\times 10^{24}$"
+     },
+     "answer": "A",
+     "explanation": "$0.5 \\times 6.02 \\times 10^{23} = 3.01 \\times 10^{23}$."
+    },
+    {
+     "n": 20,
+     "q": "The H–C–H bond angle in methane is about:",
+     "options": {
+      "A": "180°",
+      "B": "90°",
+      "C": "109.5°",
+      "D": "120°"
+     },
+     "answer": "C",
+     "explanation": "Four bonding pairs point to the corners of a tetrahedron."
+    },
+    {
+     "n": 21,
+     "q": "What is the shape of an ammonia molecule?",
+     "options": {
+      "A": "Trigonal planar",
+      "B": "Trigonal pyramidal",
+      "C": "Linear",
+      "D": "Square planar"
+     },
+     "answer": "B",
+     "explanation": "Nitrogen has three bonding pairs and one lone pair."
+    },
+    {
+     "n": 22,
+     "q": "For an exothermic reaction, the enthalpy change $\\Delta H$ is:",
+     "options": {
+      "A": "positive",
+      "B": "equal to the activation energy",
+      "C": "zero",
+      "D": "negative"
+     },
+     "answer": "D",
+     "explanation": "The products have less enthalpy than the reactants, because heat is given out."
+    },
+    {
+     "n": 23,
+     "q": "$\\text{N}_2 + 3\\text{H}_2 \\rightleftharpoons 2\\text{NH}_3$ (all gases). When the pressure is increased, the equilibrium:",
+     "options": {
+      "A": "moves towards ammonia",
+      "B": "moves towards nitrogen and hydrogen",
+      "C": "does not move",
+      "D": "moves only if a catalyst is present"
+     },
+     "answer": "A",
+     "explanation": "Higher pressure favours the side with fewer gas molecules: 2 instead of 4."
+    },
+    {
+     "n": 24,
+     "q": "What forms at the cathode when molten sodium chloride is electrolysed?",
+     "options": {
+      "A": "Oxygen",
+      "B": "Chlorine",
+      "C": "Sodium",
+      "D": "Hydrogen"
+     },
+     "answer": "C",
+     "explanation": "$\\text{Na}^+$ ions gain electrons at the cathode. There is no water, so no hydrogen forms."
+    },
+    {
+     "n": 25,
+     "q": "Ethanol is fully oxidised with acidified potassium dichromate. The organic product is:",
+     "options": {
+      "A": "ethene",
+      "B": "ethanoic acid",
+      "C": "propanone",
+      "D": "methanoic acid"
+     },
+     "answer": "B",
+     "explanation": "Ethanol is first oxidised to ethanal, then to ethanoic acid."
+    },
+    {
+     "n": 26,
+     "q": "A substance decays by a first-order reaction. How much of 80 g is left after three half-lives?",
+     "options": {
+      "A": "40 g",
+      "B": "20 g",
+      "C": "10 g",
+      "D": "5 g"
+     },
+     "answer": "C",
+     "explanation": "$80 \\to 40 \\to 20 \\to 10$ g."
+    },
+    {
+     "n": 27,
+     "q": "Which compound is an isomer of butane?",
+     "options": {
+      "A": "2-Methylpropane",
+      "B": "2-Methylbutane",
+      "C": "Cyclobutane",
+      "D": "Propane"
+     },
+     "answer": "A",
+     "explanation": "Both have the formula $\\text{C}_4\\text{H}_{10}$."
+    },
+    {
+     "n": 28,
+     "q": "From lithium to fluorine across period 2, the atomic radius generally:",
+     "options": {
+      "A": "stays the same",
+      "B": "doubles",
+      "C": "increases",
+      "D": "decreases"
+     },
+     "answer": "D",
+     "explanation": "The nuclear charge grows while the electrons fill the same shell."
+    }
+   ]
+  },
+  {
+   "name": "Physics",
+   "questions": [
+    {
+     "n": 29,
+     "q": "The weight of a 5 kg bag is ($g = 9.8\\ \\text{m/s}^2$):",
+     "options": {
+      "A": "0.51 N",
+      "B": "5 N",
+      "C": "49 N",
+      "D": "490 N"
+     },
+     "answer": "C",
+     "explanation": "$W = mg = 5 \\times 9.8 = 49$ N."
+    },
+    {
+     "n": 30,
+     "q": "The power of a converging lens with a focal length of 0.5 m is:",
+     "options": {
+      "A": "+0.5 D",
+      "B": "+20 D",
+      "C": "+5 D",
+      "D": "+2 D"
+     },
+     "answer": "D",
+     "explanation": "$P = \\frac{1}{f} = \\frac{1}{0.5} = 2$ D."
+    },
+    {
+     "n": 31,
+     "q": "A radioactive sample has a half-life of 8 days. What fraction is left after 24 days?",
+     "options": {
+      "A": "$\\frac{1}{16}$",
+      "B": "$\\frac{1}{8}$",
+      "C": "$\\frac{1}{4}$",
+      "D": "$\\frac{1}{3}$"
+     },
+     "answer": "B",
+     "explanation": "24 days is three half-lives: $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$."
+    },
+    {
+     "n": 32,
+     "q": "A force of 10 N acts at 60° to the direction in which a box moves 4 m. The work done by the force is:",
+     "options": {
+      "A": "20 J",
+      "B": "0 J",
+      "C": "40 J",
+      "D": "34.6 J"
+     },
+     "answer": "A",
+     "explanation": "$W = Fd\\cos\\theta = 10 \\times 4 \\times 0.5 = 20$ J."
+    },
+    {
+     "n": 33,
+     "q": "Three 2 μF capacitors are joined in series. Their combined capacitance is:",
+     "options": {
+      "A": "1.5 μF",
+      "B": "6 μF",
+      "C": "$\\frac{2}{3}$ μF",
+      "D": "2 μF"
+     },
+     "answer": "C",
+     "explanation": "$\\frac{1}{C} = \\frac{1}{2} + \\frac{1}{2} + \\frac{1}{2} = \\frac{3}{2}$."
+    },
+    {
+     "n": 34,
+     "q": "Sound can’t travel through:",
+     "options": {
+      "A": "steel",
+      "B": "a vacuum",
+      "C": "air",
+      "D": "water"
+     },
+     "answer": "B",
+     "explanation": "Sound needs particles to pass the vibration along."
+    },
+    {
+     "n": 35,
+     "q": "An ideal transformer has 500 turns on the primary and 100 on the secondary. The primary voltage is 220 V. The secondary voltage is:",
+     "options": {
+      "A": "110 V",
+      "B": "1100 V",
+      "C": "22 V",
+      "D": "44 V"
+     },
+     "answer": "D",
+     "explanation": "$220 \\times \\frac{100}{500} = 44$ V."
+    },
+    {
+     "n": 36,
+     "q": "The distance between two point charges is doubled. The electric force between them becomes:",
+     "options": {
+      "A": "one quarter as great",
+      "B": "four times as great",
+      "C": "twice as great",
+      "D": "half as great"
+     },
+     "answer": "A",
+     "explanation": "By Coulomb’s law, the force is proportional to $\\frac{1}{r^2}$."
+    }
+   ]
+  },
+  {
+   "name": "English",
+   "questions": [
+    {
+     "n": 37,
+     "q": "The news ___ good today.",
+     "options": {
+      "A": "are",
+      "B": "have been",
+      "C": "were",
+      "D": "is"
+     },
+     "answer": "D",
+     "explanation": "“News” looks plural but takes a singular verb."
+    },
+    {
+     "n": 38,
+     "q": "Choose the word closest in meaning to “benign”.",
+     "options": {
+      "A": "harmless",
+      "B": "dangerous",
+      "C": "rapid",
+      "D": "ancient"
+     },
+     "answer": "A",
+     "explanation": "A benign growth, for example, does not spread."
+    }
+   ]
+  },
+  {
+   "name": "Logical Reasoning",
+   "questions": [
+    {
+     "n": 39,
+     "q": "All nurses in the ward are trained. Sana is a nurse in the ward. What must be true?",
+     "options": {
+      "A": "Some nurses in the ward are not trained.",
+      "B": "Sana is the only nurse in the ward.",
+      "C": "Sana is trained.",
+      "D": "All trained people are nurses."
+     },
+     "answer": "C",
+     "explanation": "What is true of all the nurses is true of Sana. The other statements go beyond what is given."
+    },
+    {
+     "n": 40,
+     "q": "What comes next: 3, 6, 11, 18, 27, …?",
+     "options": {
+      "A": "37",
+      "B": "38",
+      "C": "36",
+      "D": "40"
+     },
+     "answer": "B",
+     "explanation": "The differences are 3, 5, 7 and 9, so the next is 11."
+    }
+   ]
+  }
+ ]
+}

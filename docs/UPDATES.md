@@ -4,6 +4,30 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 26 December 2026 · First visit, offline, public pages, quality pass (Steps 10 to 12, in part)
+
+**New for students**
+- **Home button** in the header of every app page, except during a test.
+- **First-visit guide** (`#/guide`): copy a prompt, paste a sample, answer three questions, see the score. Offered once on Home to someone with no quizzes, and always in Settings and Help. It leaves no quiz, result or mistake behind. The last step can save an exam and subjects as prompt defaults.
+- **Works offline and can be installed.** A new version waits for a tap on Refresh and is never offered during a test.
+- **Public pages** with their own addresses: Help, About, Privacy, Terms, Licences and one page per calculator. Sitemap, robots.txt, and a title and description for each.
+- **Sample tests** made of original questions: ECAT (30), NUST NET Engineering (30), MDCAT (40).
+
+**Exam facts checked on official pages** (source and date in `src/lib/exams.ts`): ECAT has five subject combinations; PIEAS corrected to 30, 30, 30 and 10 with four papers; FAST takes off marks for wrong answers. FAST's and GIKI's counts and times aren't published, so both are labelled as not confirmed. The UET (ECAT) calculator stays unpublished.
+
+**Fixed:** text at 200% no longer makes Import, the start page or Progress wider than the screen; Import has a main heading; messages no longer use em dashes.
+
+**Tested**
+- 157 unit tests and 237 browser tests (79 at each of three widths).
+- An update from the live version (`22aced8`) with a finished and an unfinished test: every record identical afterwards.
+- axe accessibility scan: no violations in 186 scans, covering three themes, light and dark, and three test looks.
+- Lighthouse on the front page, app home, Help and the NUST calculator: 96 or more in every category. On slow 3G the app is usable in about 4 seconds.
+- 52 of the 100 sample answers were recomputed by a script. The others were checked by reading.
+
+**Not done:** real phones, Safari, Firefox, a screen reader used by a person. Real AI replies. The feedback form: its address goes in `src/links.ts`, and everything about feedback stays hidden until then. `npm audit` reports problems in build tools only; nothing that reaches visitors.
+
+---
+
 ## 26 December 2026 · Sounds and feel (Step 6)
 
 - **Sounds** for a tap, right, wrong, submit and finish. Off until turned on in Settings. No files to download.

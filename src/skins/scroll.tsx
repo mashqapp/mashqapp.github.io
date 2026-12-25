@@ -167,86 +167,88 @@ export function ScrollTest({ test, own }: { test: Test; own?: Own }) {
         </div>
       </div>
       <div class="spread">
-      <main class="page take">
-        <div class="take-head">
-          <h1>
-            <span>{quiz.title}</span>
-          </h1>
-          <p class="muted small">
-            {own ? own.line : t.take.modeLine(practice, answered, total)}
-            {own?.note}
-            <button class="link keys-link" onClick={() => setHelp(true)}>
-              {t.keys.title}
-            </button>
-          </p>
-        </div>
-        <ol
-          class="questions"
-          ref={list}
-          onFocusCapture={e => {
-            const el = (e.target as Element).closest<HTMLElement>('.question');
-            if (el) {
-              cursor.current = items().indexOf(el);
-              jumping.current = performance.now() + SETTLE; // the browser may still be scrolling it into view
-            }
-            look();
-          }}
-        >
-          {att.order.map((qi, pos) => {
-            const q = quiz.questions[qi];
-            const choice = test.choiceOf(qi);
-            const reveal = practice && choice !== null && gradeable(q);
-            const short = q.options.every(o => o.length <= 28);
-            const header = sameOrder && q.section && q.section !== lastSection ? q.section : null;
-            lastSection = q.section;
-            return (
-              <Fragment key={qi}>
-                {header && (
-                  <li class="section-title" aria-hidden="true">
-                    <span>{header}</span>
-                  </li>
-                )}
-                <li id={'q' + qi} tabIndex={-1} class={'card question' + (flags.has(qi) ? ' flagged' : '') + (choice !== null ? ' done' : '')}>
-                  <div class="q-top">
-                    <span class="q-num">{pos + 1}</span>
-                    <button class={'flag' + (flags.has(qi) ? ' on' : '')} onClick={() => test.toggleFlag(qi)} aria-pressed={flags.has(qi)} title={t.take.markTitle}>
-                      {flags.has(qi) ? t.take.marked : t.take.mark}
-                    </button>
-                  </div>
-                  <Rich as="div" class="q-text" text={q.q} />
-                  {q.image && <img class="q-img" src={q.image} alt="" loading="lazy" />}
- {own ? own.answers(qi, pos) : (
-                  <div class={'options' + (short ? ' grid' : '')} role="radiogroup" aria-label={t.take.questionAria(pos + 1)}>
-                    {q.options.map((o, i) => {
-                      let cls = 'option';
-                      if (choice === i) cls += ' chosen';
-                      if (reveal && i === q.answer) cls += ' right';
-                      else if (reveal && i === choice) cls += ' wrong';
-                      return (
-                        <button key={i} class={cls} role="radio" aria-checked={choice === i} aria-label={t.take.optionAria(i, plain(o))} onClick={() => test.choose(qi, i)}>
-                          <span class="letter">{L(i)}</span>
-                          <Rich class="opt-text" text={o} />
-                          {reveal && (i === q.answer || i === choice) && <Verdict right={i === q.answer} />}
-                        </button>
-                      );
-                    })}
-                  </div>
+        <main class="page take">
+          <div class="take-head">
+            <h1>
+              <span>{quiz.title}</span>
+            </h1>
+            <p class="muted small">
+              {own ? own.line : t.take.modeLine(practice, answered, total)}
+              {own?.note}
+              <button class="link keys-link" onClick={() => setHelp(true)}>
+                {t.keys.title}
+              </button>
+            </p>
+          </div>
+          <ol
+            class="questions"
+            ref={list}
+            onFocusCapture={e => {
+              const el = (e.target as Element).closest<HTMLElement>('.question');
+              if (el) {
+                cursor.current = items().indexOf(el);
+                jumping.current = performance.now() + SETTLE; // the browser may still be scrolling it into view
+              }
+              look();
+            }}
+          >
+            {att.order.map((qi, pos) => {
+              const q = quiz.questions[qi];
+              const choice = test.choiceOf(qi);
+              const reveal = practice && choice !== null && gradeable(q);
+              const short = q.options.every(o => o.length <= 28);
+              const header = sameOrder && q.section && q.section !== lastSection ? q.section : null;
+              lastSection = q.section;
+              return (
+                <Fragment key={qi}>
+                  {header && (
+                    <li class="section-title" aria-hidden="true">
+                      <span>{header}</span>
+                    </li>
                   )}
-                  <Feedback q={q} choice={choice} practice={practice} />
-                </li>
-              </Fragment>
-            );
-          })}
-        </ol>
-        <div class="end-bar">
-          <button class="btn primary big" onClick={finish}>
-            {t.take.submitCount(answered, total)}
-          </button>
-        </div>
-      </main>
-      {own?.aside?.(at, pos => goTo(pos, true))}
+                  <li id={'q' + qi} tabIndex={-1} class={'card question' + (flags.has(qi) ? ' flagged' : '') + (choice !== null ? ' done' : '')}>
+                    <div class="q-top">
+                      <span class="q-num">{pos + 1}</span>
+                      <button class={'flag' + (flags.has(qi) ? ' on' : '')} onClick={() => test.toggleFlag(qi)} aria-pressed={flags.has(qi)} title={t.take.markTitle}>
+                        {flags.has(qi) ? t.take.marked : t.take.mark}
+                      </button>
+                    </div>
+                    <Rich as="div" class="q-text" text={q.q} />
+                    {q.image && <img class="q-img" src={q.image} alt="" loading="lazy" />}
+                    {own ? (
+                      own.answers(qi, pos)
+                    ) : (
+                      <div class={'options' + (short ? ' grid' : '')} role="radiogroup" aria-label={t.take.questionAria(pos + 1)}>
+                        {q.options.map((o, i) => {
+                          let cls = 'option';
+                          if (choice === i) cls += ' chosen';
+                          if (reveal && i === q.answer) cls += ' right';
+                          else if (reveal && i === choice) cls += ' wrong';
+                          return (
+                            <button key={i} class={cls} role="radio" aria-checked={choice === i} aria-label={t.take.optionAria(i, plain(o))} onClick={() => test.choose(qi, i)}>
+                              <span class="letter">{L(i)}</span>
+                              <Rich class="opt-text" text={o} />
+                              {reveal && (i === q.answer || i === choice) && <Verdict right={i === q.answer} />}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                    <Feedback q={q} choice={choice} practice={practice} />
+                  </li>
+                </Fragment>
+              );
+            })}
+          </ol>
+          <div class="end-bar">
+            <button class="btn primary big" onClick={finish}>
+              {t.take.submitCount(answered, total)}
+            </button>
+          </div>
+        </main>
+        {own?.aside?.(at, pos => goTo(pos, true))}
       </div>
-      <div class="jump" role="group" aria-label={t.take.jumpAria}>
+      <nav class="jump" aria-label={t.take.jumpAria}>
         <button class="btn icon" disabled={!can.up} onClick={() => jump(-1)} aria-label={t.take.jumpUp} title={t.take.jumpUp}>
           <Arrow up />
         </button>
@@ -256,7 +258,7 @@ export function ScrollTest({ test, own }: { test: Test; own?: Own }) {
         <button class="btn icon" disabled={!can.down} onClick={() => jump(1)} aria-label={t.take.jumpDown} title={t.take.jumpDown}>
           <Arrow />
         </button>
-      </div>
+      </nav>
       <SubmitDialog test={test} open={confirm} onClose={() => setConfirm(false)} />
       <KeysHelp open={help} scroll option={own?.optionKeys} onClose={() => setHelp(false)} />
     </>

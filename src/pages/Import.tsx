@@ -76,6 +76,7 @@ export function Import() {
         ) : (
           <>
             <section class="card">
+              <h1 class="visually-hidden">{t.import.heading}</h1>
               <label class="field">
                 <span>{t.import.title}</span>
                 <input class="title-input" value={title} onInput={e => setTitle((e.target as HTMLInputElement).value)} maxLength={120} />

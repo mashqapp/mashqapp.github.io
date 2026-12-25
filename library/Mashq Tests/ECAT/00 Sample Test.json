@@ -1,0 +1,390 @@
+{
+ "title": "ECAT Sample Test",
+ "subtitle": "30 original questions in the subject balance of the real test",
+ "exam": "ecat",
+ "level": "entry",
+ "source": "ai",
+ "time_limit": 1800,
+ "sections": [
+  {
+   "name": "Mathematics",
+   "questions": [
+    {
+     "n": 1,
+     "q": "The sum of the roots of $3x^2 - 12x + 5 = 0$ is:",
+     "options": {
+      "A": "$12$",
+      "B": "$\\frac{5}{3}$",
+      "C": "$4$",
+      "D": "$-4$"
+     },
+     "answer": "C",
+     "explanation": "The sum is $-\\frac{b}{a} = \\frac{12}{3} = 4$."
+    },
+    {
+     "n": 2,
+     "q": "If $\\begin{vmatrix} 2 & k \\\\ 3 & 6 \\end{vmatrix} = 0$, then $k$ is:",
+     "options": {
+      "A": "$-4$",
+      "B": "$9$",
+      "C": "$1$",
+      "D": "$4$"
+     },
+     "answer": "D",
+     "explanation": "$2 \\times 6 - 3k = 0$, so $k = 4$."
+    },
+    {
+     "n": 3,
+     "q": "The fifth term of the geometric sequence $2, 6, 18, \\ldots$ is:",
+     "options": {
+      "A": "$54$",
+      "B": "$162$",
+      "C": "$128$",
+      "D": "$486$"
+     },
+     "answer": "B",
+     "explanation": "$a r^4 = 2 \\times 3^4 = 162$."
+    },
+    {
+     "n": 4,
+     "q": "If $\\sin\\theta = \\frac{3}{5}$ and $\\theta$ is acute, then $\\sin 2\\theta$ is:",
+     "options": {
+      "A": "$\\frac{24}{25}$",
+      "B": "$\\frac{6}{5}$",
+      "C": "$\\frac{12}{25}$",
+      "D": "$\\frac{7}{25}$"
+     },
+     "answer": "A",
+     "explanation": "$\\cos\\theta = \\frac{4}{5}$, so $2\\sin\\theta\\cos\\theta = 2 \\times \\frac{3}{5} \\times \\frac{4}{5} = \\frac{24}{25}$."
+    },
+    {
+     "n": 5,
+     "q": "If $f(x) = x^2 e^x$, then $f'(1)$ is:",
+     "options": {
+      "A": "$2e$",
+      "B": "$4e$",
+      "C": "$e$",
+      "D": "$3e$"
+     },
+     "answer": "D",
+     "explanation": "$f'(x) = (x^2 + 2x)e^x$, which is $3e$ at $x = 1$."
+    },
+    {
+     "n": 6,
+     "q": "$\\int_0^2 (3x^2 + 1)\\,dx$ equals:",
+     "options": {
+      "A": "$8$",
+      "B": "$10$",
+      "C": "$12$",
+      "D": "$14$"
+     },
+     "answer": "B",
+     "explanation": "$\\left[x^3 + x\\right]_0^2 = 8 + 2 = 10$."
+    },
+    {
+     "n": 7,
+     "q": "The distance of the line $3x + 4y = 25$ from the origin is:",
+     "options": {
+      "A": "$\\frac{25}{7}$",
+      "B": "$25$",
+      "C": "$5$",
+      "D": "$1$"
+     },
+     "answer": "C",
+     "explanation": "$\\frac{25}{\\sqrt{3^2 + 4^2}} = \\frac{25}{5} = 5$."
+    },
+    {
+     "n": 8,
+     "q": "In how many ways can the letters of the word LEVEL be arranged?",
+     "options": {
+      "A": "$30$",
+      "B": "$60$",
+      "C": "$20$",
+      "D": "$120$"
+     },
+     "answer": "A",
+     "explanation": "L and E each appear twice, so $\\frac{5!}{2!\\,2!} = 30$."
+    },
+    {
+     "n": 9,
+     "q": "$\\lim_{x \\to 0} \\frac{\\sin 5x}{x}$ equals:",
+     "options": {
+      "A": "$1$",
+      "B": "$5$",
+      "C": "$\\frac{1}{5}$",
+      "D": "$0$"
+     },
+     "answer": "B",
+     "explanation": "$\\frac{\\sin 5x}{x} = 5 \\times \\frac{\\sin 5x}{5x}$, and the last part goes to 1."
+    }
+   ]
+  },
+  {
+   "name": "Physics",
+   "questions": [
+    {
+     "n": 10,
+     "q": "A car starts from rest and accelerates at $2\\ \\text{m/s}^2$ for 5 s. How far does it travel?",
+     "options": {
+      "A": "25 m",
+      "B": "20 m",
+      "C": "10 m",
+      "D": "50 m"
+     },
+     "answer": "A",
+     "explanation": "$s = \\frac{1}{2}at^2 = \\frac{1}{2} \\times 2 \\times 25 = 25$ m."
+    },
+    {
+     "n": 11,
+     "q": "One joule per coulomb is the same as one:",
+     "options": {
+      "A": "ampere",
+      "B": "watt",
+      "C": "volt",
+      "D": "ohm"
+     },
+     "answer": "C",
+     "explanation": "Potential difference is work done per unit charge."
+    },
+    {
+     "n": 12,
+     "q": "Resistors of 6 Ω and 3 Ω are joined in parallel. Their combined resistance is:",
+     "options": {
+      "A": "18 Ω",
+      "B": "9 Ω",
+      "C": "4.5 Ω",
+      "D": "2 Ω"
+     },
+     "answer": "D",
+     "explanation": "$\\frac{6 \\times 3}{6 + 3} = 2$ Ω."
+    },
+    {
+     "n": 13,
+     "q": "The kinetic energy of a 2 kg object moving at 3 m/s is:",
+     "options": {
+      "A": "3 J",
+      "B": "18 J",
+      "C": "9 J",
+      "D": "6 J"
+     },
+     "answer": "C",
+     "explanation": "$\\frac{1}{2}mv^2 = \\frac{1}{2} \\times 2 \\times 9 = 9$ J."
+    },
+    {
+     "n": 14,
+     "q": "A wave has a frequency of 50 Hz and a wavelength of 4 m. Its speed is:",
+     "options": {
+      "A": "54 m/s",
+      "B": "200 m/s",
+      "C": "12.5 m/s",
+      "D": "0.08 m/s"
+     },
+     "answer": "B",
+     "explanation": "$v = f\\lambda = 50 \\times 4 = 200$ m/s."
+    },
+    {
+     "n": 15,
+     "q": "Without air resistance, the horizontal velocity of a projectile:",
+     "options": {
+      "A": "stays the same",
+      "B": "is zero at the highest point",
+      "C": "decreases steadily",
+      "D": "increases steadily"
+     },
+     "answer": "A",
+     "explanation": "Gravity acts vertically, so nothing changes the horizontal velocity."
+    },
+    {
+     "n": 16,
+     "q": "On level ground and without air resistance, a projectile goes farthest when it is launched at:",
+     "options": {
+      "A": "90°",
+      "B": "60°",
+      "C": "30°",
+      "D": "45°"
+     },
+     "answer": "D",
+     "explanation": "The range is $\\frac{v^2 \\sin 2\\theta}{g}$, which is greatest when $2\\theta = 90°$."
+    },
+    {
+     "n": 17,
+     "q": "The SI unit of magnetic flux is the:",
+     "options": {
+      "A": "weber",
+      "B": "henry",
+      "C": "gauss",
+      "D": "tesla"
+     },
+     "answer": "A",
+     "explanation": "The tesla measures flux density, which is webers per square metre."
+    },
+    {
+     "n": 18,
+     "q": "The volume of a fixed mass of ideal gas is halved at constant temperature. Its pressure:",
+     "options": {
+      "A": "stays the same",
+      "B": "becomes four times as great",
+      "C": "doubles",
+      "D": "halves"
+     },
+     "answer": "C",
+     "explanation": "By Boyle’s law, $PV$ stays the same."
+    }
+   ]
+  },
+  {
+   "name": "Chemistry",
+   "questions": [
+    {
+     "n": 19,
+     "q": "How many moles are there in 36 g of water? ($M = 18$ g/mol)",
+     "options": {
+      "A": "18",
+      "B": "1",
+      "C": "0.5",
+      "D": "2"
+     },
+     "answer": "D",
+     "explanation": "$\\frac{36}{18} = 2$ mol."
+    },
+    {
+     "n": 20,
+     "q": "The oxidation number of manganese in $\\text{KMnO}_4$ is:",
+     "options": {
+      "A": "+4",
+      "B": "+7",
+      "C": "+5",
+      "D": "+2"
+     },
+     "answer": "B",
+     "explanation": "$+1 + x + 4(-2) = 0$, so $x = +7$."
+    },
+    {
+     "n": 21,
+     "q": "The carbon atoms in ethene, $\\text{C}_2\\text{H}_4$, are:",
+     "options": {
+      "A": "$sp^3$ hybridised",
+      "B": "$sp$ hybridised",
+      "C": "not hybridised",
+      "D": "$sp^2$ hybridised"
+     },
+     "answer": "D",
+     "explanation": "Each carbon forms three sigma bonds and one pi bond."
+    },
+    {
+     "n": 22,
+     "q": "The pH of 0.01 M HCl at 25 °C is:",
+     "options": {
+      "A": "12",
+      "B": "2",
+      "C": "1",
+      "D": "0.01"
+     },
+     "answer": "B",
+     "explanation": "HCl ionises fully, so $\\text{pH} = -\\log 10^{-2} = 2$."
+    },
+    {
+     "n": 23,
+     "q": "Which functional group do alcohols contain?",
+     "options": {
+      "A": "$-\\text{CHO}$",
+      "B": "$-\\text{NH}_2$",
+      "C": "$-\\text{OH}$",
+      "D": "$-\\text{COOH}$"
+     },
+     "answer": "C",
+     "explanation": "The others belong to aldehydes, carboxylic acids and amines."
+    },
+    {
+     "n": 24,
+     "q": "Which element has the electronic configuration $1s^2\\,2s^2\\,2p^6\\,3s^1$?",
+     "options": {
+      "A": "Sodium",
+      "B": "Potassium",
+      "C": "Neon",
+      "D": "Magnesium"
+     },
+     "answer": "A",
+     "explanation": "There are 11 electrons, so the atomic number is 11."
+    },
+    {
+     "n": 25,
+     "q": "A catalyst speeds up a reaction by:",
+     "options": {
+      "A": "making the reaction more exothermic",
+      "B": "moving the equilibrium towards the products",
+      "C": "raising the temperature",
+      "D": "providing a path with a lower activation energy"
+     },
+     "answer": "D",
+     "explanation": "More collisions then have enough energy to react. The enthalpy change and the equilibrium stay the same."
+    },
+    {
+     "n": 26,
+     "q": "Which of these has hydrogen bonds between its molecules?",
+     "options": {
+      "A": "HCl",
+      "B": "HF",
+      "C": "HBr",
+      "D": "HI"
+     },
+     "answer": "B",
+     "explanation": "Fluorine is small and very electronegative, so HF molecules form hydrogen bonds."
+    },
+    {
+     "n": 27,
+     "q": "The general formula of an alkyne with one triple bond is:",
+     "options": {
+      "A": "$\\text{C}_n\\text{H}_{2n-2}$",
+      "B": "$\\text{C}_n\\text{H}_{2n}$",
+      "C": "$\\text{C}_n\\text{H}_{2n+2}$",
+      "D": "$\\text{C}_n\\text{H}_n$"
+     },
+     "answer": "A",
+     "explanation": "Ethyne, $\\text{C}_2\\text{H}_2$, and propyne, $\\text{C}_3\\text{H}_4$, both fit."
+    }
+   ]
+  },
+  {
+   "name": "English",
+   "questions": [
+    {
+     "n": 28,
+     "q": "Neither of the boys ___ finished his homework.",
+     "options": {
+      "A": "have",
+      "B": "are",
+      "C": "has",
+      "D": "were"
+     },
+     "answer": "C",
+     "explanation": "“Neither” is singular, so it takes “has”."
+    },
+    {
+     "n": 29,
+     "q": "Choose the word closest in meaning to “reluctant”.",
+     "options": {
+      "A": "eager",
+      "B": "careless",
+      "C": "confused",
+      "D": "unwilling"
+     },
+     "answer": "D",
+     "explanation": "A reluctant person does not want to do something."
+    },
+    {
+     "n": 30,
+     "q": "He has been waiting here ___ two hours.",
+     "options": {
+      "A": "for",
+      "B": "since",
+      "C": "by",
+      "D": "from"
+     },
+     "answer": "A",
+     "explanation": "Use “for” with a length of time and “since” with a starting point."
+    }
+   ]
+  }
+ ]
+}

@@ -10,6 +10,8 @@ export interface NudgeState {
   backupAt?: number;
   /** The share nudge has been shown (it is shown once, ever). */
   shareShown?: boolean;
+  /** The first-visit guide was finished or turned down. It can still be opened from Settings. */
+  guideSeen?: boolean;
   /** When the student last exported a backup. */
   lastExport?: string;
 }

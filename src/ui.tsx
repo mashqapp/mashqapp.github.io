@@ -136,6 +136,9 @@ export function fmtTime(sec: number): string {
   return (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(s).padStart(2, '0');
 }
 
+/** A plain date such as 2026-12-26, written out. */
+export const longDate = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
 export function fmtDate(iso: string): string {
   const d = new Date(iso);
   const today = new Date();
@@ -166,6 +169,7 @@ export function Verdict({ right }: { right: boolean }) {
 }
 
 export function Header({ children }: { children?: ComponentChildren }) {
+  const home = useRoute().length === 0;
   return (
     <header class="topbar">
       <div class="topbar-in">
@@ -174,6 +178,13 @@ export function Header({ children }: { children?: ComponentChildren }) {
         </a>
         <div class="topbar-extra">
           {children}
+          {!children && (
+            <a href="#/" class="btn ghost icon" aria-label={t.common.home} title={t.common.home} aria-current={home ? 'page' : undefined}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3.5 11 12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20" />
+              </svg>
+            </a>
+          )}
           {!children && (
             <a href="#/progress" class="btn ghost icon" aria-label={t.progress.title} title={t.progress.title}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

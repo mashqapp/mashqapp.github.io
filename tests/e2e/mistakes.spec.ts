@@ -161,7 +161,7 @@ test('the weak topics prompt holds the student’s own mistakes', async ({ page,
   await seed(page);
   await on(page, '02', '/#/mistakes');
   await page.getByRole('button', { name: 'Copy prompt' }).click();
-  await expect(page.getByText('Copied — paste it into your AI')).toBeVisible();
+  await expect(page.getByText('Copied. Paste it into your AI.')).toBeVisible();
   const text = await page.evaluate(() => navigator.clipboard.readText());
   expect(text).toContain('- Physics: Waves: 2');
   expect(text).toContain('Chemistry question 1?');
