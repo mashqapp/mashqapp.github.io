@@ -10,7 +10,8 @@ test('a ready-made test opens, is saved once, and one part can be taken alone', 
   await expect(page.getByRole('heading', { level: 1, name: 'Ready-made tests' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Mashq Tests' })).toBeVisible();
 
-  await page.locator('summary', { hasText: 'Take one part' }).first().click();
+  // The test this part belongs to, whichever tests are listed before it.
+  await page.locator('details', { hasText: 'Types of Numbers' }).locator('summary').click();
   await noSidewaysOverflow(page);
   await page.getByRole('button', { name: /^Types of Numbers/ }).click();
   await expect(page).toHaveURL(/#\/quiz\//);
@@ -22,7 +23,8 @@ test('a ready-made test opens, is saved once, and one part can be taken alone', 
 
   // Opening it again returns to the same saved copy, with the unfinished test.
   await page.goto('/#/library');
-  await page.locator('summary', { hasText: 'Take one part' }).first().click();
+  // The test this part belongs to, whichever tests are listed before it.
+  await page.locator('details', { hasText: 'Types of Numbers' }).locator('summary').click();
   await page.getByRole('button', { name: /^Types of Numbers/ }).click();
   await expect(page).toHaveURL(part);
   await expect(page.locator('.notice')).toBeVisible();

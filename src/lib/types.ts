@@ -94,6 +94,10 @@ export interface Attempt {
   order: number[];
   answers: Record<number, AnswerRecord>;
   flags?: number[];
+  /** Skins that show one question at a time: the question on screen, so a reload comes back to it. */
+  current?: number;
+  /** The test clock when time was last added to a question by moving between questions. */
+  booked_sec?: number;
   /** The quiz's marking when this attempt started. Absent on attempts from before marking existed: 1 mark each. */
   marking?: Marking;
   score?: number;

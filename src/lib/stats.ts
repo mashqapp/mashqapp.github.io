@@ -72,13 +72,27 @@ export function weakest(groups: GroupScore[]): GroupScore | null {
 
 /* ---------------------------------------------------------------- time */
 
+/** The test clock when time was last given to a question: by an answer, or by moving on in a one-question skin. */
+const lastBooked = (a: Attempt) => Math.max(a.booked_sec ?? 0, ...Object.values(a.answers).map(x => x.at_sec ?? 0));
+
 /**
  * Seconds spent on a question when its answer changes at `now`: the time since the previous tap on any answer,
- * added to what it already had. All questions share one page, so the gap between taps is the honest measure.
+ * added to what it already had. When all questions share one page, the gap between taps is the honest measure;
+ * one-question skins also book time as the student moves (`bookView`), so looking back counts for the right question.
  */
 export function timeOnAnswer(attempt: Attempt, qi: number, now: number): number {
-  const last = Math.max(0, ...Object.values(attempt.answers).map(a => a.at_sec ?? 0));
-  return (attempt.answers[qi]?.time_sec ?? 0) + Math.max(0, now - last);
+  return (attempt.answers[qi]?.time_sec ?? 0) + Math.max(0, now - lastBooked(attempt));
+}
+
+/** One question at a time: the time since the last booking goes to the question being left, and `qi` is on screen. */
+export function bookView(attempt: Attempt, qi: number): Attempt {
+  const from = attempt.current;
+  if (from === qi) return attempt;
+  const next: Attempt = { ...attempt, current: qi, booked_sec: attempt.seconds };
+  const spent = attempt.seconds - lastBooked(attempt);
+  if (from === undefined || spent <= 0) return next;
+  const rec = attempt.answers[from] ?? { choice: null };
+  return { ...next, answers: { ...attempt.answers, [from]: { ...rec, time_sec: (rec.time_sec ?? 0) + spent } } };
 }
 
 /** Seconds per answered question. Attempts from before times were saved are worked out from when each answer was tapped. */

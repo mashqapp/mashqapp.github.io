@@ -4,6 +4,34 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 26 December 2026 · Skins (Step 5)
+
+**New on screen**
+- **Look of the test**, on the start page and in Settings. It is remembered, and a test can change look halfway without losing an answer.
+- **Notebook** (Default): the original quiz page's look, now with a dark version.
+- **NUST-like:** one question at a time. An answer counts only after **Save**; moving on without saving drops it and says so. Save, Review, Prev, Next, First, Last, section buttons, a filter, minutes remaining, and swipe on phones.
+- **Jump buttons** in Notebook: ↓ goes to the next unanswered question, ↑ to the nearest skipped one above.
+- **Keyboard:** A–F or 1–6 choose, N and P move, M marks, J and K jump, S saves, ? shows the list.
+
+**In the project**
+- `Take.tsx` is split into `src/lib/engine.ts` and `src/skins/`. **No database change:** two optional fields on attempts, and the skin sits in `appearance`.
+- Time per question is counted for the question on screen in one-at-a-time skins, so coming back to a question adds to it.
+- Fonts added: Caveat and Patrick Hand, hosted with the site.
+
+**Different from the brief**
+- No Bookmark button in NUST-like: the simulator we compared with has only Review.
+- The question grid is folded away and labelled as practice only, because that simulator says the real test has none.
+
+**Fixed in review**
+- In Notebook, after scrolling with Space or the scrollbar, a key could answer or mark a question that was off screen. Keys now act only on a question in view.
+- A very quick Esc right after a dialog opened was missed.
+
+**Tested:** 143 unit tests and 141 browser tests (47 at each of three widths), all passing. Looked at in Edge at 320, 360, 768, 1366 and 2560 px, with maths and long Urdu; Notebook in light and dark.
+
+**Not done**
+- **NUST's official demo was not checked:** it opens on a sign-in form. The behaviour comes from SailToNUST's public simulator, which says it is about 90% like the real one.
+- Not tried on a real phone.
+
 ## 24 December 2026 · Mistake bank and spaced review (Step 9)
 
 **New on screen**

@@ -1,6 +1,6 @@
 // Small shared UI pieces: router, toast, dialog, rich text, icons.
 import { Logo } from './logo';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 import type { ComponentChildren } from 'preact';
 import { hasMath, mathReady, onMathReady, rich } from './lib/rich';
 import { copyText } from './lib/clipboard';
@@ -76,12 +76,15 @@ export function Dialog(props: {
   confirm: string;
   cancel?: string;
   danger?: boolean;
+  /** For a dialog that only tells something. */
+  hideCancel?: boolean;
   /** Keeps the confirm button off until, for example, a confirmation word is typed. */
   confirmDisabled?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }) {
-  useEffect(() => {
+  // Before paint, so Esc works the moment the dialog appears.
+  useLayoutEffect(() => {
     if (!props.open) return;
     const k = (e: KeyboardEvent) => e.key === 'Escape' && props.onCancel();
     addEventListener('keydown', k);
@@ -94,9 +97,11 @@ export function Dialog(props: {
         <h2>{props.title}</h2>
         {props.children}
         <div class="row end">
-          <button class="btn ghost" onClick={props.onCancel}>
-            {props.cancel ?? t.common.cancel}
-          </button>
+          {!props.hideCancel && (
+            <button class="btn ghost" onClick={props.onCancel}>
+              {props.cancel ?? t.common.cancel}
+            </button>
+          )}
           <button class={'btn ' + (props.danger ? 'danger' : 'primary')} onClick={props.onConfirm} disabled={props.confirmDisabled} autoFocus={!props.confirmDisabled}>
             {props.confirm}
           </button>

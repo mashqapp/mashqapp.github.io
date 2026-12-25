@@ -67,7 +67,9 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | Library | `src/lib/library.ts` | Search and grouping of saved quizzes on Home |
 | Ready-made tests | `library/`, `src/lib/readyMade.ts`, `vite.config.ts` | Public tests shipped with the site; each opens as a normal saved quiz ([rules](../library/README.md)) |
 | Storage | `src/lib/db.ts` | Three stores: quizzes, attempts, and `kv` for settings |
-| Appearance | `src/lib/appearance.ts` | Theme and text size, applied before the first paint |
+| Appearance | `src/lib/appearance.ts` | Theme, text size and skin, applied before the first paint |
+| Test engine | `src/lib/engine.ts` | Everything about a running test except how it looks: answers, clock, marks, saving, submitting, time per question |
+| Skins | `src/skins/` | `index.ts` lists them. Each folder has a component, its styles and its own token values. An unknown skin falls back to Default |
 | Screens | `src/pages/` | Home, Library (ready-made tests), Ask, Import, Start, Take, Result, Mistakes, Progress, Aggregate, Settings |
 | Shared pieces | `src/ui.tsx` | Routing, dialogs, messages, rich text (maths and right-to-left Urdu) |
 
@@ -77,11 +79,12 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 - Attempts refer to questions by **position** in the quiz. Never reorder or remove questions in a saved quiz; add at the end or replace in place.
 - Change a saved quiz only through `changeQuiz` (`db.ts`). It moves saved answers when options change and re-scores finished attempts, in one transaction.
 - A retest is a hidden quiz (id `retest-…`) holding **copies** of questions. Anything that lists or counts quizzes must decide about `isRetest`.
+- A skin never writes to the database. Every answer goes through the engine, which is also where Paper's "no changing an answer" rule belongs.
 - `t` is the text object. Don't reuse the name for a local variable.
 
 **Reference docs:** [FORMAT.md](FORMAT.md) (question format), [PROMPT.md](PROMPT.md) (prompt builder), [DATA.md](DATA.md) (storage, export, import), [PLAN.md](PLAN.md) (original day-by-day plan), [UPDATES.md](UPDATES.md) (running log of every change), [ROADMAP.md](ROADMAP.md) (after launch).
 
-## 5. Where things stand (24 December 2026)
+## 5. Where things stand (26 December 2026)
 
 | Step | Work | Status |
 |---|---|---|
@@ -92,7 +95,8 @@ You are building **Mashq** (مشق, "practice"), a free website where students t
 | 7 | Your data and sharing: export, import, automatic copies, reset, backup reminder, share links | ✅ Done 22 December |
 | 8 | Results, progress, calculators, score picture | ✅ Done 24 December, except the UET (ECAT) calculator: formula not confirmed |
 | 9 | Mistake bank, spaced review, retests, weak topics prompt | ✅ Done 24 December |
-| 5, 6, 10 | Skins, first visit | ⬜ Not started |
+| 5 | Skin system, Notebook (Default) and NUST-like skins, jump buttons, keyboard | ✅ Built 26 December |
+| 6, 10 | Paper and Minimal skins, first visit | ⬜ Not started |
 | 11–14 | Quality, beta, launch | ⬜ Not started |
 
 ### Proposed schedule
@@ -106,7 +110,7 @@ The original plan froze features on 24 December. Seven build steps and the end o
 | Tue 22 – Wed 23 | 7. Export, import, reset, sharing ✅ |
 | Wed 23 – Thu 24 | 8. Results, progress, calculators ✅ |
 | Thu 24 | 9. Mistake bank, spaced review ✅ |
-| Fri 25 | 5. Skin system, Default skin, NUST-like skin |
+| Fri 25 | 5. Skin system, Default skin, NUST-like skin ✅ |
 | Sat 26 | 6. Paper (OMR) skin, Minimal skin, sounds |
 | Sun 27 | 10. First visit, offline, public pages. **Feature freeze** |
 | Mon 28 | 11. Quality pass, exam fact-check, real AI replies |
@@ -161,7 +165,7 @@ The original plan froze features on 24 December. Seven build steps and the end o
 **Ask first:** pick a logo; approve the Roman Urdu tagline (offer three).
 **Done when:** the chosen logo is the favicon, app icon (including Android's maskable version) and header, and no screen uses a colour outside the tokens.
 
-### Step 5: Skin system, Default skin, NUST-like skin
+### Step 5: Skin system, Default skin, NUST-like skin ✅ Built 26 December
 
 **Brief.** A skin changes how the test looks and is laid out, never how it scores or saves. More skins must be easy to add later.
 
@@ -170,9 +174,10 @@ The original plan froze features on 24 December. Seven build steps and the end o
 2. Each skin has a folder in `src/skins/<id>/` with its component, styles and a small description: name, light/dark support, one question or many, allowed actions. One list registers them all. Load each skin only when used.
 3. Choose the skin on the start page (small previews) and in Settings. Remember it.
 
-**Default skin:** matches the owner's original quiz page. The reference is `E:\Claude\Personal\Study\Entry Test\data\tools\quiz.mjs`; read its CSS, don't guess. Dotted notebook paper (`#fcfaf5`), ink blue (`#24304f`), purple accent (`#7466c2`), Caveat title with a highlighter underline, Patrick Hand text, round letter badges, dashed dividers, sticky time and progress. Design a matching dark version. Host the fonts in the project. Maths and long Urdu text must stay readable.
+**Default skin:** matches the owner's original quiz page. The reference is `E:\Claude\Personal\Study\Entry Test\System\Tools\quiz.mjs`; read its CSS, don't guess. Dotted notebook paper (`#fcfaf5`), ink blue (`#24304f`), purple accent (`#7466c2`), Caveat title with a highlighter underline, Patrick Hand text, round letter badges, dashed dividers, sticky time and progress. Design a matching dark version. Host the fonts in the project. Maths and long Urdu text must stay readable.
 
 **NUST-like skin:** one question per screen; Save, Review, Bookmark, First, Previous, Next, Last; minutes remaining; numbered palette showing answered, marked and current; swipe on phones. Check the current real interface before copying its behaviour.
+*As built:* an answer counts only after Save, and there is no Bookmark, because that is how a public simulator of the test behaves. The official demo opens on a sign-in form, so **it has not been checked** (Step 11).
 
 **Jump buttons** (only on skins that show many questions):
 - **↓** puts the next unanswered question at the top, showing as many as fit.
@@ -193,7 +198,7 @@ The original plan froze features on 24 December. Seven build steps and the end o
 - Practice mode would reveal answers, so Paper always runs in Test mode.
 - Prints cleanly: paper, answer sheet, then the key on its own page.
 
-**Ask first**
+**Decided (owner, 26 December):** press and hold for about 0.4 seconds to fill a bubble; a separate answer sheet beside the questions on wide screens, bubbles under each question on phones. The options were:
 1. **Accidental taps:** (a) one tap is final, (b) press and hold to fill, (c) pencil first, then pen. *Recommended: (b), a short hold of about 0.4 seconds with the ink filling as you hold.* It feels like a pen and stops scrolling mistakes. The keyboard needs an equivalent, such as pressing the key twice.
 2. **Layout:** (a) booklet and separate answer sheet, (b) bubbles under each question. *Recommended: both sides on wide screens, bubbles under each question on phones.*
 
@@ -302,8 +307,8 @@ Announce. Watch feedback all day. Fix lost data and blocked users the same day; 
 | Before | Decision | Recommended |
 |---|---|---|
 | Step 4 | Logo, Roman Urdu tagline | ✅ Chosen: thick tick in a green tile, "Roz ki mashq, pakki tayyari" |
-| Step 6 | Paper skin: accidental taps | Short press and hold |
-| Step 6 | Paper skin: layout | Separate sheet on wide screens, bubbles under questions on phones |
+| Step 6 | Paper skin: accidental taps | ✅ Chosen: press and hold, about 0.4 seconds |
+| Step 6 | Paper skin: layout | ✅ Chosen: separate sheet on wide screens, bubbles under each question on phones |
 | Step 6 | Sounds | Off by default |
 | Step 10 | Feedback channel | A simple form: students may not have GitHub |
 | Step 10 | Code licence | MIT if contributions are welcome, otherwise all rights reserved |

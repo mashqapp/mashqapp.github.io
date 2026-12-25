@@ -1,4 +1,4 @@
-// Theme and text size. Saved in IndexedDB (exported with preferences) and mirrored in localStorage
+// Theme, text size and test look (skin). Saved in IndexedDB (exported with preferences) and mirrored in localStorage
 // so index.html can apply them before the first paint (no flash of the wrong theme).
 import { getSetting, setSetting } from './db';
 
@@ -7,9 +7,11 @@ export type Size = 's' | 'm' | 'l' | 'xl';
 export interface Appearance {
   theme: Theme;
   size: Size;
+  /** A skin id from src/skins. An unknown one (from a newer Mashq) is kept, and shown as Default. */
+  skin: string;
 }
 
-export const DEFAULT_APPEARANCE: Appearance = { theme: 'system', size: 'm' };
+export const DEFAULT_APPEARANCE: Appearance = { theme: 'system', size: 'm', skin: 'default' };
 const MIRROR = 'mashq.appearance';
 
 export function applyAppearance(a: Appearance) {

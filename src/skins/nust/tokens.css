@@ -1,0 +1,28 @@
+/* NUST-like skin: the pale blue panels of a computer-based entry test. The exam has one look, so these are the same
+   in dark mode: every colour is set here, or the app's dark ones would show through. */
+.skin-nust {
+  color-scheme: light;
+  --paper: #eef6fd;
+  --card: #ffffff;
+  --line: #3a76b0; /* the frame */
+  --edge: #4c7396;
+  --ink: #14202e;
+  --on-ink: #ffffff;
+  --ink-soft: #dcebf8;
+  --muted: #3f5366;
+  --accent: #1f4fc4;
+  --accent-ink: #ffffff;
+  --accent-soft: #c3e0f5; /* the bars */
+  --tint: #e3f0fb;
+  --good: #0e6630;
+  --good-ink: #ffffff;
+  --good-soft: #dcf2e4;
+  --bad: #a81a14;
+  --bad-ink: #ffffff;
+  --bad-soft: #fbe5e3;
+  --warn: #7a4b00;
+  --warn-soft: #fdf1c9;
+  --focus: #1f4fc4;
+  --scrim: rgb(12 30 50 / 50%);
+  --float: 0 8px 28px rgb(12 30 50 / 24%);
+}

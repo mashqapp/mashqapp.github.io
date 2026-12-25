@@ -63,7 +63,7 @@
 - **Must:** colour system as design tokens (feeds every skin), icon set style, illustration style for empty states.
 - **Nice:** first empty-state illustrations (no quizzes yet, all caught up, offline).
 
-### Sat 19 Dec · Skins 1: skin system + Default + NUST-like
+### Sat 19 Dec · Skins 1: skin system + Default + NUST-like ✅ (built 26 Dec; NUST-like has no Bookmark)
 - **Must:** skin system: each skin is a layout + its own tokens (light and dark where it has them), picked on the start page and in Settings, remembered; built so more skins can be added later without touching the others.
 - **Must:** **Default skin** = the original quiz page (`Start Quiz.bat`): dotted notebook paper, handwritten title and text (Caveat, Patrick Hand), ink-blue text, purple accent, round letter badges, dashed dividers, sticky time and progress bar. Plus a matching **dark** version.
 - **Must:** **NUST-like skin**: one question per screen; the real exam's button set (Save, Review, Bookmark, First, Prev, Next, Last); start time and minutes-remaining counter; numbered palette (answered / marked / current); swipe on phones.

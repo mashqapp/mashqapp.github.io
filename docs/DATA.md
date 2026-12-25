@@ -12,11 +12,13 @@ Three Dexie stores: `quizzes`, `attempts` and `kv` (key/value). Export groups ma
 | `records` | Results | `attempts` with status `done` |
 | `progress` | Unfinished tests | `attempts` with status `active` |
 | `preferences` | Choices | every `kv` key not listed below (prompt builder, timer, marking, `dailyGoal`, `aggregate` marks…) |
-| `settings` | Settings | `kv` keys `appearance` (theme, text size) and `nudges` (reminder state, last backup date) |
+| `settings` | Settings | `kv` keys `appearance` (theme, text size, skin) and `nudges` (reminder state, last backup date) |
 
 Private `kv` keys are never exported or imported: `backup:<time>` (automatic copies) and `aside:<group>` (unknown groups kept from a newer file).
 
 **The mistake bank and review schedule are not stored.** They are replayed from finished attempts (`src/lib/mistakes.ts`), so a backup needs only `quizzes` and `records` to bring them back exactly. Retests are ordinary rows in `quizzes`, with an id starting `retest-` and each question's original in `extra.mashq_from`. They are hidden from the quiz list but are in backups, and in the Quizzes count of the checklist. The choices on the mistakes page are the `kv` key `mistakes`.
+
+An unfinished attempt may carry `current` (the question on screen) and `booked_sec` (how far the clock has been shared out between questions). Both are optional, so older files and rows need no change.
 
 Presets will join these groups when they are built, with their own group key.
 

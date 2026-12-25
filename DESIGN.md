@@ -103,7 +103,13 @@ Text needs 4.5:1 and input edges 3:1, in both modes. Measured:
 | input edge on card | 3.8 | 4.1 |
 
 ## Tokens
-Use a token for every colour, size, space and corner. If none fits, question the design first, then add one here and in `src/tokens.css`. Skins (Step 5) override tokens inside their own folder and never edit these.
+Use a token for every colour, size, space and corner. If none fits, question the design first, then add one here and in `src/tokens.css`. Skins override tokens inside their own folder and never edit these.
+
+## Skins
+A skin changes only the test page. Each one lives in `src/skins/<id>/`; the only colours are in its `tokens.css`, and the tests check their contrast.
+- **Notebook (Default):** the owner's original quiz page. Dotted paper, Caveat title with a highlighter line, Patrick Hand text, round letters, dashed dividers. Purple marks a chosen answer; green and red still mean only right and wrong. Light and dark.
+- **NUST-like:** one framed question at a time in exam blues. Light only, like the test it copies, so it stays light in dark mode. No logo, and a line saying it is not official.
+- **Jump buttons** have their own strip at the bottom, or sit beside the column from 1100 px. They never cover an option.
 
 ## Slop audit
 Checked 21 December 2026, phone and desktop, light and dark.
@@ -120,6 +126,7 @@ Checked 21 December 2026, phone and desktop, light and dark.
 | Placeholder logo | Replaced by the owner's choice |
 
 ## Changelog
+- **26 December 2026:** skins added, with their own section above.
 - **24 December 2026:** charts added (bars, attempt line, 7-day columns). Rule under Components.
 - **21 December 2026, new logo:** thicker tick, rounder tile, wordmark in General Sans and Vazirmatn as outlines. Colours, fonts and layout did not change.
 - **21 December 2026, final:** the owner chose the green logo and shades. Blue became bottle green and emerald, chosen answers dark ink, and right and wrong got ✓ and ✗.

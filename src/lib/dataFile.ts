@@ -190,6 +190,9 @@ function checkKV(v: unknown): KV | null {
   if (o.key === 'appearance') {
     const a = o.value;
     need(isObj(a) && (a.theme === undefined || THEMES.includes(a.theme as string)) && (a.size === undefined || SIZES.includes(a.size as string)), 'appearance');
+    // Any short name: a skin from a newer Mashq must not make the file unreadable.
+    const skin = (a as Record<string, unknown>).skin;
+    need(skin === undefined || (typeof skin === 'string' && skin.length <= 40), 'appearance');
   }
   return { key: o.key as string, value: o.value };
 }

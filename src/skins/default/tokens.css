@@ -1,0 +1,49 @@
+/* Default skin: a dotted notebook. Light colours are the owner's original quiz page; dark is the same page at night.
+   Only what differs from src/tokens.css is here. src/tokens.test.ts checks the contrast. */
+.skin-default {
+  --paper: #fcfaf5;
+  --card: #fefdfb;
+  --line: #dcd6ca; /* the dots, dashed rules and option edges */
+  --edge: #857f73;
+  --ink: #24304f;
+  --on-ink: #ffffff;
+  --ink-soft: #e9e5fa;
+  --muted: #5a6482;
+  --accent: #7466c2;
+  --accent-ink: #ffffff;
+  --accent-soft: #f3f0fd;
+  --tint: #f3f0fd;
+  --focus: #7466c2;
+}
+:root[data-theme='dark'] .skin-default {
+  --paper: #171a26;
+  --card: #1e2231;
+  --line: #3a4058;
+  --edge: #7d86a6;
+  --ink: #e8eaf4;
+  --on-ink: #171a26;
+  --ink-soft: #38325f;
+  --muted: #a9b1cc;
+  --accent: #b3a8f2;
+  --accent-ink: #171a26;
+  --accent-soft: #2a2748;
+  --tint: #272a42;
+  --focus: #b3a8f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .skin-default {
+    --paper: #171a26;
+    --card: #1e2231;
+    --line: #3a4058;
+    --edge: #7d86a6;
+    --ink: #e8eaf4;
+    --on-ink: #171a26;
+    --ink-soft: #38325f;
+    --muted: #a9b1cc;
+    --accent: #b3a8f2;
+    --accent-ink: #171a26;
+    --accent-soft: #2a2748;
+    --tint: #272a42;
+    --focus: #b3a8f2;
+  }
+}

@@ -4,9 +4,11 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const src = join(__dirname);
-const css = readFileSync(join(src, 'tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const read = (f: string) => readFileSync(join(src, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const css = read('tokens.css');
+const tokens = css;
 const vars = (block: string) => Object.fromEntries([...block.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
-const block = (head: string) => {
+const block = (head: string, css = tokens) => {
   const from = css.indexOf(head);
   if (from < 0) throw new Error('missing ' + head);
   return vars(css.slice(from, css.indexOf('}', from)));
@@ -37,6 +39,34 @@ const TEXT: [string, string][] = [
   ['on-ink', 'ink'],
 ];
 const SHAPES: [string, string][] = [['edge', 'card'], ['edge', 'paper'], ['focus', 'paper'], ['focus', 'card']];
+
+// `muted` on `line` is a chart track, which never appears inside a test.
+const lowPairs = (set: Record<string, string>) =>
+  [...TEXT.filter(([a, b]) => b !== 'line' && contrast(set[a], set[b]) < 4.5), ...SHAPES.filter(([a, b]) => contrast(set[a], set[b]) < 3)].map(([a, b]) => `${a} on ${b}: ${contrast(set[a], set[b]).toFixed(2)}`);
+
+describe('skins', () => {
+  const colours = (set: Record<string, string>) => Object.keys(set).filter(k => /^(#|rgb)/.test(set[k]) || k === 'float');
+  for (const { id, dark: hasDark } of [{ id: 'default', dark: true }, { id: 'nust', dark: false }]) {
+    it(`${id}: readable, and only changes tokens that exist`, () => {
+      const file = read(`skins/${id}/tokens.css`);
+      const own = block(`.skin-${id} {`, file);
+      expect(Object.keys(own).filter(k => !(k in light))).toEqual([]);
+      expect(lowPairs({ ...light, ...own })).toEqual([]);
+      if (hasDark) {
+        const night = block(`:root[data-theme='dark'] .skin-${id}`, file);
+        expect(block(`:root:not([data-theme='light']) .skin-${id}`, file)).toEqual(night);
+        expect(Object.keys(night).sort()).toEqual(Object.keys(own).sort());
+        expect(lowPairs({ ...light, ...dark, ...night })).toEqual([]);
+      } else {
+        // No dark version: it must set every colour, or the app's dark ones show through.
+        expect(colours(dark).filter(k => !(k in own))).toEqual([]);
+      }
+    });
+  }
+  it('is the whole list', () => {
+    expect(readdirSync(join(src, 'skins'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort()).toEqual(['default', 'nust']);
+  });
+});
 
 describe('design tokens', () => {
   it('keeps the two dark copies the same, and changes only tokens that light has', () => {
@@ -84,7 +114,7 @@ describe('design tokens', () => {
   it('defines every variable the styles use', () => {
     const styles = readFileSync(join(src, 'styles.css'), 'utf8');
     const local = new Set(Object.keys(vars(styles)));
-    const used = new Set([...styles.matchAll(/var\(--([\w-]+)/g)].map(m => m[1]));
+    const used = new Set([...[styles, read('skins/default/skin.css'), read('skins/nust/skin.css')].join('').matchAll(/var\(--([\w-]+)/g)].map(m => m[1]));
     expect([...used].filter(v => !(v in light) && !local.has(v))).toEqual([]);
   });
 });

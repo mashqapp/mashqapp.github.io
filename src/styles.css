@@ -758,6 +758,193 @@ button.option:hover {
   padding: var(--s-2) 0;
 }
 
+/* skins: a test page in its own colours (src/skins). Styles above are the shared base; a skin adds its own. */
+.skin {
+  min-height: 100dvh;
+  color: var(--ink);
+  background-color: var(--paper);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+}
+/* The header and progress bar stick as one piece: a skin's letters may make the header taller. */
+.stuck {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.stuck > :is(.topbar, .progress) {
+  position: static;
+}
+@media (max-width: 399px) {
+  /* a three-hour clock needs the room */
+  .stuck .topbar-in {
+    gap: var(--s-2);
+    padding-inline: var(--s-2);
+  }
+  .stuck .topbar-extra {
+    gap: var(--s-2);
+  }
+}
+.question:focus-visible {
+  outline-offset: 6px;
+}
+.keys-link {
+  display: none;
+  margin-left: var(--s-3);
+}
+@media (hover: hover) and (pointer: fine) {
+  .keys-link {
+    display: inline;
+  }
+}
+.keys {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-4);
+}
+.keys > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  align-items: baseline;
+}
+.keys dd {
+  margin: 0;
+}
+kbd {
+  padding: var(--s-05) var(--s-2);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-s);
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+/* Jump to unanswered questions. A strip of its own at the bottom, so it never sits on an option;
+   beside the column once the screen has room there. */
+.jump {
+  position: sticky;
+  bottom: 0;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-4);
+  padding: var(--s-1) var(--s-4) calc(var(--s-1) + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+.jump-count {
+  min-width: 5.5rem;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 1100px) {
+  .jump {
+    position: fixed;
+    /* half the column (820px at this width) and a gap */
+    left: calc(50% + 410px + var(--s-3));
+    bottom: var(--s-6);
+    flex-direction: column;
+    gap: var(--s-2);
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+  .jump-count {
+    min-width: 0;
+    width: 5.5rem;
+  }
+}
+@media (min-width: 1800px) {
+  .jump {
+    left: calc(50% + 450px + var(--s-3));
+  }
+}
+
+/* choosing a skin */
+.skins {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--s-4);
+  display: grid;
+  gap: var(--s-3);
+}
+.skins legend {
+  font-weight: 600;
+  font-size: var(--text-sm);
+  margin-bottom: var(--s-2);
+}
+.skins label {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: var(--s-3);
+  align-items: center;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-s);
+  padding: var(--s-3);
+  cursor: pointer;
+}
+.skins label.on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.skins label:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.skins input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.skin-words {
+  display: grid;
+}
+.skin-words span {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.skin-mini {
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  height: 60px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.skin-mini i {
+  height: 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--card);
+}
+.skin-mini i:first-child {
+  width: 70%;
+  border: 0;
+  background: var(--ink);
+}
+.skin-mini i.picked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.skin-mini.skin-default {
+  background-image: radial-gradient(circle, var(--line) 0.8px, transparent 1px);
+  background-size: 8px 8px;
+}
+.skin-mini.skin-nust {
+  border-radius: 0;
+}
+.skin-mini.skin-nust i {
+  border-radius: 0;
+}
+.skin-mini.skin-nust i:first-child {
+  width: 100%;
+  background: var(--accent-soft);
+}
+
 /* results */
 .score-main {
   display: flex;

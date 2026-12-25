@@ -8,7 +8,9 @@ import { parseQuestions } from '../lib/parse';
 import { doubleCheckPrompt } from '../lib/prompts';
 import type { Attempt, Marking, Quiz } from '../lib/types';
 import { copyWithToast, Dialog, fmtTime, go, Header, toast } from '../ui';
+import { type Appearance, loadAppearance, saveAppearance } from '../lib/appearance';
 import { ShareDialog } from './ShareDialog';
+import { SkinPicker } from './SkinPicker';
 
 type TimerChoice = 'per60' | 'per30' | 'per90' | 'none';
 interface StartPrefs {
@@ -43,11 +45,13 @@ export function Start({ id }: { id: string }) {
   const [draft, setDraft] = useState({ title: '', subject: '', topics: '' });
   const [subjects, setSubjects] = useState<string[]>([]);
   const [customMarking, setCustomMarking] = useState(false);
+  const [look, setLook] = useState<Appearance | null>(null);
 
   useEffect(() => {
     // A retest is started from the mistakes page; it has no start page of its own.
     if (isRetest({ id })) return go('mistakes');
     (async () => {
+      setLook(await loadAppearance());
       setQuiz((await db.quizzes.get(id)) ?? null);
       setPrefs({ ...DEFAULT_PREFS, ...(await getSetting<Partial<StartPrefs>>('start', {})) });
       setActive(await db.attempts.where({ quiz_id: id, status: 'active' }).first());
@@ -81,6 +85,13 @@ export function Start({ id }: { id: string }) {
     const next = { ...prefs, ...p };
     setPrefs(next);
     setSetting('start', next);
+  };
+
+  const setSkin = async (skin: string) => {
+    if (!look) return;
+    const next = { ...look, skin };
+    setLook(next);
+    await saveAppearance(next);
   };
 
   const change = async (fn: (q: Quiz) => Quiz) => setQuiz((await changeQuiz(quiz.id, fn)) ?? null);
@@ -179,6 +190,8 @@ export function Start({ id }: { id: string }) {
               <span>{t.start.practiceHelp}</span>
             </label>
           </fieldset>
+
+          {look && <SkinPicker value={look.skin} onChange={setSkin} />}
 
           <label class="field">
             <span>{t.start.timer}</span>

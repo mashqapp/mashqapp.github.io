@@ -15,7 +15,9 @@
   "dependencies": {
     "@fontsource/alegreya-sans": "^5.3.1",
     "@fontsource/andika": "^5.3.1",
+    "@fontsource/caveat": "^6.0.0",
     "@fontsource/noto-nastaliq-urdu": "^5.3.1",
+    "@fontsource/patrick-hand": "^6.0.0",
     "dexie": "^4.4.7",
     "jsonrepair": "^3.15.0",
     "katex": "^0.19.1",

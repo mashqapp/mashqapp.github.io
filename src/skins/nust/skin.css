@@ -1,0 +1,285 @@
+/* NUST-like skin: flat pale-blue panels in a frame, square edges, a row of buttons under the answers.
+   No university name or logo: it is practice, and says so at the bottom. */
+.skin-nust {
+  --font-head: 'Trebuchet MS', Andika, sans-serif;
+  --font-body: 'Trebuchet MS', Andika, sans-serif;
+  --radius: 4px;
+  --radius-s: 4px;
+}
+.nust {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: var(--s-2) var(--s-2) calc(var(--s-6) + env(safe-area-inset-bottom));
+}
+.nust .frame {
+  border: 2px solid var(--line);
+  background: var(--paper);
+}
+.nust .strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  background: var(--card);
+}
+.nust .strip h1 {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--bad);
+  font-size: var(--text-md);
+  text-align: center;
+}
+.nust .strip .subject {
+  grid-row: 1;
+  color: var(--good);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.nust .strip a {
+  grid-area: 1 / 2;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 var(--s-2);
+}
+.nust .barline {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+  border-block: 2px solid var(--line);
+  background: var(--accent-soft);
+  font-size: var(--text-md);
+  font-weight: 700;
+}
+.nust .barline :is(b, span) {
+  color: var(--accent);
+}
+.nust .barline span {
+  font-size: var(--text-sm);
+}
+.nust .question {
+  touch-action: pan-y;
+}
+.nust .pane {
+  min-height: 4rem;
+  margin: var(--s-3);
+  padding: var(--s-3);
+  border: 1px solid var(--ink);
+  background: var(--card);
+}
+.nust .q-text {
+  margin: 0;
+}
+.nust .q-img {
+  margin-top: var(--s-3);
+}
+.nust .options {
+  padding: var(--s-3);
+}
+.nust .option {
+  border: 1px solid var(--ink);
+  background: var(--card);
+}
+.nust button.option:hover {
+  background: var(--tint);
+}
+.nust .option .dot {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+}
+.nust .option .letter {
+  width: auto;
+  height: auto;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+.nust .option.chosen {
+  border-color: var(--accent);
+  background: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.nust .option.chosen .letter {
+  background: none;
+  color: var(--accent);
+}
+.nust .option.chosen .dot {
+  border: 5px solid var(--accent);
+}
+.nust .option.right {
+  border-color: var(--good);
+  background: var(--good-soft);
+  box-shadow: none;
+}
+.nust .option.wrong {
+  border-color: var(--bad);
+  background: var(--bad-soft);
+  box-shadow: none;
+}
+.nust .option:is(.right, .wrong) .letter {
+  background: none;
+  color: var(--ink);
+}
+.nust .question > :is(.feedback, p) {
+  margin: 0 var(--s-3) var(--s-3);
+}
+.nust .controls {
+  padding: var(--s-3);
+  border-top: 2px solid var(--line);
+}
+.nust .state {
+  margin: 0 0 var(--s-2);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.nust .state.unsaved {
+  color: var(--bad);
+  font-weight: 700;
+}
+.nust .tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-1);
+}
+.nust .tool {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--s-05);
+  min-height: 56px;
+  padding: var(--s-1);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: var(--text-xs);
+  line-height: 1.15;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.nust .tool:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+.nust .tool:active:not(:disabled) {
+  filter: brightness(0.9);
+}
+.nust .tool:disabled {
+  border-color: var(--edge);
+  background: var(--paper);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.nust .tool.on {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+.nust .under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+  margin-top: var(--s-3);
+}
+.nust .clock {
+  padding: var(--s-2) var(--s-3);
+  border: 2px solid var(--ink);
+  background: var(--card);
+  font-size: var(--text-md);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.nust .clock.low {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+.nust .show {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-size: var(--text-sm);
+}
+.nust .show select {
+  width: auto;
+  padding: var(--s-2);
+}
+.nust .finish {
+  min-height: 44px;
+  margin-left: auto;
+  font-weight: 700;
+}
+.nust .palette {
+  margin-top: var(--s-4);
+}
+.nust .palette summary {
+  min-height: 44px;
+  padding: var(--s-2) 0;
+  cursor: pointer;
+}
+.nust .palette ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nust .palette button {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-s);
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.nust .palette button.done {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+/* marked: a corner, so it doesn't depend on colour */
+.nust .palette button.marked {
+  position: relative;
+}
+.nust .palette button.marked::after {
+  content: '★';
+  position: absolute;
+  top: 0;
+  right: 3px;
+  font-size: 0.7em;
+}
+.nust .palette button[aria-current] {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+.nust .foot {
+  margin: var(--s-4) 0 0;
+}
+@media (min-width: 640px) {
+  .nust {
+    padding: var(--s-4) var(--s-4) var(--s-6);
+  }
+  .nust .pane {
+    min-height: 7.5rem;
+  }
+  .nust .strip {
+    grid-template-columns: 1fr minmax(0, 2fr) 1fr;
+  }
+  .nust .strip h1 {
+    grid-area: 1 / 2;
+    font-size: var(--text-lg);
+  }
+  .nust .strip a {
+    grid-area: 1 / 3;
+    justify-self: end;
+  }
+  .nust .tools {
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  }
+}

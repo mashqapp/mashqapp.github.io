@@ -2,6 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { loadNudges } from '../lib/nudges';
 import { DEFAULT_APPEARANCE, loadAppearance, saveAppearance, type Appearance, type Size, type Theme } from '../lib/appearance';
 import { APP_VERSION, BUILD_TIME, problemReport } from '../lib/report';
+import { SkinPicker } from './SkinPicker';
 import { t } from '../strings';
 import { copyWithToast, fmtDate, Header, Rich } from '../ui';
 
@@ -72,6 +73,7 @@ export function Settings() {
             </div>
           </fieldset>
           <Rich as="div" class="settings-preview" text={t.settings.preview} />
+          <SkinPicker value={a.skin} onChange={skin => update({ skin })} />
         </section>
 
         <section class="card">
