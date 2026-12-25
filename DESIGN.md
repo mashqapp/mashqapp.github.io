@@ -108,7 +108,7 @@ Use a token for every colour, size, space and corner. If none fits, question the
 ## Skins
 A skin changes only the test page. Each one lives in `src/skins/<id>/`; the only colours are in its `tokens.css`, and the tests check their contrast.
 - **Notebook (Default):** the owner's original quiz page. Dotted paper, Caveat title with a highlighter line, Patrick Hand text, round letters, dashed dividers. Purple marks a chosen answer; green and red still mean only right and wrong. Light and dark.
-- **NUST-like:** one framed question at a time in exam blues. Light only, like the test it copies, so it stays light in dark mode. No logo, and a line saying it is not official.
+- **NUST-like:** matches SailToNUST's public simulator as closely as we can (user, 26 December 2026): square blue frame, photograph panel, typewriter text in plain boxes, `HH : MM : SS` clock, number and filter lists, eight glossy buttons in the same order, red line underneath. The buttons and icons are drawn for Mashq, not copied. Light only, so it stays light in dark mode. No logo or university name. Its own extra colours start with `--nust-`. On phones the photograph is hidden and the buttons make two rows.
 - **Jump buttons** have their own strip at the bottom, or sit beside the column from 1100 px. They never cover an option.
 
 ## Slop audit
@@ -126,6 +126,7 @@ Checked 21 December 2026, phone and desktop, light and dark.
 | Placeholder logo | Replaced by the owner's choice |
 
 ## Changelog
+- **26 December 2026, later:** NUST-like redrawn to match the simulator. This skin alone may use gradients and its own colours.
 - **26 December 2026:** skins added, with their own section above.
 - **24 December 2026:** charts added (bars, attempt line, 7-day columns). Rule under Components.
 - **21 December 2026, new logo:** thicker tick, rounder tile, wordmark in General Sans and Vazirmatn as outlines. Colours, fonts and layout did not change.

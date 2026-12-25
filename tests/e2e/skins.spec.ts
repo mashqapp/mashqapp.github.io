@@ -22,12 +22,16 @@ async function open(page: Page, skin: 'Notebook' | 'NUST-like', mode = 'Test') {
   await expect(page.locator('.skin .option').first()).toBeVisible(); // the start page has radios too
 }
 const tool = (page: Page, name: string) => page.locator('.tools').getByRole('button', { name, exact: true });
+const at = async (page: Page, section: string, n: string) => {
+  await expect(page.locator('.nust .subject')).toHaveText(section);
+  await expect(page.locator('.nust .barline b')).toHaveText(n);
+};
 const noSideways = async (page: Page) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
 const headerFits = (page: Page) => page.evaluate(() => [...document.querySelectorAll('.topbar *')].every(e => e.getBoundingClientRect().right <= innerWidth));
 
 test('NUST-like: an answer counts only after Save; moving on drops it; Review needs a saved answer', async ({ page }) => {
   await open(page, 'NUST-like');
-  await expect(page.getByText('1 of 8')).toBeVisible();
+  await at(page, 'Maths', '1 of 4');
   await expect(tool(page, 'Review')).toBeDisabled();
   await page.getByRole('radio').nth(1).click();
   await expect(page.locator('.state')).toContainText('Not saved');
@@ -42,18 +46,32 @@ test('NUST-like: an answer counts only after Save; moving on drops it; Review ne
   await expect(page.locator('.state')).toContainText('marked for review');
   await noSideways(page);
 
-  await tool(page, 'Next section').click();
-  await expect(page.getByText('5 of 8')).toBeVisible();
+  await tool(page, 'Next Section').click();
+  await at(page, 'Physics', '1 of 4'); // counted within the section
   await tool(page, 'Next').click();
   await noSideways(page); // the long formula scrolls inside its box
   // A reload comes back to the same question with the saved answer kept.
   await page.waitForTimeout(300);
   await page.reload();
-  await expect(page.getByText('6 of 8')).toBeVisible();
-  await page.locator('.show select').selectOption('review');
+  await at(page, 'Physics', '2 of 4');
+  await page.locator('.nust .filter').selectOption('review');
   await tool(page, 'First').click();
-  await expect(page.getByText('1 of 8')).toBeVisible();
+  await at(page, 'Maths', '1 of 4');
   await expect(page.getByRole('radio').nth(1)).toBeChecked();
+});
+
+test('NUST-like: the number list jumps through the whole paper and follows the filter', async ({ page }) => {
+  await open(page, 'NUST-like');
+  await expect(page.getByRole('timer')).toHaveText(/^02 : 59 : \d\d$/);
+  await page.getByLabel('Go to question').selectOption({ label: '7' });
+  await at(page, 'Physics', '3 of 4');
+  await page.getByRole('radio').first().click();
+  await tool(page, 'Save').click();
+  await page.locator('.nust .filter').selectOption('unattempted');
+  await tool(page, 'Next').click();
+  await at(page, 'Physics', '4 of 4');
+  await expect(page.locator('.nust .goto option')).toHaveCount(7);
+  await noSideways(page);
 });
 
 test('NUST-like: finishing with an unsaved pick warns, and it does not count', async ({ page }) => {
@@ -62,7 +80,7 @@ test('NUST-like: finishing with an unsaved pick warns, and it does not count', a
   await tool(page, 'Save').click();
   await tool(page, 'Next').click();
   await page.getByRole('radio').nth(1).click();
-  await page.getByRole('button', { name: 'Finish the test' }).click();
+  await page.getByRole('button', { name: /finish your test/i }).click();
   await expect(page.getByRole('dialog')).toContainText('isn’t saved');
   await page.getByRole('button', { name: /submit anyway/i }).click();
   await expect(page.locator('.big-score')).toContainText('1');
@@ -92,7 +110,7 @@ test('a test moves between skins with every answer', async ({ page }) => {
     await page.getByRole('button', { name: /continue|resume/i }).or(page.getByRole('link', { name: /continue|resume/i })).first().click();
   };
   await setSkin('NUST-like');
-  await expect(page.getByText('2 of 8')).toBeVisible(); // the first gap
+  await at(page, 'Maths', '2 of 4'); // the first gap
   await page.getByRole('radio').nth(1).click();
   await tool(page, 'Save').click();
   await page.waitForTimeout(300);
@@ -156,8 +174,8 @@ test('a whole test by keyboard, in both skins', async ({ page }) => {
 
   await open(page, 'NUST-like');
   for (let i = 0; i < 8; i++) for (const k of ['b', 's', 'n']) await page.keyboard.press(k);
-  await expect(page.locator('.palette summary')).toContainText('8/8');
-  await page.getByRole('button', { name: 'Finish the test' }).focus();
+  await expect(page.locator('.nust .goto')).toHaveValue('7'); // the last question
+  await page.getByRole('button', { name: /finish your test/i }).focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('.big-score')).toContainText('8');
 });
@@ -194,7 +212,7 @@ for (const how of ['Space', 'scrollbar'] as const) {
 
 test('shortcuts are ignored while a box or list has the focus', async ({ page }) => {
   await open(page, 'NUST-like');
-  await page.locator('.show select').focus();
+  await page.locator('.nust .filter').focus();
   await page.keyboard.press('b');
   await page.evaluate(() => document.querySelector('.skin')!.append(Object.assign(document.createElement('input'), { id: 'typing' })));
   await page.locator('#typing').focus();
@@ -202,7 +220,7 @@ test('shortcuts are ignored while a box or list has the focus', async ({ page })
   await page.keyboard.press('n');
   await expect(page.locator('#typing')).toHaveValue('bn');
   await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
-  await expect(page.getByText('1 of 8')).toBeVisible();
+  await at(page, 'Maths', '1 of 4');
   await page.locator('#typing').blur();
   await page.keyboard.press('b');
   await expect(page.getByRole('radio').nth(1)).toBeChecked();

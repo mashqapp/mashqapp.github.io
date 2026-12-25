@@ -4,6 +4,15 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 26 December 2026 · NUST-like redrawn
+
+- The skin now matches SailToNUST's public simulator closely: photograph panel, boxed clock with hours, minutes and seconds, number list, eight glossy buttons in the same order, and the red "not official" line.
+- The question number restarts in each section, as there. The number list beside the clock counts through the whole paper.
+- The question grid is gone: the real test has none. The number list replaces it.
+- "Answer saved" and "not saved" are no longer written on screen; the Save button turns blue or grey instead. Screen readers still hear it, and leaving an unsaved answer still shows a message.
+- **Different on purpose:** no university name, Review can be pressed again to unmark, and practice mode shows the right answer.
+
+
 ## 26 December 2026 · Skins (Step 5)
 
 **New on screen**

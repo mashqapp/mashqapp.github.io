@@ -50,7 +50,8 @@ describe('skins', () => {
     it(`${id}: readable, and only changes tokens that exist`, () => {
       const file = read(`skins/${id}/tokens.css`);
       const own = block(`.skin-${id} {`, file);
-      expect(Object.keys(own).filter(k => !(k in light))).toEqual([]);
+      // A skin may add colours of its own, named after it.
+      expect(Object.keys(own).filter(k => !(k in light) && !k.startsWith(`${id}-`))).toEqual([]);
       expect(lowPairs({ ...light, ...own })).toEqual([]);
       if (hasDark) {
         const night = block(`:root[data-theme='dark'] .skin-${id}`, file);
@@ -113,7 +114,7 @@ describe('design tokens', () => {
 
   it('defines every variable the styles use', () => {
     const styles = readFileSync(join(src, 'styles.css'), 'utf8');
-    const local = new Set(Object.keys(vars(styles)));
+    const local = new Set(Object.keys({ ...vars(styles), ...vars(read('skins/nust/tokens.css')) }));
     const used = new Set([...[styles, read('skins/default/skin.css'), read('skins/nust/skin.css')].join('').matchAll(/var\(--([\w-]+)/g)].map(m => m[1]));
     expect([...used].filter(v => !(v in light) && !local.has(v))).toEqual([]);
   });

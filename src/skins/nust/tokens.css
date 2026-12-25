@@ -1,28 +1,41 @@
 /* NUST-like skin: the pale blue panels of a computer-based entry test. The exam has one look, so these are the same
-   in dark mode: every colour is set here, or the app's dark ones would show through. */
+   in dark mode: every colour is set here, or the app's dark ones would show through.
+   --nust-* are colours only this skin has. */
 .skin-nust {
   color-scheme: light;
-  --paper: #eef6fd;
+  --paper: #f0f8ff;
   --card: #ffffff;
-  --line: #3a76b0; /* the frame */
-  --edge: #4c7396;
-  --ink: #14202e;
+  --line: #3a6ea5; /* the frame */
+  --edge: #767676;
+  --ink: #000000;
   --on-ink: #ffffff;
   --ink-soft: #dcebf8;
   --muted: #3f5366;
-  --accent: #1f4fc4;
+  --accent: #0000ff;
   --accent-ink: #ffffff;
-  --accent-soft: #c3e0f5; /* the bars */
+  --accent-soft: #bcdef5; /* the bars */
   --tint: #e3f0fb;
-  --good: #0e6630;
+  --good: #008000;
   --good-ink: #ffffff;
-  --good-soft: #dcf2e4;
-  --bad: #a81a14;
+  --good-soft: #e8f8ec;
+  --bad: #c00000;
   --bad-ink: #ffffff;
   --bad-soft: #fbe5e3;
   --warn: #7a4b00;
   --warn-soft: #fdf1c9;
-  --focus: #1f4fc4;
+  --focus: #0000ff;
   --scrim: rgb(12 30 50 / 50%);
   --float: 0 8px 28px rgb(12 30 50 / 24%);
+
+  --nust-notice: #ff0000; /* large bold text only */
+  --nust-photo: #d9363e;
+  --nust-radio: #0075ff;
+  --nust-key: #3f6ae6; /* a button that works */
+  --nust-key-top: #4f7bf0;
+  --nust-key-low: #2f55cf;
+  --nust-off: #6b6b6b; /* one that doesn't, yet */
+  --nust-off-top: #7a7a7a;
+  --nust-off-low: #5a5a5a;
+  --nust-rim: #c9d3e2;
+  --nust-rim-edge: #8796ad;
 }

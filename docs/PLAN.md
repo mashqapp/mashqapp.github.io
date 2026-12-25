@@ -66,7 +66,7 @@
 ### Sat 19 Dec · Skins 1: skin system + Default + NUST-like ✅ (built 26 Dec; NUST-like has no Bookmark)
 - **Must:** skin system: each skin is a layout + its own tokens (light and dark where it has them), picked on the start page and in Settings, remembered; built so more skins can be added later without touching the others.
 - **Must:** **Default skin** = the original quiz page (`Start Quiz.bat`): dotted notebook paper, handwritten title and text (Caveat, Patrick Hand), ink-blue text, purple accent, round letter badges, dashed dividers, sticky time and progress bar. Plus a matching **dark** version.
-- **Must:** **NUST-like skin**: one question per screen; the real exam's button set (Save, Review, Bookmark, First, Prev, Next, Last); start time and minutes-remaining counter; numbered palette (answered / marked / current); swipe on phones.
+- **Must:** **NUST-like skin**: one question per screen; the real exam's button set (Save, Review, Bookmark, First, Prev, Next, Last); a clock with hours, minutes and seconds; a question-number list (no grid, as in the real test); swipe on phones.
 - **Must:** **unsolved-jump buttons** (floating, for scrolling skins): **↓** scrolls so the next unanswered question sits at the top, showing as many as fit on screen; **↑** snaps the nearest unanswered question *above* to the top (the one you skipped). Answered questions are passed over; keyboard shortcuts too.
 - **Must:** time spent per question (all looks); keyboard shortcuts (A–D / 1–4 choose, N / P next / previous, M mark, ? help).
 - **Must:** apply the approved logo: favicon set, app icons (incl. maskable), header, GitHub avatar.

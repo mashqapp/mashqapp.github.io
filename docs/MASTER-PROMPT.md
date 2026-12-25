@@ -176,7 +176,7 @@ The original plan froze features on 24 December. Seven build steps and the end o
 
 **Default skin:** matches the owner's original quiz page. The reference is `E:\Claude\Personal\Study\Entry Test\System\Tools\quiz.mjs`; read its CSS, don't guess. Dotted notebook paper (`#fcfaf5`), ink blue (`#24304f`), purple accent (`#7466c2`), Caveat title with a highlighter underline, Patrick Hand text, round letter badges, dashed dividers, sticky time and progress. Design a matching dark version. Host the fonts in the project. Maths and long Urdu text must stay readable.
 
-**NUST-like skin:** one question per screen; Save, Review, Bookmark, First, Previous, Next, Last; minutes remaining; numbered palette showing answered, marked and current; swipe on phones. Check the current real interface before copying its behaviour.
+**NUST-like skin:** one question per screen; Save, Review, Bookmark, First, Previous, Next, Last; a clock with hours, minutes and seconds; a question-number list instead of a grid; swipe on phones. Check the current real interface before copying its behaviour.
 *As built:* an answer counts only after Save, and there is no Bookmark, because that is how a public simulator of the test behaves. The official demo opens on a sign-in form, so **it has not been checked** (Step 11).
 
 **Jump buttons** (only on skins that show many questions):
