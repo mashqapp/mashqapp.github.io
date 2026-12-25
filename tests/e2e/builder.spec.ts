@@ -59,7 +59,7 @@ test('full mock: NUST NET Engineering is 200 questions in 9 parts; replies impor
 });
 
 test('double-check: corrections from the AI update the answer key', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mcqs/');
   await page.getByLabel(/paste questions/i).fill('Q1. 2+2?\nA) 3\nB) 4\nC) 5\nD) 6\nAnswer: A\n\nQ2. 3+3?\nA) 6\nB) 7\nC) 8\nD) 9\nAnswer: A');
   await page.getByRole('button', { name: /read questions/i }).click();
   await page.getByRole('button', { name: /^continue$/i }).click();

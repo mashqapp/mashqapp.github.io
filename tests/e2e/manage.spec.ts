@@ -16,7 +16,7 @@ const block = (from: number, to: number, topic = 'Question') =>
 
 /** Paste → import → the quiz's start page. */
 async function save(page: Page, text: string, title?: string) {
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await page.getByLabel('Paste questions').fill(text);
   await page.getByRole('button', { name: 'Read questions' }).click();
   if (title) await page.locator('.title-input').fill(title);
@@ -140,19 +140,19 @@ test('rename and set a subject; the library groups and searches', async ({ page 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Vectors drill');
   await expect(page.locator('main')).toContainText('Physics · Motion · Forces');
 
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await expect(page.locator('.lib-item')).toHaveCount(1);
   await expect(page.locator('.lib-group-h')).toHaveCount(0);
   await expect(page.getByRole('searchbox')).toHaveCount(0);
 
   await save(page, block(1, 2, 'Bonds'), 'Loose set');
   await save(page, block(1, 2, 'Cells'), 'Another set');
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await expect(page.locator('.lib-group-h')).toHaveText(['Physics', 'Other']);
   await expect(page.getByRole('searchbox')).toHaveCount(0); // three quizzes: nothing to search yet
 
   await save(page, block(1, 2, 'Verbs'), 'A very long quiz title that has to wrap on a small phone without pushing the buttons off');
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await noSidewaysOverflow(page);
   const search = page.getByRole('searchbox', { name: 'Search your quizzes' });
   await search.fill('motion');

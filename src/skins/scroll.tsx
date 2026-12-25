@@ -1,6 +1,6 @@
 // The scrolling test page: every question in one column. Used by Default; other scrolling skins can reuse it
 // and change only tokens and styles.
-import { Fragment } from 'preact';
+import { type ComponentChildren, Fragment } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Test } from '../lib/engine';
 import { gradeable } from '../lib/grade';
@@ -16,11 +16,28 @@ const GAP = 12; // between the sticky header and a question that was jumped to
 const SETTLE = 250; // ms without a scroll event before a jump counts as finished
 const IN_VIEW = 80; // px of a question that must show for the keyboard to keep acting on it
 
-export function ScrollTest({ test }: { test: Test }) {
+/** What a skin may draw in its own way on this page. */
+export interface Own {
+  /** Replaces the list of options under a question. */
+  answers: (qi: number, pos: number) => ComponentChildren;
+  /** Beside the questions. `at` is the question being read. */
+  aside?: (at: number, goTo: (pos: number) => void) => ComponentChildren;
+  /** An option key was pressed. */
+  onOption: (qi: number, i: number) => void;
+  line: string;
+  note: ComponentChildren;
+  /** What the option keys do, for the list of shortcuts. */
+  optionKeys: string;
+  /** The skin has a dialog open. */
+  paused: boolean;
+}
+
+export function ScrollTest({ test, own }: { test: Test; own?: Own }) {
   const { quiz, att, practice, total, answered, unanswered, remaining, low, flags } = test;
   const [confirm, setConfirm] = useState(false);
   const [help, setHelp] = useState(false);
   const [can, setCan] = useState({ up: false, down: true });
+  const [at, setAt] = useState(0);
   const list = useRef<HTMLOListElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   // Position in the test of the question last jumped to or focused; forgotten when the student scrolls.
@@ -57,6 +74,7 @@ export function ScrollTest({ test }: { test: Test }) {
     const up = nextOpen(s, -1, cursor.current) !== null;
     const down = nextOpen(s, 1, cursor.current) !== null;
     setCan(c => (c.up === up && c.down === down ? c : { up, down }));
+    if (own?.aside) setAt(cursor.current ?? onScreen(s));
   };
   const jump = (dir: 1 | -1, focus = false) => {
     settle();
@@ -114,7 +132,7 @@ export function ScrollTest({ test }: { test: Test }) {
         const qi = att.order[pos];
         if (i >= quiz.questions[qi].options.length) return;
         if (cursor.current === null) goTo(pos, true);
-        test.choose(qi, i);
+        (own?.onOption ?? test.choose)(qi, i);
       },
       next: () => {
         const pos = here();
@@ -126,7 +144,7 @@ export function ScrollTest({ test }: { test: Test }) {
       prevOpen: () => jump(-1, true),
       help: () => setHelp(true),
     },
-    !confirm && !help,
+    !confirm && !help && !own?.paused,
   );
 
   const finish = () => (unanswered ? setConfirm(true) : test.submit());
@@ -148,13 +166,15 @@ export function ScrollTest({ test }: { test: Test }) {
           <div style={{ width: `${(answered / total) * 100}%` }} />
         </div>
       </div>
+      <div class="spread">
       <main class="page take">
         <div class="take-head">
           <h1>
             <span>{quiz.title}</span>
           </h1>
           <p class="muted small">
-            {t.take.modeLine(practice, answered, total)}
+            {own ? own.line : t.take.modeLine(practice, answered, total)}
+            {own?.note}
             <button class="link keys-link" onClick={() => setHelp(true)}>
               {t.keys.title}
             </button>
@@ -195,6 +215,7 @@ export function ScrollTest({ test }: { test: Test }) {
                   </div>
                   <Rich as="div" class="q-text" text={q.q} />
                   {q.image && <img class="q-img" src={q.image} alt="" loading="lazy" />}
+ {own ? own.answers(qi, pos) : (
                   <div class={'options' + (short ? ' grid' : '')} role="radiogroup" aria-label={t.take.questionAria(pos + 1)}>
                     {q.options.map((o, i) => {
                       let cls = 'option';
@@ -210,6 +231,7 @@ export function ScrollTest({ test }: { test: Test }) {
                       );
                     })}
                   </div>
+                  )}
                   <Feedback q={q} choice={choice} practice={practice} />
                 </li>
               </Fragment>
@@ -222,6 +244,8 @@ export function ScrollTest({ test }: { test: Test }) {
           </button>
         </div>
       </main>
+      {own?.aside?.(at, pos => goTo(pos, true))}
+      </div>
       <div class="jump" role="group" aria-label={t.take.jumpAria}>
         <button class="btn icon" disabled={!can.up} onClick={() => jump(-1)} aria-label={t.take.jumpUp} title={t.take.jumpUp}>
           <Arrow up />
@@ -234,7 +258,7 @@ export function ScrollTest({ test }: { test: Test }) {
         </button>
       </div>
       <SubmitDialog test={test} open={confirm} onClose={() => setConfirm(false)} />
-      <KeysHelp open={help} scroll onClose={() => setHelp(false)} />
+      <KeysHelp open={help} scroll option={own?.optionKeys} onClose={() => setHelp(false)} />
     </>
   );
 }

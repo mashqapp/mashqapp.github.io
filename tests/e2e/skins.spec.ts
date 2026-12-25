@@ -11,15 +11,22 @@ const QUIZ = JSON.stringify({
   })) })),
 });
 
+// The notebook test page is the Notebook theme with the test look "Same as the site".
 async function open(page: Page, skin: 'Notebook' | 'NUST-like', mode = 'Test') {
-  await page.goto('/');
+  if (skin === 'Notebook') await setNotebook(page);
+  await page.goto('/mcqs/');
   await page.getByLabel(/paste questions/i).fill(QUIZ);
   await page.getByRole('button', { name: /read questions/i }).click();
   await page.getByRole('button', { name: /^continue$/i }).click();
   await page.locator('.choice label', { hasText: mode }).first().click();
-  await page.locator('.skins label', { hasText: skin }).click();
+  await page.locator('.pick-skin label', { hasText: skin === 'Notebook' ? 'Same as the site' : skin }).click();
   await page.getByRole('button', { name: /^start$/i }).click();
   await expect(page.locator('.skin .option').first()).toBeVisible(); // the start page has radios too
+}
+async function setNotebook(page: Page) {
+  await page.goto('/#/settings');
+  await page.locator('.pick-look label', { hasText: 'Notebook' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-look', 'notebook');
 }
 const tool = (page: Page, name: string) => page.locator('.tools').getByRole('button', { name, exact: true });
 const at = async (page: Page, section: string, n: string) => {
@@ -104,9 +111,9 @@ test('a test moves between skins with every answer', async ({ page }) => {
   await page.waitForTimeout(300);
   const setSkin = async (name: string) => {
     await page.goto('/#/settings');
-    await page.locator('.skins label', { hasText: name }).click();
+    await page.locator('.pick-skin label', { hasText: name }).click();
     await page.waitForTimeout(200);
-    await page.goto('/#/');
+    await page.goto('/mcqs/#/');
     await page.getByRole('button', { name: /continue|resume/i }).or(page.getByRole('link', { name: /continue|resume/i })).first().click();
   };
   await setSkin('NUST-like');
@@ -114,7 +121,7 @@ test('a test moves between skins with every answer', async ({ page }) => {
   await page.getByRole('radio').nth(1).click();
   await tool(page, 'Save').click();
   await page.waitForTimeout(300);
-  await setSkin('Notebook');
+  await setSkin('Same as the site');
   await expect(page.locator('.option.chosen')).toHaveCount(3);
   await page.locator('.end-bar .btn').click();
   await page.getByRole('button', { name: /submit anyway/i }).click();
@@ -226,7 +233,7 @@ test('shortcuts are ignored while a box or list has the focus', async ({ page })
   await expect(page.getByRole('radio').nth(1)).toBeChecked();
 });
 
-test('a skin this version does not know falls back to Notebook', async ({ page }) => {
+test('a skin this version does not know falls back to the site’s look', async ({ page }) => {
   await open(page, 'Notebook');
   await page.evaluate(() => localStorage.setItem('mashq.appearance', JSON.stringify({ theme: 'dark', size: 'm', skin: 'from-the-future' })));
   await page.reload();

@@ -1,6 +1,6 @@
 // The score as a picture for WhatsApp status and Instagram stories (1080 × 1920), drawn in the browser.
 // It gets only what is in ScoreCard: no questions, options or answers can end up on it.
-import { LOGO_BOX, LOGO_PATHS } from '../logo';
+import { LOGO_BOX, LOGO_PATHS } from '../logoPaths';
 
 export interface ScoreCard {
   title: string;
@@ -44,8 +44,15 @@ export function wrapText(text: string, fits: (s: string) => boolean, maxLines: n
 }
 
 export async function drawScoreCard(c: ScoreCard): Promise<Blob> {
-  const css = getComputedStyle(document.documentElement);
-  const token = (name: string) => css.getPropertyValue(name).trim();
+  // Always Mashq green, whatever the site's theme: the picture is seen by people who don't have Mashq yet.
+  const swatch = document.body.appendChild(Object.assign(document.createElement('i'), { hidden: true }));
+  swatch.dataset.look = 'mashq';
+  const css = getComputedStyle(swatch);
+  const tokens = Object.fromEntries(
+    ['--font-head', '--font-body', '--font-urdu', '--paper', '--ink', '--line', '--muted', '--accent', ...LOGO_PATHS.map(([name]) => name)].map(name => [name, css.getPropertyValue(name).trim()]),
+  );
+  swatch.remove();
+  const token = (name: string) => tokens[name];
   // The Urdu font comes along in both, for titles in Urdu.
   const head = (px: number) => `800 ${px}px ${token('--font-head')}, ${token('--font-urdu')}`;
   const body = (px: number, weight = 400) => `${weight} ${px}px ${token('--font-body')}, ${token('--font-urdu')}`;

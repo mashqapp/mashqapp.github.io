@@ -57,7 +57,10 @@ Chosen by the owner on 21 December 2026: a **thick tick in a rounded tile**, wit
 
 | File | For |
 |---|---|
-| `src/logo.tsx` | Header, coloured by the theme |
+| `src/logoPaths.ts` | The outlines, used by the three below |
+| `src/logo.tsx` | Header. Green in every theme: its colours are the `--logo` tokens |
+| `vite.config.ts` | Landing page |
+| `src/lib/scoreCard.ts` | Score picture |
 | `public/favicon.svg` | Browser tab, follows the device's light or dark |
 | `public/icon-192.png`, `icon-512.png` | Installed app |
 | `public/icon-maskable-512.png` | Android: the tick stays inside every icon shape |

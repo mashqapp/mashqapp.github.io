@@ -1,0 +1,47 @@
+/* Paper skin: a printed booklet and an answer sheet on a desk. Print has one look, so it is the same in dark mode:
+   every colour is set here, or the app's dark ones would show through. --paper-* are colours only this skin has. */
+.skin-paper {
+  color-scheme: light;
+  --paper: #dfe4e8; /* the desk */
+  --card: #ffffff; /* the sheets */
+  --line: #c3c9cf;
+  --edge: #666e76;
+  --ink: #16181c; /* print */
+  --on-ink: #ffffff;
+  --ink-soft: #e9ebf0;
+  --muted: #484e56;
+  --accent: #1c2c6b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3e7f4;
+  --tint: #f2f3f6;
+  --good: #0b6b2e;
+  --good-ink: #ffffff;
+  --good-soft: #e0f3e6;
+  --bad: #a81e16;
+  --bad-ink: #ffffff;
+  --bad-soft: #fbe5e3;
+  --warn: #6b4300;
+  --warn-soft: #fbeec4;
+  --focus: #1c2c6b;
+  --logo: #0f3d2f;
+  --logo-tick: #ffffff;
+  --logo-qaf: #16805a;
+  --scrim: rgb(20 24 30 / 50%);
+  --float: 0 8px 28px rgb(20 24 30 / 24%);
+
+  /* Site themes change these; print doesn't. The serif fonts are the device's own. */
+  --font-head: 'Times New Roman', Times, 'Noto Serif', serif;
+  --font-body: 'Times New Roman', Times, 'Noto Serif', serif;
+  --head-scale: 1;
+  --text-xs: 0.85rem;
+  --text-sm: 0.95rem;
+  --text-md: 1.1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.44rem;
+  --text-2xl: 1.9rem;
+  --radius: 2px;
+  --radius-s: 2px;
+
+  --paper-pen: #1c2c6b; /* blue-black ballpoint */
+  --paper-pencil: #6a7078; /* a bubble waiting for the second key press */
+}

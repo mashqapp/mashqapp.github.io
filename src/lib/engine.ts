@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { t } from '../strings';
 import { go, toast } from '../ui';
 import { db } from './db';
-import { grade, moveAnswers } from './grade';
+import { answered as felt, handedIn, loadFeel, play } from './feel';
+import { grade, gradeable, moveAnswers } from './grade';
 import { bookView, timeOnAnswer } from './stats';
 import type { Attempt, Quiz } from './types';
 
@@ -44,6 +45,7 @@ export function useTest(id: string): Test | 'loading' | 'missing' {
   const submitting = useRef(false);
 
   useEffect(() => {
+    loadFeel();
     (async () => {
       const a = await db.attempts.get(id);
       const q = a && (await db.quizzes.get(a.quiz_id));
@@ -107,6 +109,8 @@ export function useTest(id: string): Test | 'loading' | 'missing' {
     dirty.current = false;
     attRef.current = done;
     if (auto) toast(t.take.timeUp);
+    play('submit');
+    handedIn(done.id);
     go('result', done.id);
   };
 
@@ -145,10 +149,12 @@ export function useTest(id: string): Test | 'loading' | 'missing' {
     const a = attRef.current;
     if (!a || submitting.current) return;
     const cur = a.answers[qi]?.choice ?? null;
-    if (practice && cur !== null) return; // locked once answered in practice
+    if ((practice || a.paper) && cur !== null) return; // locked once answered in practice, and ink is final
     const choice = next(cur);
     if (choice === cur) return;
     update(x => ({ ...x, ...rest, answers: { ...x.answers, [qi]: { choice, at_sec: x.seconds, time_sec: timeOnAnswer(x, qi, x.seconds) } } }), true);
+    const q = quizRef.current?.questions[qi];
+    if (choice !== null && q) felt(practice && gradeable(q) ? choice === q.answer : null, practice);
   };
 
   return {
@@ -162,7 +168,7 @@ export function useTest(id: string): Test | 'loading' | 'missing' {
     low: remaining !== null && remaining <= 60,
     flags: new Set(att.flags ?? []),
     choiceOf,
-    locked: qi => practice && choiceOf(qi) !== null,
+    locked: qi => (practice || !!att.paper) && choiceOf(qi) !== null,
     choose: (qi, i) => put(qi, cur => (cur === i ? null : i), { current: undefined }),
     answer: (qi, i) => put(qi, () => i),
     toggleFlag: qi =>

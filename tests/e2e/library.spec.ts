@@ -5,7 +5,7 @@ async function noSidewaysOverflow(page: Page) {
 }
 
 test('a ready-made test opens, is saved once, and one part can be taken alone', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mcqs/');
   await page.getByRole('link', { name: 'Browse tests' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Ready-made tests' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Mashq Tests' })).toBeVisible();
@@ -32,6 +32,6 @@ test('a ready-made test opens, is saved once, and one part can be taken alone', 
   await page.goto('/#/library');
   await page.getByRole('button', { name: 'Open Number Systems & Complex Numbers' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Number Systems & Complex Numbers' })).toBeVisible();
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await expect(page.locator('.lib-item')).toHaveCount(2);
 });

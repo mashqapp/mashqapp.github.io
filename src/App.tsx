@@ -1,4 +1,5 @@
-import { useEffect } from 'preact/hooks';
+import type { FunctionComponent } from 'preact';
+import { useEffect, useState } from 'preact/hooks';
 import { useErrorBoundary } from 'preact/hooks';
 import { loadAppearance } from './lib/appearance';
 import { requestPersistentStorage } from './lib/db';
@@ -51,6 +52,17 @@ function ErrorScreen({ error, reset }: { error: unknown; reset: () => void }) {
   );
 }
 
+/** Rarely opened, so it loads when asked for. */
+function PrintPage({ id }: { id: string }) {
+  const [View, setView] = useState<FunctionComponent<{ id: string }> | null>(null);
+  const [failed, setFailed] = useState<unknown>(null);
+  useEffect(() => {
+    import('./pages/Print').then(m => setView(() => m.default), setFailed);
+  }, []);
+  if (failed) throw failed;
+  return View ? <View id={id} /> : <Header />;
+}
+
 export function App() {
   const [page, id] = useRoute();
   const [error, resetError] = useErrorBoundary(err => logError(err));
@@ -75,6 +87,7 @@ export function App() {
   else if (page === 'quiz' && id) view = <Start key={id} id={id} />;
   else if (page === 'take' && id) view = <Take key={id} id={id} />;
   else if (page === 'result' && id) view = <Result key={id} id={id} />;
+  else if (page === 'print' && id) view = <PrintPage key={id} id={id} />;
   else if (page === 'settings') view = <Settings />;
   else if (page === 'data') view = <Data />;
   else if (page === 's' && id) view = <Shared key={id} payload={id} />;

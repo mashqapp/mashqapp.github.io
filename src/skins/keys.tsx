@@ -38,9 +38,9 @@ export function useKeys(actions: KeyActions, on: boolean) {
   }, [on]);
 }
 
-export function KeysHelp({ open, scroll, onClose }: { open: boolean; scroll: boolean; onClose: () => void }) {
+export function KeysHelp({ open, scroll, option, onClose }: { open: boolean; scroll: boolean; option?: string; onClose: () => void }) {
   const rows = [
-    ['A–D, 1–4', t.keys.option],
+    ['A–D, 1–4', option ?? t.keys.option],
     ...(scroll ? [] : [['S', t.keys.save]]),
     ['N', t.keys.next],
     ['P', t.keys.prev],

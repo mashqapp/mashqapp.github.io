@@ -188,7 +188,9 @@ The original plan froze features on 24 December. Seven build steps and the end o
 
 **Tests:** the same test can be started in one skin and finished in another without losing an answer; jump buttons with a skipped question in the middle; keyboard-only run.
 
-### Step 6: Paper (OMR) skin, Minimal skin, feel
+### Step 6: Paper (OMR) skin, Minimal, feel ✅ Built 26 December
+
+*As built:* Minimal and Notebook became **site themes** for every page (owner, 26 December), with Mashq green as the default; NUST-like and Paper are looks of the test page only. The landing page is `/` and the app `/mcqs/`. Not tried on a real phone (Step 11).
 
 **Paper brief.** Practise as if on the printed paper with a pen. The point is commitment: no second chances.
 - A filled bubble can't be changed or cleared, and each question takes only one.

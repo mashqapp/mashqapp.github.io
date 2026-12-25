@@ -15,8 +15,10 @@ import {
   REVIEW_SIZE,
   subjectsIn,
 } from '../lib/mistakes';
+import { loadAppearance } from '../lib/appearance';
 import { weakTopicsPrompt } from '../lib/prompts';
 import type { Attempt, Quiz } from '../lib/types';
+import { PaperRule, ruleSeen } from '../skins/paper/Rule';
 import { t } from '../strings';
 import { copyWithToast, Dialog, go, Header, Rich } from '../ui';
 
@@ -45,20 +47,24 @@ const today = () => new Date().toLocaleDateString([], { day: 'numeric', month: '
 /** Start a retest once, however often the button is tapped. */
 function useStart() {
   const busy = useRef(false);
-  return async (picked: Mistake[], title: string, mode: Attempt['mode']) => {
+  const [waiting, setWaiting] = useState<(() => void) | null>(null); // Paper's rule is being explained
+  const start = async (picked: Mistake[], title: string, mode: Attempt['mode'], told = false) => {
     if (busy.current || !picked.length) return;
     busy.current = true;
     try {
-      go('take', await startRetest(picked, title, mode));
+      const paper = mode === 'test' && (await loadAppearance()).skin === 'paper'; // Paper has no Practice
+      if (paper && !told && !(await ruleSeen())) return setWaiting(() => () => start(picked, title, mode, true));
+      go('take', await startRetest(picked, title, mode, paper));
     } finally {
       busy.current = false;
     }
   };
+  return { start, rule: <PaperRule open={!!waiting} onStart={() => waiting?.()} onClose={() => setWaiting(null)} /> };
 }
 
 /** Shown on Home and on the mistakes page, only when there is something to do. */
 export function DueCard({ data, onDiscard }: { data: MistakeData; onDiscard?: () => void }) {
-  const start = useStart();
+  const { start, rule } = useStart();
   const { active, bank, prefs } = data;
   if (active) {
     return (
@@ -88,6 +94,7 @@ export function DueCard({ data, onDiscard }: { data: MistakeData; onDiscard?: ()
       <button class="btn primary" onClick={() => start(picked, t.mistakes.reviewName(today()), prefs.mode)}>
         {t.mistakes.review(picked.length, due.length)}
       </button>
+      {rule}
     </section>
   );
 }
@@ -98,7 +105,7 @@ export function Mistakes() {
   const [count, setCount] = useState(REVIEW_SIZE);
   const [showAll, setShowAll] = useState(false);
   const [discarding, setDiscarding] = useState(false);
-  const start = useStart();
+  const { start, rule } = useStart();
 
   const load = async () => setData(await loadMistakes(await db.quizzes.toArray(), await db.attempts.toArray()));
   useEffect(() => {
@@ -234,6 +241,7 @@ export function Mistakes() {
         </label>
         <p class="muted small">{t.mistakes.note}</p>
       </main>
+      {rule}
       <Dialog
         open={discarding}
         title={t.mistakes.discardTitle}

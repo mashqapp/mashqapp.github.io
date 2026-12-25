@@ -1,6 +1,7 @@
-/* Default skin: the notebook. Handwriting is small for its size, so text is a step larger than in the app. */
-.skin-default {
-  --font-head: Caveat, 'Alegreya Sans', cursive;
+/* The test page when the site theme is Notebook: handwriting everywhere, after the owner's original quiz page.
+   In other themes this look uses only the shared styles. Handwriting is small for its size, so text is a step larger. */
+[data-look='notebook'] .skin-default {
+  --head-scale: 1;
   --font-body: 'Patrick Hand', Andika, 'Segoe UI', sans-serif;
   --text-xs: 0.95rem;
   --text-sm: 1.05rem;
@@ -11,53 +12,53 @@
   /* The handwriting has one weight; a faked bold smudges it. */
   font-synthesis: none;
 }
-.skin-default .topbar-extra,
-.skin-default .dialog {
+[data-look='notebook'] .skin-default .topbar-extra,
+[data-look='notebook'] .skin-default .dialog {
   font-weight: 400;
 }
-.skin-default :is(.btn, .timer, .letter, .q-num) {
+[data-look='notebook'] .skin-default :is(.btn, .timer, .letter, .q-num) {
   font-weight: 400;
 }
-.skin-default .timer {
+[data-look='notebook'] .skin-default .timer {
   border: 1px solid var(--accent);
 }
-.skin-default .timer.low {
+[data-look='notebook'] .skin-default .timer.low {
   border-color: var(--bad);
 }
-.skin-default .take-head h1 {
+[data-look='notebook'] .skin-default .take-head h1 {
   font-size: clamp(2.2rem, 9vw, 3.5rem);
   font-weight: 700;
   line-height: 1;
   margin-left: calc(-1 * var(--s-2));
 }
 /* highlighter under the title, line by line when it wraps */
-.skin-default .take-head h1 > span {
+[data-look='notebook'] .skin-default .take-head h1 > span {
   padding: 0 var(--s-2);
   background: linear-gradient(transparent 58%, var(--ink-soft) 58%, var(--ink-soft) 92%, transparent 92%);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-.skin-default .take-head {
+[data-look='notebook'] .skin-default .take-head {
   padding-bottom: var(--s-4);
   border-bottom: 2px dashed var(--accent);
 }
-.skin-default .questions {
+[data-look='notebook'] .skin-default .questions {
   gap: 0;
 }
-.skin-default .section-title {
+[data-look='notebook'] .skin-default .section-title {
   margin: var(--s-5) 0 0;
   color: var(--ink);
   font-weight: 400;
   letter-spacing: 0.12em;
 }
-.skin-default .section-title span {
+[data-look='notebook'] .skin-default .section-title span {
   display: inline-block;
   padding: var(--s-05) var(--s-3);
   border-radius: var(--radius-s);
   background: var(--ink-soft);
 }
 /* a page, not cards: a dashed rule between questions */
-.skin-default .question {
+[data-look='notebook'] .skin-default .question {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   column-gap: var(--s-3);
@@ -68,10 +69,10 @@
   border-bottom: 2px dashed var(--line);
   border-radius: 0;
 }
-.skin-default .q-top {
+[data-look='notebook'] .skin-default .q-top {
   display: contents;
 }
-.skin-default .q-num {
+[data-look='notebook'] .skin-default .q-num {
   grid-area: 1 / 1;
   min-width: 34px;
   height: 34px;
@@ -81,89 +82,89 @@
   color: var(--accent);
   font-size: var(--text-sm);
 }
-.skin-default .question.done .q-num {
+[data-look='notebook'] .skin-default .question.done .q-num {
   background: var(--accent);
   color: var(--accent-ink);
 }
-.skin-default .flag {
+[data-look='notebook'] .skin-default .flag {
   grid-area: 1 / 3;
   min-height: 34px;
   background-color: var(--paper);
 }
-.skin-default .flag.on {
+[data-look='notebook'] .skin-default .flag.on {
   background-color: var(--warn-soft);
 }
-.skin-default .q-text {
+[data-look='notebook'] .skin-default .q-text {
   grid-column: 1 / -1;
   padding-top: var(--s-05);
 }
-.skin-default .q-text b,
-.skin-default .q-text strong {
+[data-look='notebook'] .skin-default .q-text b,
+[data-look='notebook'] .skin-default .q-text strong {
   font-weight: 400;
   background: linear-gradient(transparent 58%, var(--ink-soft) 58%);
 }
-.skin-default .question > :is(.options, .feedback, .q-img, p) {
+[data-look='notebook'] .skin-default .question > :is(.options, .feedback, .q-img, p) {
   grid-column: 1 / -1;
 }
-.skin-default .option {
+[data-look='notebook'] .skin-default .option {
   border-width: 1.5px;
   border-radius: var(--radius);
   background: var(--card);
 }
-.skin-default button.option:hover {
+[data-look='notebook'] .skin-default button.option:hover:not(.right):not(.wrong) {
   border-color: var(--accent);
   background: var(--tint);
 }
-.skin-default .option .letter {
+[data-look='notebook'] .skin-default .option .letter {
   border: 1.5px solid var(--accent);
   background: none;
   color: var(--accent);
 }
 /* The original page's purple. It can't be taken for a right answer, which is green with a tick. */
-.skin-default .option.chosen {
+[data-look='notebook'] .skin-default .option.chosen {
   border-color: var(--accent);
   background: var(--ink-soft);
 }
-.skin-default .option.chosen .letter {
+[data-look='notebook'] .skin-default .option.chosen .letter {
   background: var(--accent);
   color: var(--accent-ink);
 }
-.skin-default .option.right {
+[data-look='notebook'] .skin-default .option.right {
   border-color: var(--good);
   background: var(--good-soft);
 }
-.skin-default .option.right .letter {
+[data-look='notebook'] .skin-default .option.right .letter {
   border-color: var(--good);
   background: var(--good);
   color: var(--good-ink);
 }
-.skin-default .option.wrong {
+[data-look='notebook'] .skin-default .option.wrong {
   border-color: var(--bad);
   background: var(--bad-soft);
 }
-.skin-default .option.wrong .letter {
+[data-look='notebook'] .skin-default .option.wrong .letter {
   border-color: var(--bad);
   background: var(--bad);
   color: var(--bad-ink);
 }
-.skin-default .katex {
+[data-look='notebook'] .skin-default .katex {
   font-size: 1em;
 }
 /* Nastaliq is large already */
-.skin-default .ur {
+[data-look='notebook'] .skin-default .ur {
   font-size: 1.05rem;
 }
 @media (max-width: 639px) {
-  .skin-default .stuck :is(.btn, .timer) {
+  [data-look='notebook'] .skin-default .stuck :is(.btn, .timer) {
     font-size: var(--text-sm);
   }
 }
 @media (min-width: 640px) {
   /* number, question and mark on one line once there is room */
-  .skin-default .q-text {
+  [data-look='notebook'] .skin-default .q-text {
     grid-area: 1 / 2;
   }
-  .skin-default .question > :is(.options, .feedback, p) {
+  [data-look='notebook'] .skin-default .question > :is(.options, .feedback, p) {
     margin-left: calc(34px + var(--s-3));
   }
 }

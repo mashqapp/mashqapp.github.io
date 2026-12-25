@@ -19,7 +19,7 @@ const block = (n: number, topic = 'Question') =>
   Array.from({ length: n }, (_, k) => `Q${k + 1}. ${topic} number ${k + 1}?\nA) first ${k + 1}\nB) second\nC) third\nD) fourth\nAnswer: A`).join('\n\n');
 
 async function save(page: Page, text: string, title: string) {
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await page.getByLabel('Paste questions').fill(text);
   await page.getByRole('button', { name: 'Read questions' }).click();
   await page.locator('.title-input').fill(title);
@@ -106,7 +106,7 @@ test('export → reset → import gives back exactly the same data, theme includ
   // The imported theme wins over the local mirror after a reload.
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await expect(page.locator('.lib-item')).toHaveCount(1);
 });
 
@@ -120,7 +120,7 @@ test('merging the same file twice makes no duplicates; Replace keeps a copy that
     await page.getByRole('button', { name: 'Bring in' }).click();
     await expect(page.locator('.data-done')).toBeVisible();
   }
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await expect(page.locator('.lib-item')).toHaveCount(2);
 
   // Replace the quizzes: Beta goes, and an automatic copy appears.
@@ -133,7 +133,7 @@ test('merging the same file twice makes no duplicates; Replace keeps a copy that
   await noSidewaysOverflow(page);
   await page.getByRole('button', { name: 'Put back' }).click();
   await page.getByRole('button', { name: 'Bring in' }).click();
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await expect(page.locator('.lib-item')).toHaveCount(2);
 });
 
@@ -228,7 +228,7 @@ test('backup reminder after 10 finished tests; share nudge once after the 3rd', 
   await resetAll(page);
   await importText(page, JSON.stringify(file));
   await page.getByRole('button', { name: 'Bring in' }).click();
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await expect(page.getByText('Time for a backup')).toBeVisible();
   await noSidewaysOverflow(page);
   await page.getByRole('button', { name: 'Not now' }).click();

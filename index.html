@@ -1,37 +1,92 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f6faf8" />
+    <script>
+      // The app lived here until 26 December 2026. Links from then (/#/s/…, /#/quiz/…) must work forever, so send
+      // them on before anything is drawn. The part after # is passed exactly as it came: shared tests are in it.
+      function forward() {
+        if (!/^#\/?[^/]/.test(location.hash)) return;
+        document.documentElement.hidden = true;
+        location.replace('/mcqs/' + location.search + location.hash);
+      }
+      forward();
+      addEventListener('hashchange', forward);
+    </script>
+    <!-- shared head -->
+    <title>Mashq: turn any AI's questions into a real test</title>
     <meta name="description" content="Turn any AI's questions into a real test. Timed MCQs, instant scores, saved progress. Free, on any screen. Roz ki mashq, pakki tayyari." />
-    <!-- The picture and text shown when someone shares the link. The image address must be complete. -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Mashq" />
+    <link rel="canonical" href="https://mashqapp.github.io/" />
     <meta property="og:url" content="https://mashqapp.github.io/" />
     <meta property="og:title" content="Mashq: turn any AI's questions into a real test" />
     <meta property="og:description" content="Timed MCQs, instant scores, saved progress. Free, on any screen. Roz ki mashq, pakki tayyari." />
-    <meta property="og:image" content="https://mashqapp.github.io/link-preview.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Mashq logo with the line Roz ki mashq, pakki tayyari" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <script>
-      // Apply saved theme and text size before the first paint (see src/lib/appearance.ts).
-      try {
-        var a = JSON.parse(localStorage.getItem('mashq.appearance') || '{}');
-        if (a.theme === 'light' || a.theme === 'dark') document.documentElement.dataset.theme = a.theme;
-        if (a.size && a.size !== 'm') document.documentElement.dataset.size = a.size;
-      } catch (e) {}
-    </script>
-    <title>Mashq: turn any AI's questions into a real test</title>
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- The words are in src/strings/en.ts (landing); vite.config.ts puts them here, so they show without any script. -->
+    <header class="topbar">
+      <div class="topbar-in">
+        <a href="/" class="brand" aria-label="{{common.homeAria}}" aria-current="page">{{logo}}</a>
+        <nav class="topbar-extra">
+          <a href="/mcqs/#/settings" class="btn ghost icon" aria-label="{{common.settings}}" title="{{common.settings}}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main class="page landing">
+      <section class="card resume" id="resume" hidden>
+        <div>
+          <h2>{{landing.resumeTitle}}</h2>
+          <p class="muted" id="resume-name" dir="auto"></p>
+        </div>
+        <a class="btn primary big" id="resume-go" href="/mcqs/">{{landing.resume}}</a>
+      </section>
+
+      <section class="opening">
+        <div>
+          <h1>{{landing.title}}</h1>
+          <p class="lead">{{landing.lead}}</p>
+          <a class="btn primary big" id="start" href="/mcqs/">{{landing.start}}</a>
+          <p class="tagline" lang="ur-Latn">{{tagline}}</p>
+        </div>
+        <!-- What a marked question looks like, in the visitor's own theme. A picture, not a control. -->
+        <div class="card specimen" role="img" aria-label="{{landing.sampleAria}}">
+          <p class="q-text">{{landing.sampleQ}}</p>
+          <div class="options static">
+            <div class="option"><span class="letter">A</span><span class="opt-text">{{landing.sampleA}}</span></div>
+            <div class="option right"><span class="letter">B</span><span class="opt-text">{{landing.sampleB}}</span><svg class="verdict" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4.5 5L19 6.5" /></svg></div>
+            <div class="option wrong"><span class="letter">C</span><span class="opt-text">{{landing.sampleC}}</span><svg class="verdict" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11" /></svg></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><a href="/mcqs/">{{landing.mcqs}}</a></h2>
+        <p class="muted">{{landing.mcqsHelp}}</p>
+        <ul class="ways">
+          <li><a href="/mcqs/">{{landing.paste}}</a><span>{{landing.pasteHelp}}</span></li>
+          <li><a href="/mcqs/#/library">{{landing.ready}}</a><span>{{landing.readyHelp}}</span></li>
+          <li><a href="/mcqs/#/ask">{{landing.ask}}</a><span>{{landing.askHelp}}</span></li>
+          <li><a href="/mcqs/#/mistakes">{{landing.mistakes}}</a><span>{{landing.mistakesHelp}}</span></li>
+        </ul>
+      </section>
+
+      <section class="card calculators">
+        <div>
+          <h2>{{landing.calculators}}</h2>
+          <p class="muted">{{landing.calculatorsHelp}}</p>
+        </div>
+        <a class="btn" href="/mcqs/#/aggregate">{{landing.calculatorsGo}}</a>
+      </section>
+
+      <section class="why">
+        <h2>{{landing.why}}</h2>
+        <dl>
+          <div><dt>{{landing.free}}</dt><dd>{{landing.freeHelp}}</dd></div>
+          <div><dt>{{landing.noSignUp}}</dt><dd>{{landing.noSignUpHelp}}</dd></div>
+          <div><dt>{{landing.yours}}</dt><dd>{{landing.yoursHelp}}</dd></div>
+        </dl>
+      </section>
+    </main>
+    <script type="module" src="/src/landing.ts"></script>
   </body>
 </html>

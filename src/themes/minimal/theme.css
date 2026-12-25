@@ -1,0 +1,10 @@
+/* Minimal, on every page: a line between parts instead of a box around them. Colours and sizes are in tokens.css. */
+:root[data-look='minimal'] .card:not(.nudge) {
+  padding-inline: 0;
+  border-width: 1px 0 0;
+  border-radius: 0;
+}
+:root[data-look='minimal'] .page > .card:first-child {
+  padding-top: 0;
+  border-top: 0;
+}

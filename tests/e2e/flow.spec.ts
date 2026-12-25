@@ -14,7 +14,7 @@ async function expectNoSidewaysOverflow(page: Page) {
 }
 
 test('sample → import → test → reload → submit → results', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mcqs/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expectNoSidewaysOverflow(page);
 
@@ -58,12 +58,12 @@ test('sample → import → test → reload → submit → results', async ({ pa
   await expectNoSidewaysOverflow(page);
 
   // The quiz is in the library afterwards.
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await expect(page.locator('.lib-item')).toHaveCount(1);
 });
 
 test('nothing readable is blocked with a fix-it button', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mcqs/');
   await page.getByLabel(/paste questions/i).fill('hello, this is not a quiz');
   await page.getByRole('button', { name: /read questions/i }).click();
   await expect(page.locator('.issue.block')).toHaveCount(1);
@@ -71,7 +71,7 @@ test('nothing readable is blocked with a fix-it button', async ({ page }) => {
 });
 
 test('practice mode reveals the answer straight away', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mcqs/');
   await page.getByRole('button', { name: /try a sample/i }).click();
   await page.getByRole('button', { name: /^continue$/i }).click();
   await page.locator('.choice label', { hasText: 'Practice' }).click();
@@ -83,7 +83,7 @@ test('practice mode reveals the answer straight away', async ({ page }) => {
 });
 
 test('Urdu questions read right-to-left in Nastaliq', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/mcqs/');
   await page.getByRole('button', { name: /try a sample/i }).click();
   await page.getByRole('button', { name: /^continue$/i }).click();
   await page.getByRole('button', { name: /^start$/i }).click();

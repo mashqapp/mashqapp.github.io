@@ -106,10 +106,10 @@ async function followQuestions(old: Quiz, next: Quiz) {
 }
 
 /** Save a retest and open its attempt, together. Returns the attempt's id. */
-export async function startRetest(picked: Mistake[], title: string, mode: Attempt['mode']): Promise<string> {
+export async function startRetest(picked: Mistake[], title: string, mode: Attempt['mode'], paper = false): Promise<string> {
   const now = new Date().toISOString();
   const quiz = buildRetest(picked, newId(), title, now);
-  const attempt = retestAttempt(quiz, newId(), mode, DEFAULT_MARKING, now);
+  const attempt = retestAttempt(quiz, newId(), mode, DEFAULT_MARKING, now, paper);
   await db.transaction('rw', db.quizzes, db.attempts, async () => {
     await db.quizzes.add(quiz);
     await db.attempts.add(attempt);

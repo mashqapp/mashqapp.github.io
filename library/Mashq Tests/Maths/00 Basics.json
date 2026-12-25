@@ -1,0 +1,1287 @@
+{
+ "title": "Maths Basics",
+ "subtitle": "Complete chapter practice: 103 MCQs",
+ "subject": "Maths",
+ "topics": [
+  "Divisibility",
+  "Prime Numbers",
+  "Multiplication Tables",
+  "Squares and Cubes",
+  "HCF and LCM"
+ ],
+ "level": "entry",
+ "source": "ai",
+ "sections": [
+  {
+   "name": "Divisibility",
+   "questions": [
+    {
+     "n": 1,
+     "q": "Which of these numbers is divisible by 2?",
+     "options": {
+      "A": "$359$",
+      "B": "$351$",
+      "C": "$357$",
+      "D": "$356$"
+     },
+     "answer": "D",
+     "explanation": "It ends in 6, which is even."
+    },
+    {
+     "n": 2,
+     "q": "Which of these numbers is divisible by 5?",
+     "options": {
+      "A": "$571$",
+      "B": "$751$",
+      "C": "$517$",
+      "D": "$715$"
+     },
+     "answer": "D",
+     "explanation": "It ends in 5."
+    },
+    {
+     "n": 3,
+     "q": "Which of these numbers is divisible by 10?",
+     "options": {
+      "A": "$604$",
+      "B": "$640$",
+      "C": "$645$",
+      "D": "$406$"
+     },
+     "answer": "B",
+     "explanation": "It ends in 0."
+    },
+    {
+     "n": 4,
+     "q": "Which of these numbers is divisible by 3?",
+     "options": {
+      "A": "$586$",
+      "B": "$581$",
+      "C": "$584$",
+      "D": "$582$"
+     },
+     "answer": "D",
+     "explanation": "$5 + 8 + 2 = 15$, and 15 is divisible by 3."
+    },
+    {
+     "n": 5,
+     "q": "Which of these numbers is divisible by 9?",
+     "options": {
+      "A": "$746$",
+      "B": "$754$",
+      "C": "$768$",
+      "D": "$756$"
+     },
+     "answer": "D",
+     "explanation": "$7 + 5 + 6 = 18$, and 18 is divisible by 9."
+    },
+    {
+     "n": 6,
+     "q": "Which of these numbers is divisible by 4?",
+     "options": {
+      "A": "$718$",
+      "B": "$734$",
+      "C": "$732$",
+      "D": "$742$"
+     },
+     "answer": "C",
+     "explanation": "The last 2 digits are 32, and $32 \\div 4 = 8$."
+    },
+    {
+     "n": 7,
+     "q": "Which of these numbers is divisible by 8?",
+     "options": {
+      "A": "$2104$",
+      "B": "$2114$",
+      "C": "$2130$",
+      "D": "$2108$"
+     },
+     "answer": "A",
+     "explanation": "The last 3 digits are 104, and $104 \\div 8 = 13$."
+    },
+    {
+     "n": 8,
+     "q": "Which of these numbers is divisible by 6?",
+     "options": {
+      "A": "$475$",
+      "B": "$474$",
+      "C": "$472$",
+      "D": "$483$"
+     },
+     "answer": "B",
+     "explanation": "It is even, and $4 + 7 + 4 = 15$ is divisible by 3. So both 2 and 3 work."
+    },
+    {
+     "n": 9,
+     "q": "Which of these numbers is divisible by 12?",
+     "options": {
+      "A": "$348$",
+      "B": "$356$",
+      "C": "$342$",
+      "D": "$346$"
+     },
+     "answer": "A",
+     "explanation": "$3 + 4 + 8 = 15$, so 3 works. It ends in 48, so 4 works."
+    },
+    {
+     "n": 10,
+     "q": "Which of these numbers is divisible by 11?",
+     "options": {
+      "A": "$517$",
+      "B": "$571$",
+      "C": "$514$",
+      "D": "$527$"
+     },
+     "answer": "A",
+     "explanation": "$5 - 1 + 7 = 11$."
+    },
+    {
+     "n": 11,
+     "q": "Which of these numbers is divisible by 7?",
+     "options": {
+      "A": "$262$",
+      "B": "$259$",
+      "C": "$257$",
+      "D": "$265$"
+     },
+     "answer": "B",
+     "explanation": "Cut off 9: $25 - 9 \\times 2 = 7$."
+    },
+    {
+     "n": 12,
+     "q": "Which of these numbers is divisible by 13?",
+     "options": {
+      "A": "$271$",
+      "B": "$283$",
+      "C": "$273$",
+      "D": "$277$"
+     },
+     "answer": "C",
+     "explanation": "Cut off 3: $27 + 3 \\times 4 = 39$, and $39 = 13 \\times 3$."
+    },
+    {
+     "n": 13,
+     "q": "Which of these numbers is divisible by 17?",
+     "options": {
+      "A": "$491$",
+      "B": "$493$",
+      "C": "$487$",
+      "D": "$497$"
+     },
+     "answer": "B",
+     "explanation": "Cut off 3: $49 - 3 \\times 5 = 34$, and $34 = 17 \\times 2$."
+    },
+    {
+     "n": 14,
+     "q": "Which of these numbers is divisible by 19?",
+     "options": {
+      "A": "$441$",
+      "B": "$431$",
+      "C": "$437$",
+      "D": "$433$"
+     },
+     "answer": "C",
+     "explanation": "Cut off 7: $43 + 7 \\times 2 = 57$, and $57 = 19 \\times 3$."
+    },
+    {
+     "n": 15,
+     "q": "The number $45x2$ is divisible by 9. The digit $x$ is:",
+     "options": {
+      "A": "$5$",
+      "B": "$2$",
+      "C": "$7$",
+      "D": "$8$"
+     },
+     "answer": "C",
+     "explanation": "$4 + 5 + 2 = 11$. You need 18, so $x = 7$."
+    }
+   ]
+  },
+  {
+   "name": "Prime Numbers",
+   "questions": [
+    {
+     "n": 16,
+     "q": "Which of these numbers is prime?",
+     "options": {
+      "A": "$29$",
+      "B": "$33$",
+      "C": "$27$",
+      "D": "$21$"
+     },
+     "answer": "A",
+     "explanation": "Only 1 and 29 divide it. The others are divisible by 3."
+    },
+    {
+     "n": 17,
+     "q": "Which of these two-digit numbers is prime?",
+     "options": {
+      "A": "$51$",
+      "B": "$57$",
+      "C": "$87$",
+      "D": "$71$"
+     },
+     "answer": "D",
+     "explanation": "$51 = 3 \\times 17$, $57 = 3 \\times 19$, $87 = 3 \\times 29$."
+    },
+    {
+     "n": 18,
+     "q": "Which of these numbers is not prime?",
+     "options": {
+      "A": "$97$",
+      "B": "$91$",
+      "C": "$83$",
+      "D": "$89$"
+     },
+     "answer": "B",
+     "explanation": "$91 = 7 \\times 13$."
+    },
+    {
+     "n": 19,
+     "q": "The only even prime number is:",
+     "options": {
+      "A": "$2$",
+      "B": "$0$",
+      "C": "$6$",
+      "D": "$4$"
+     },
+     "answer": "A",
+     "explanation": "Every other even number can be divided by 2."
+    },
+    {
+     "n": 20,
+     "q": "Which of these numbers is not prime, although it is odd?",
+     "options": {
+      "A": "$7$",
+      "B": "$1$",
+      "C": "$5$",
+      "D": "$3$"
+     },
+     "answer": "B",
+     "explanation": "1 has only one factor, so it is not prime."
+    },
+    {
+     "n": 21,
+     "q": "How many prime numbers are there between 20 and 40?",
+     "options": {
+      "A": "$4$",
+      "B": "$5$",
+      "C": "$3$",
+      "D": "$6$"
+     },
+     "answer": "A",
+     "explanation": "23, 29, 31 and 37."
+    },
+    {
+     "n": 22,
+     "q": "How many prime numbers are less than 30?",
+     "options": {
+      "A": "$11$",
+      "B": "$9$",
+      "C": "$10$",
+      "D": "$8$"
+     },
+     "answer": "C",
+     "explanation": "2, 3, 5, 7, 11, 13, 17, 19, 23 and 29."
+    },
+    {
+     "n": 23,
+     "q": "The next prime number after 113 is:",
+     "options": {
+      "A": "$115$",
+      "B": "$127$",
+      "C": "$119$",
+      "D": "$117$"
+     },
+     "answer": "B",
+     "explanation": "$115 = 5 \\times 23$, $117 = 9 \\times 13$, $119 = 7 \\times 17$."
+    },
+    {
+     "n": 24,
+     "q": "Which of these three-digit numbers is prime?",
+     "options": {
+      "A": "$133$",
+      "B": "$119$",
+      "C": "$143$",
+      "D": "$139$"
+     },
+     "answer": "D",
+     "explanation": "$119 = 7 \\times 17$, $133 = 7 \\times 19$, $143 = 11 \\times 13$."
+    },
+    {
+     "n": 25,
+     "q": "Which of these three-digit numbers is not prime?",
+     "options": {
+      "A": "$131$",
+      "B": "$137$",
+      "C": "$147$",
+      "D": "$149$"
+     },
+     "answer": "C",
+     "explanation": "$1 + 4 + 7 = 12$, so 3 divides it."
+    },
+    {
+     "n": 26,
+     "q": "To check if 157 is prime, it is enough to divide it by:",
+     "options": {
+      "A": "2, 3 and 5",
+      "B": "3, 7, 9 and 11",
+      "C": "2, 3, 5 and 7",
+      "D": "2, 3, 5, 7 and 11"
+     },
+     "answer": "D",
+     "explanation": "157 is below 169, so 11 is the last prime you need."
+    }
+   ]
+  },
+  {
+   "name": "Tables",
+   "questions": [
+    {
+     "n": 27,
+     "q": "$7 \\times 8$ is equal to:",
+     "options": {
+      "A": "$48$",
+      "B": "$56$",
+      "C": "$54$",
+      "D": "$63$"
+     },
+     "answer": "B",
+     "explanation": "Table of 7."
+    },
+    {
+     "n": 28,
+     "q": "$12 \\times 9$ is equal to:",
+     "options": {
+      "A": "$118$",
+      "B": "$106$",
+      "C": "$108$",
+      "D": "$98$"
+     },
+     "answer": "C",
+     "explanation": "$10 \\times 9 = 90$ and $2 \\times 9 = 18$. Add them."
+    },
+    {
+     "n": 29,
+     "q": "$14 \\times 6$ is equal to:",
+     "options": {
+      "A": "$86$",
+      "B": "$74$",
+      "C": "$84$",
+      "D": "$96$"
+     },
+     "answer": "C",
+     "explanation": "$10 \\times 6 = 60$ and $4 \\times 6 = 24$. Add them."
+    },
+    {
+     "n": 30,
+     "q": "$16 \\times 7$ is equal to:",
+     "options": {
+      "A": "$112$",
+      "B": "$122$",
+      "C": "$102$",
+      "D": "$114$"
+     },
+     "answer": "A",
+     "explanation": "$10 \\times 7 = 70$ and $6 \\times 7 = 42$. Add them."
+    },
+    {
+     "n": 31,
+     "q": "$17 \\times 8$ is equal to:",
+     "options": {
+      "A": "$136$",
+      "B": "$126$",
+      "C": "$132$",
+      "D": "$146$"
+     },
+     "answer": "A",
+     "explanation": "$10 \\times 8 = 80$ and $7 \\times 8 = 56$. Add them."
+    },
+    {
+     "n": 32,
+     "q": "$19 \\times 6$ is equal to:",
+     "options": {
+      "A": "$116$",
+      "B": "$104$",
+      "C": "$124$",
+      "D": "$114$"
+     },
+     "answer": "D",
+     "explanation": "$10 \\times 6 = 60$ and $9 \\times 6 = 54$. Add them."
+    },
+    {
+     "n": 33,
+     "q": "$23 \\times 7$ is equal to:",
+     "options": {
+      "A": "$151$",
+      "B": "$161$",
+      "C": "$163$",
+      "D": "$171$"
+     },
+     "answer": "B",
+     "explanation": "$20 \\times 7 = 140$ and $3 \\times 7 = 21$. Add them."
+    },
+    {
+     "n": 34,
+     "q": "$27 \\times 4$ is equal to:",
+     "options": {
+      "A": "$98$",
+      "B": "$118$",
+      "C": "$106$",
+      "D": "$108$"
+     },
+     "answer": "D",
+     "explanation": "$20 \\times 4 = 80$ and $7 \\times 4 = 28$. Add them."
+    },
+    {
+     "n": 35,
+     "q": "$29 \\times 8$ is equal to:",
+     "options": {
+      "A": "$232$",
+      "B": "$222$",
+      "C": "$242$",
+      "D": "$234$"
+     },
+     "answer": "A",
+     "explanation": "$20 \\times 8 = 160$ and $9 \\times 8 = 72$. Add them."
+    },
+    {
+     "n": 36,
+     "q": "$34 \\times 6$ is equal to:",
+     "options": {
+      "A": "$214$",
+      "B": "$206$",
+      "C": "$194$",
+      "D": "$204$"
+     },
+     "answer": "D",
+     "explanation": "$30 \\times 6 = 180$ and $4 \\times 6 = 24$. Add them."
+    },
+    {
+     "n": 37,
+     "q": "$36 \\times 9$ is equal to:",
+     "options": {
+      "A": "$334$",
+      "B": "$314$",
+      "C": "$326$",
+      "D": "$324$"
+     },
+     "answer": "D",
+     "explanation": "$30 \\times 9 = 270$ and $6 \\times 9 = 54$. Add them."
+    },
+    {
+     "n": 38,
+     "q": "$38 \\times 7$ is equal to:",
+     "options": {
+      "A": "$264$",
+      "B": "$276$",
+      "C": "$266$",
+      "D": "$256$"
+     },
+     "answer": "C",
+     "explanation": "$30 \\times 7 = 210$ and $8 \\times 7 = 56$. Add them."
+    },
+    {
+     "n": 39,
+     "q": "$156 \\div 12$ is equal to:",
+     "options": {
+      "A": "$14$",
+      "B": "$13$",
+      "C": "$12$",
+      "D": "$16$"
+     },
+     "answer": "B",
+     "explanation": "$12 \\times 13 = 156$."
+    },
+    {
+     "n": 40,
+     "q": "$152 \\div 19$ is equal to:",
+     "options": {
+      "A": "$8$",
+      "B": "$9$",
+      "C": "$7$",
+      "D": "$6$"
+     },
+     "answer": "A",
+     "explanation": "$19 \\times 8 = 152$."
+    },
+    {
+     "n": 41,
+     "q": "Which of these is in the table of 17?",
+     "options": {
+      "A": "$117$",
+      "B": "$119$",
+      "C": "$127$",
+      "D": "$109$"
+     },
+     "answer": "B",
+     "explanation": "$17 \\times 7 = 119$."
+    },
+    {
+     "n": 42,
+     "q": "Which of these is not in the table of 13?",
+     "options": {
+      "A": "$78$",
+      "B": "$91$",
+      "C": "$81$",
+      "D": "$65$"
+     },
+     "answer": "C",
+     "explanation": "$13 \\times 6 = 78$ and $13 \\times 7 = 91$, so 81 is not there."
+    }
+   ]
+  },
+  {
+   "name": "Multiply Fast",
+   "questions": [
+    {
+     "n": 43,
+     "q": "$18 \\times 7$ is equal to:",
+     "options": {
+      "A": "$126$",
+      "B": "$136$",
+      "C": "$116$",
+      "D": "$128$"
+     },
+     "answer": "A",
+     "explanation": "$10 \\times 7 = 70$ and $8 \\times 7 = 56$. Add them."
+    },
+    {
+     "n": 44,
+     "q": "$24 \\times 9$ is equal to:",
+     "options": {
+      "A": "$234$",
+      "B": "$206$",
+      "C": "$226$",
+      "D": "$216$"
+     },
+     "answer": "D",
+     "explanation": "$24 \\times 10 = 240$, then $240 - 24 = 216$."
+    },
+    {
+     "n": 45,
+     "q": "$46 \\times 5$ is equal to:",
+     "options": {
+      "A": "$225$",
+      "B": "$220$",
+      "C": "$230$",
+      "D": "$240$"
+     },
+     "answer": "C",
+     "explanation": "$46 \\times 10 = 460$, and half of it is 230."
+    },
+    {
+     "n": 46,
+     "q": "$37 \\times 4$ is equal to:",
+     "options": {
+      "A": "$138$",
+      "B": "$144$",
+      "C": "$158$",
+      "D": "$148$"
+     },
+     "answer": "D",
+     "explanation": "Double 37 is 74. Double 74 is 148."
+    },
+    {
+     "n": 47,
+     "q": "$48 \\times 25$ is equal to:",
+     "options": {
+      "A": "$1250$",
+      "B": "$1200$",
+      "C": "$1150$",
+      "D": "$1000$"
+     },
+     "answer": "B",
+     "explanation": "$48 \\div 4 = 12$, then $12 \\times 100$."
+    },
+    {
+     "n": 48,
+     "q": "$63 \\times 11$ is equal to:",
+     "options": {
+      "A": "$793$",
+      "B": "$693$",
+      "C": "$663$",
+      "D": "$633$"
+     },
+     "answer": "B",
+     "explanation": "$6 + 3 = 9$. Put 9 between 6 and 3."
+    },
+    {
+     "n": 49,
+     "q": "$87 \\times 11$ is equal to:",
+     "options": {
+      "A": "$957$",
+      "B": "$947$",
+      "C": "$967$",
+      "D": "$857$"
+     },
+     "answer": "A",
+     "explanation": "$8 + 7 = 15$. Write 5 in the middle, and 8 becomes 9."
+    },
+    {
+     "n": 50,
+     "q": "$99 \\times 14$ is equal to:",
+     "options": {
+      "A": "$1414$",
+      "B": "$1376$",
+      "C": "$1386$",
+      "D": "$1396$"
+     },
+     "answer": "C",
+     "explanation": "$100 \\times 14 = 1400$, then $1400 - 14 = 1386$."
+    },
+    {
+     "n": 51,
+     "q": "$97 \\times 6$ is equal to:",
+     "options": {
+      "A": "$576$",
+      "B": "$594$",
+      "C": "$582$",
+      "D": "$588$"
+     },
+     "answer": "C",
+     "explanation": "$100 \\times 6 = 600$. Extra: $3 \\times 6 = 18$. $600 - 18 = 582$."
+    },
+    {
+     "n": 52,
+     "q": "Use the last digit: $34 \\times 57$ is equal to:",
+     "options": {
+      "A": "$1938$",
+      "B": "$1936$",
+      "C": "$1934$",
+      "D": "$1932$"
+     },
+     "answer": "A",
+     "explanation": "$4 \\times 7 = 28$, so the answer ends in 8."
+    },
+    {
+     "n": 53,
+     "q": "Use the last digit: $63 \\times 49$ is equal to:",
+     "options": {
+      "A": "$3083$",
+      "B": "$3087$",
+      "C": "$3081$",
+      "D": "$3089$"
+     },
+     "answer": "B",
+     "explanation": "$3 \\times 9 = 27$, so the answer ends in 7."
+    },
+    {
+     "n": 54,
+     "q": "Use the size: $58 \\times 31$ is equal to:",
+     "options": {
+      "A": "$2398$",
+      "B": "$17980$",
+      "C": "$1798$",
+      "D": "$1198$"
+     },
+     "answer": "C",
+     "explanation": "$60 \\times 30 = 1800$, and only 1798 is close to it."
+    },
+    {
+     "n": 55,
+     "q": "Use the size: $19 \\times 52$ is equal to:",
+     "options": {
+      "A": "$588$",
+      "B": "$988$",
+      "C": "$9880$",
+      "D": "$1388$"
+     },
+     "answer": "B",
+     "explanation": "$20 \\times 50 = 1000$, and only 988 is close to it."
+    },
+    {
+     "n": 56,
+     "q": "Use the digit total: $18 \\times 23$ is equal to:",
+     "options": {
+      "A": "$404$",
+      "B": "$424$",
+      "C": "$434$",
+      "D": "$414$"
+     },
+     "answer": "D",
+     "explanation": "You multiply by 18, so the digits must add up to 9, 18 ...: $4 + 1 + 4 = 9$."
+    }
+   ]
+  },
+  {
+   "name": "Squares & Cubes",
+   "questions": [
+    {
+     "n": 57,
+     "q": "$13^2$ is equal to:",
+     "options": {
+      "A": "$169$",
+      "B": "$196$",
+      "C": "$159$",
+      "D": "$139$"
+     },
+     "answer": "A",
+     "explanation": "$13 \\times 13 = 169$."
+    },
+    {
+     "n": 58,
+     "q": "$18^2$ is equal to:",
+     "options": {
+      "A": "$314$",
+      "B": "$328$",
+      "C": "$361$",
+      "D": "$324$"
+     },
+     "answer": "D",
+     "explanation": "$18 \\times 18 = 324$."
+    },
+    {
+     "n": 59,
+     "q": "$23^2$ is equal to:",
+     "options": {
+      "A": "$526$",
+      "B": "$529$",
+      "C": "$519$",
+      "D": "$539$"
+     },
+     "answer": "B",
+     "explanation": "$23 \\times 23 = 460 + 69$."
+    },
+    {
+     "n": 60,
+     "q": "$37^2$ is equal to:",
+     "options": {
+      "A": "$1296$",
+      "B": "$1379$",
+      "C": "$1349$",
+      "D": "$1369$"
+     },
+     "answer": "D",
+     "explanation": "$37 \\times 37 = 1110 + 259$."
+    },
+    {
+     "n": 61,
+     "q": "$65^2$ is equal to:",
+     "options": {
+      "A": "$4255$",
+      "B": "$4225$",
+      "C": "$3625$",
+      "D": "$4025$"
+     },
+     "answer": "B",
+     "explanation": "$6 \\times 7 = 42$, then write 25."
+    },
+    {
+     "n": 62,
+     "q": "$95^2$ is equal to:",
+     "options": {
+      "A": "$8125$",
+      "B": "$9125$",
+      "C": "$9025$",
+      "D": "$9075$"
+     },
+     "answer": "C",
+     "explanation": "$9 \\times 10 = 90$, then write 25."
+    },
+    {
+     "n": 63,
+     "q": "$41^2$ is equal to:",
+     "options": {
+      "A": "$1781$",
+      "B": "$1681$",
+      "C": "$1641$",
+      "D": "$1601$"
+     },
+     "answer": "B",
+     "explanation": "$41 \\times 41 = 1640 + 41$."
+    },
+    {
+     "n": 64,
+     "q": "$48^2$ is equal to:",
+     "options": {
+      "A": "$2304$",
+      "B": "$2314$",
+      "C": "$2204$",
+      "D": "$2364$"
+     },
+     "answer": "A",
+     "explanation": "$48 \\times 48 = 1920 + 384$."
+    },
+    {
+     "n": 65,
+     "q": "$44^2$ is equal to:",
+     "options": {
+      "A": "$1916$",
+      "B": "$1996$",
+      "C": "$1936$",
+      "D": "$1836$"
+     },
+     "answer": "C",
+     "explanation": "$44 \\times 44 = 1760 + 176$."
+    },
+    {
+     "n": 66,
+     "q": "$\\sqrt{784}$ is equal to:",
+     "options": {
+      "A": "$22$",
+      "B": "$26$",
+      "C": "$28$",
+      "D": "$32$"
+     },
+     "answer": "C",
+     "explanation": "$28^2 = 784$."
+    },
+    {
+     "n": 67,
+     "q": "$\\sqrt{1764}$ is equal to:",
+     "options": {
+      "A": "$44$",
+      "B": "$42$",
+      "C": "$38$",
+      "D": "$48$"
+     },
+     "answer": "B",
+     "explanation": "$42^2 = 1764$."
+    },
+    {
+     "n": 68,
+     "q": "Which of these cannot be the square of a whole number?",
+     "options": {
+      "A": "$1296$",
+      "B": "$1521$",
+      "C": "$1444$",
+      "D": "$1478$"
+     },
+     "answer": "D",
+     "explanation": "A square never ends in 2, 3, 7 or 8."
+    },
+    {
+     "n": 69,
+     "q": "$7^3$ is equal to:",
+     "options": {
+      "A": "$327$",
+      "B": "$353$",
+      "C": "$343$",
+      "D": "$349$"
+     },
+     "answer": "C",
+     "explanation": "$7 \\times 7 = 49$, then $49 \\times 7 = 343$."
+    },
+    {
+     "n": 70,
+     "q": "$12^3$ is equal to:",
+     "options": {
+      "A": "$1728$",
+      "B": "$1628$",
+      "C": "$1744$",
+      "D": "$1331$"
+     },
+     "answer": "A",
+     "explanation": "$12 \\times 12 = 144$, then $144 \\times 12$."
+    },
+    {
+     "n": 71,
+     "q": "Which number has 512 as its cube?",
+     "options": {
+      "A": "$7$",
+      "B": "$6$",
+      "C": "$9$",
+      "D": "$8$"
+     },
+     "answer": "D",
+     "explanation": "$8 \\times 8 = 64$, then $64 \\times 8 = 512$."
+    },
+    {
+     "n": 72,
+     "q": "$\\sqrt{3}$ is closest to:",
+     "options": {
+      "A": "$1.732$",
+      "B": "$1.414$",
+      "C": "$1.5$",
+      "D": "$2.236$"
+     },
+     "answer": "A",
+     "explanation": "1.414 is $\\sqrt{2}$, and 2.236 is $\\sqrt{5}$."
+    },
+    {
+     "n": 73,
+     "q": "The last digit of $7^{22}$ is:",
+     "options": {
+      "A": "$1$",
+      "B": "$3$",
+      "C": "$7$",
+      "D": "$9$"
+     },
+     "answer": "D",
+     "explanation": "Pattern 7, 9, 3, 1. $22 \\div 4$ leaves 2, so take the 2nd one."
+    },
+    {
+     "n": 74,
+     "q": "The last digit of $3^{15}$ is:",
+     "options": {
+      "A": "$1$",
+      "B": "$7$",
+      "C": "$9$",
+      "D": "$3$"
+     },
+     "answer": "B",
+     "explanation": "Pattern 3, 9, 7, 1. $15 \\div 4$ leaves 3, so take the 3rd one."
+    },
+    {
+     "n": 75,
+     "q": "The last digit of $2^{40}$ is:",
+     "options": {
+      "A": "$8$",
+      "B": "$2$",
+      "C": "$6$",
+      "D": "$4$"
+     },
+     "answer": "C",
+     "explanation": "Pattern 2, 4, 8, 6. $40 \\div 4$ leaves 0, so take the 4th one."
+    },
+    {
+     "n": 76,
+     "q": "The last digit of $8^{13}$ is:",
+     "options": {
+      "A": "$6$",
+      "B": "$8$",
+      "C": "$2$",
+      "D": "$4$"
+     },
+     "answer": "B",
+     "explanation": "Pattern 8, 4, 2, 6. $13 \\div 4$ leaves 1, so take the 1st one."
+    },
+    {
+     "n": 77,
+     "q": "The last digit of $36^{50}$ is:",
+     "options": {
+      "A": "$6$",
+      "B": "$0$",
+      "C": "$2$",
+      "D": "$4$"
+     },
+     "answer": "A",
+     "explanation": "A number that ends in 6 always gives 6."
+    }
+   ]
+  },
+  {
+   "name": "Factors, HCF & LCM",
+   "questions": [
+    {
+     "n": 78,
+     "q": "Which of these is a factor of 42?",
+     "options": {
+      "A": "$14$",
+      "B": "$9$",
+      "C": "$4$",
+      "D": "$12$"
+     },
+     "answer": "A",
+     "explanation": "$42 = 14 \\times 3$."
+    },
+    {
+     "n": 79,
+     "q": "Which of these is a prime factor of 30?",
+     "options": {
+      "A": "$6$",
+      "B": "$5$",
+      "C": "$15$",
+      "D": "$10$"
+     },
+     "answer": "B",
+     "explanation": "All four divide 30, but only 5 is prime."
+    },
+    {
+     "n": 80,
+     "q": "The prime factors of 28 are:",
+     "options": {
+      "A": "1, 2 and 7",
+      "B": "2 and 14",
+      "C": "2 and 7",
+      "D": "4 and 7"
+     },
+     "answer": "C",
+     "explanation": "$28 = 2 \\times 2 \\times 7$. The numbers 1, 4 and 14 are not prime."
+    },
+    {
+     "n": 81,
+     "q": "84 written as a product of primes is:",
+     "options": {
+      "A": "$2 \\times 3^2 \\times 7$",
+      "B": "$2^2 \\times 3^2 \\times 7$",
+      "C": "$2^3 \\times 3 \\times 7$",
+      "D": "$2^2 \\times 3 \\times 7$"
+     },
+     "answer": "D",
+     "explanation": "$84 \\div 2 = 42$, $42 \\div 2 = 21$, $21 \\div 3 = 7$."
+    },
+    {
+     "n": 82,
+     "q": "90 written as a product of primes is:",
+     "options": {
+      "A": "$2 \\times 3 \\times 5$",
+      "B": "$2 \\times 3^2 \\times 5$",
+      "C": "$2 \\times 3 \\times 5^2$",
+      "D": "$2^2 \\times 3 \\times 5$"
+     },
+     "answer": "B",
+     "explanation": "$90 \\div 2 = 45$, $45 \\div 3 = 15$, $15 \\div 3 = 5$."
+    },
+    {
+     "n": 83,
+     "q": "The common factors of 8 and 20 are:",
+     "options": {
+      "A": "1, 2 and 4",
+      "B": "1, 2, 4 and 5",
+      "C": "2 and 4 only",
+      "D": "1, 2, 4 and 8"
+     },
+     "answer": "A",
+     "explanation": "1 divides every number. 8 does not divide 20, and 5 does not divide 8."
+    },
+    {
+     "n": 84,
+     "q": "The HCF of 16 and 24 is:",
+     "options": {
+      "A": "$12$",
+      "B": "$8$",
+      "C": "$4$",
+      "D": "$48$"
+     },
+     "answer": "B",
+     "explanation": "8 is the biggest number that divides both."
+    },
+    {
+     "n": 85,
+     "q": "The HCF of 36 and 60 is:",
+     "options": {
+      "A": "$180$",
+      "B": "$12$",
+      "C": "$18$",
+      "D": "$6$"
+     },
+     "answer": "B",
+     "explanation": "$36 = 12 \\times 3$ and $60 = 12 \\times 5$."
+    },
+    {
+     "n": 86,
+     "q": "The HCF of 45 and 75 is:",
+     "options": {
+      "A": "$25$",
+      "B": "$225$",
+      "C": "$15$",
+      "D": "$5$"
+     },
+     "answer": "C",
+     "explanation": "$45 = 15 \\times 3$ and $75 = 15 \\times 5$."
+    },
+    {
+     "n": 87,
+     "q": "The LCM of 6 and 8 is:",
+     "options": {
+      "A": "$24$",
+      "B": "$14$",
+      "C": "$48$",
+      "D": "$2$"
+     },
+     "answer": "A",
+     "explanation": "Table of 8: 8, 16, 24. 6 divides 24."
+    },
+    {
+     "n": 88,
+     "q": "The LCM of 18 and 24 is:",
+     "options": {
+      "A": "$6$",
+      "B": "$144$",
+      "C": "$432$",
+      "D": "$72$"
+     },
+     "answer": "D",
+     "explanation": "Table of 24: 24, 48, 72. 18 divides 72."
+    },
+    {
+     "n": 89,
+     "q": "The LCM of 15 and 20 is:",
+     "options": {
+      "A": "$35$",
+      "B": "$300$",
+      "C": "$60$",
+      "D": "$5$"
+     },
+     "answer": "C",
+     "explanation": "Table of 20: 20, 40, 60. 15 divides 60."
+    },
+    {
+     "n": 90,
+     "q": "Two numbers have HCF 6 and LCM 90. If one number is 18, the other is:",
+     "options": {
+      "A": "$45$",
+      "B": "$15$",
+      "C": "$30$",
+      "D": "$36$"
+     },
+     "answer": "C",
+     "explanation": "$6 \\times 90 = 540$, then $540 \\div 18 = 30$."
+    },
+    {
+     "n": 91,
+     "q": "Two numbers multiply to 384, and their HCF is 8. Their LCM is:",
+     "options": {
+      "A": "$64$",
+      "B": "$24$",
+      "C": "$376$",
+      "D": "$48$"
+     },
+     "answer": "D",
+     "explanation": "HCF $\\times$ LCM = 384, so LCM $= 384 \\div 8$."
+    },
+    {
+     "n": 92,
+     "q": "The HCF of two numbers is 5 and their LCM is 60. The product of the two numbers is:",
+     "options": {
+      "A": "$12$",
+      "B": "$300$",
+      "C": "$600$",
+      "D": "$65$"
+     },
+     "answer": "B",
+     "explanation": "The product is HCF $\\times$ LCM $= 5 \\times 60$."
+    },
+    {
+     "n": 93,
+     "q": "Which pair of numbers is co-prime?",
+     "options": {
+      "A": "9 and 15",
+      "B": "10 and 16",
+      "C": "14 and 21",
+      "D": "9 and 16"
+     },
+     "answer": "D",
+     "explanation": "Only 1 divides both 9 and 16."
+    },
+    {
+     "n": 94,
+     "q": "The LCM of the co-prime numbers 7 and 9 is:",
+     "options": {
+      "A": "$63$",
+      "B": "$1$",
+      "C": "$16$",
+      "D": "$126$"
+     },
+     "answer": "A",
+     "explanation": "For co-prime numbers, just multiply them."
+    },
+    {
+     "n": 95,
+     "q": "The HCF of two co-prime numbers is always:",
+     "options": {
+      "A": "0",
+      "B": "2",
+      "C": "1",
+      "D": "their product"
+     },
+     "answer": "C",
+     "explanation": "Their only common factor is 1."
+    }
+   ]
+  },
+  {
+   "name": "Mixed Practice",
+   "questions": [
+    {
+     "n": 96,
+     "q": "The sum of the prime numbers between 40 and 50 is:",
+     "options": {
+      "A": "$84$",
+      "B": "$180$",
+      "C": "$131$",
+      "D": "$90$"
+     },
+     "answer": "C",
+     "explanation": "$41 + 43 + 47$. 49 is $7 \\times 7$."
+    },
+    {
+     "n": 97,
+     "q": "The largest 2-digit number divisible by 13 is:",
+     "options": {
+      "A": "$78$",
+      "B": "$98$",
+      "C": "$97$",
+      "D": "$91$"
+     },
+     "answer": "D",
+     "explanation": "$13 \\times 7 = 91$, and the next one is 104."
+    },
+    {
+     "n": 98,
+     "q": "A number divisible by both 4 and 9 must also be divisible by:",
+     "options": {
+      "A": "8",
+      "B": "27",
+      "C": "18",
+      "D": "24"
+     },
+     "answer": "C",
+     "explanation": "It is in the table of 36, and 18 divides 36."
+    },
+    {
+     "n": 99,
+     "q": "The smallest number divisible by both 12 and 15 is:",
+     "options": {
+      "A": "$45$",
+      "B": "$60$",
+      "C": "$180$",
+      "D": "$30$"
+     },
+     "answer": "B",
+     "explanation": "That is the LCM. Table of 15: 15, 30, 45, 60."
+    },
+    {
+     "n": 100,
+     "q": "The biggest number that divides both 48 and 72 is:",
+     "options": {
+      "A": "$12$",
+      "B": "$24$",
+      "C": "$144$",
+      "D": "$16$"
+     },
+     "answer": "B",
+     "explanation": "That is the HCF."
+    },
+    {
+     "n": 101,
+     "q": "$25^2 - 24^2$ is equal to:",
+     "options": {
+      "A": "$49$",
+      "B": "$51$",
+      "C": "$48$",
+      "D": "$1$"
+     },
+     "answer": "A",
+     "explanation": "$625 - 576 = 49$."
+    },
+    {
+     "n": 102,
+     "q": "The last digit of $13^{14}$ is:",
+     "options": {
+      "A": "$7$",
+      "B": "$3$",
+      "C": "$1$",
+      "D": "$9$"
+     },
+     "answer": "D",
+     "explanation": "13 ends in 3: pattern 3, 9, 7, 1. $14 \\div 4$ leaves 2, so take the 2nd one."
+    },
+    {
+     "n": 103,
+     "q": "Which of these is both a square and a cube?",
+     "options": {
+      "A": "$64$",
+      "B": "$16$",
+      "C": "$27$",
+      "D": "$100$"
+     },
+     "answer": "A",
+     "explanation": "$8^2 = 64$ and $4^3 = 64$."
+    }
+   ]
+  }
+ ]
+}

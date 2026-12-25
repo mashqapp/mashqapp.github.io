@@ -6,7 +6,7 @@ Ask ChatGPT, Claude, Gemini or any AI for MCQs, paste them into Mashq, and take 
 
 Free, no sign-up, works offline, on any screen.
 
-🌐 **https://mashqapp.github.io**
+🌐 **https://mashqapp.github.io** (the app itself is at [/mcqs/](https://mashqapp.github.io/mcqs/))
 
 ## How it works
 
@@ -24,6 +24,12 @@ Your quizzes and results stay in your browser. Export a backup any time.
 - [Prompt builder](docs/PROMPT.md)
 - [Data, export and import](docs/DATA.md)
 - [Roadmap](docs/ROADMAP.md) · [Launch plan](docs/PLAN.md)
+
+## Pages
+
+- `index.html` → `/`, the landing page. It passes old `/#/…` links on to the app.
+- `mcqs/index.html` → `/mcqs/`, the app.
+- `head.html` is the shared `<head>`; `vite.config.ts` puts it in both.
 
 ## Develop
 

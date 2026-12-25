@@ -13,7 +13,7 @@ async function noSidewaysOverflow(page: Page) {
 
 /** Physics (3 questions: two wrong, one skipped) and Chemistry (1 wrong), both finished on 1 December. A is always right. */
 async function seed(page: Page) {
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await page.getByLabel('Paste questions').waitFor();
   await page.evaluate(
     () =>
@@ -43,7 +43,7 @@ async function seed(page: Page) {
 
 const day = (d: string) => new Date(`2026-12-${d}T10:00:00`);
 /** Open a page as if it were that day. */
-async function on(page: Page, d: string, url = '/#/') {
+async function on(page: Page, d: string, url = '/mcqs/#/') {
   await page.clock.setFixedTime(day(d));
   await page.goto(url);
   await page.reload();
@@ -83,7 +83,7 @@ test('mistakes from earlier tests come back after 1, 3 and 7 days, then leave', 
   await page.goto('/#/mistakes');
   await expect(page.getByText('Nothing to work on right now.')).toBeVisible();
   // Reviews count as practice but never clutter the quiz list.
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await expect(page.locator('.lib-item')).toHaveCount(2);
 });
 
@@ -102,7 +102,7 @@ test('retest by subject, stop halfway and carry on; a wrong answer starts the wa
   await page.getByRole('radio').first().click();
   await expect(page.locator('.feedback')).toHaveCount(0);
 
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await expect(page.getByText('1 of 2 answered.')).toBeVisible();
   await page.getByRole('button', { name: 'Continue' }).click();
   await answerAll(page, 1);
@@ -147,7 +147,7 @@ test('skipped questions are optional, and deleting a quiz removes its mistakes',
   await expect(page.getByRole('heading', { name: '4 questions to learn' })).toBeVisible();
   await page.reload();
   await expect(page.getByLabel('Count skipped questions as mistakes')).toBeChecked();
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await page.getByRole('button', { name: 'Delete Physics set' }).click();
   await expect(page.getByRole('dialog')).toContainText('results and mistakes');
   await page.getByRole('dialog').getByRole('button', { name: 'Delete' }).click();

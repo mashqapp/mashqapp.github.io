@@ -1,0 +1,25 @@
+    <!-- Shared by every page: put in place of the "shared head" comment by vite.config.ts. -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f6faf8" />
+    <!-- The picture and text shown when someone shares the link. The image address must be complete. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mashq" />
+    <meta property="og:image" content="https://mashqapp.github.io/link-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Mashq logo with the line Roz ki mashq, pakki tayyari" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // Apply saved theme, light or dark, and text size before the first paint (see src/lib/appearance.ts).
+      try {
+        var a = JSON.parse(localStorage.getItem('mashq.appearance') || '{}');
+        if (a.theme === 'light' || a.theme === 'dark') document.documentElement.dataset.theme = a.theme;
+        if (a.size && a.size !== 'm') document.documentElement.dataset.size = a.size;
+        if (typeof a.look === 'string') document.documentElement.dataset.look = a.look;
+      } catch (e) {}
+    </script>

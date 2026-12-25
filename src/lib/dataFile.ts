@@ -171,6 +171,7 @@ function checkAttempt(v: unknown): Attempt {
     const c = (a as Record<string, unknown>).choice;
     need(c === null || c === undefined || isInt(c), `answers.${k}.choice`);
   }
+  need(o.paper === undefined || typeof o.paper === 'boolean', 'paper');
   need(o.flags === undefined || (Array.isArray(o.flags) && o.flags.every(i => isInt(i))), 'flags');
   need(o.marking === undefined || (isObj(o.marking) && isNum(o.marking.correct) && isNum(o.marking.wrong)), 'marking');
   for (const k of ['score', 'graded', 'time_limit']) need(o[k] === undefined || isNum(o[k]), k);
@@ -190,9 +191,9 @@ function checkKV(v: unknown): KV | null {
   if (o.key === 'appearance') {
     const a = o.value;
     need(isObj(a) && (a.theme === undefined || THEMES.includes(a.theme as string)) && (a.size === undefined || SIZES.includes(a.size as string)), 'appearance');
-    // Any short name: a skin from a newer Mashq must not make the file unreadable.
-    const skin = (a as Record<string, unknown>).skin;
-    need(skin === undefined || (typeof skin === 'string' && skin.length <= 40), 'appearance');
+    // Any short name: a theme or skin from a newer Mashq must not make the file unreadable.
+    const { look, skin } = a as Record<string, unknown>;
+    for (const id of [look, skin]) need(id === undefined || (typeof id === 'string' && id.length <= 40), 'appearance');
   }
   return { key: o.key as string, value: o.value };
 }

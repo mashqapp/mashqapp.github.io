@@ -94,6 +94,8 @@ export interface Attempt {
   order: number[];
   answers: Record<number, AnswerRecord>;
   flags?: number[];
+  /** A Paper test: an answer can't be changed, and it always opens in the Paper skin. Set when the test starts, never later. */
+  paper?: boolean;
   /** Skins that show one question at a time: the question on screen, so a reload comes back to it. */
   current?: number;
   /** The test clock when time was last added to a question by moving between questions. */

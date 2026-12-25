@@ -1,17 +1,22 @@
-// Theme, text size and test look (skin). Saved in IndexedDB (exported with preferences) and mirrored in localStorage
-// so index.html can apply them before the first paint (no flash of the wrong theme).
+// Light or dark, site theme (`look`), text size and test look (`skin`). Saved in IndexedDB (exported with preferences) and mirrored in localStorage
+// so head.html can apply them before the first paint (no flash of the wrong theme).
+import { themeOf } from '../themes';
+import { paintBar } from './bar';
 import { getSetting, setSetting } from './db';
 
+/** Light or dark. The site theme is `look`: this name came first and is in saved settings. */
 export type Theme = 'system' | 'light' | 'dark';
 export type Size = 's' | 'm' | 'l' | 'xl';
 export interface Appearance {
   theme: Theme;
   size: Size;
-  /** A skin id from src/skins. An unknown one (from a newer Mashq) is kept, and shown as Default. */
+  /** A site theme from src/themes. An unknown one (from a newer Mashq) is kept, and shown as Mashq green. */
+  look: string;
+  /** The look of the test: a skin id from src/skins. An unknown one is kept, and shown as "Same as the site". */
   skin: string;
 }
 
-export const DEFAULT_APPEARANCE: Appearance = { theme: 'system', size: 'm', skin: 'default' };
+export const DEFAULT_APPEARANCE: Appearance = { theme: 'system', size: 'm', look: 'mashq', skin: 'default' };
 const MIRROR = 'mashq.appearance';
 
 export function applyAppearance(a: Appearance) {
@@ -20,8 +25,8 @@ export function applyAppearance(a: Appearance) {
   else root.dataset.theme = a.theme;
   if (a.size === 'm') delete root.dataset.size;
   else root.dataset.size = a.size;
-  const dark = a.theme === 'dark' || (a.theme === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0c1612' : '#f6faf8');
+  root.dataset.look = themeOf(a.look);
+  paintBar();
 }
 
 function readMirror(): Partial<Appearance> | null {

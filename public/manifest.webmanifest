@@ -4,7 +4,7 @@
   "description": "Roz ki mashq, pakki tayyari. Turn any AI's questions into a real test.",
   "lang": "en",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/mcqs/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f6faf8",

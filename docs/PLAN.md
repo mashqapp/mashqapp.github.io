@@ -16,7 +16,7 @@
 | **Core** | Prompt builder, lenient import, Test & Practice, results, library *(core already live)* |
 | **Brand** | Brand guide, logo (English + مشق), colours, type, icons, app icons, social images, share cards, sound family, voice & tone, launch kit |
 | **Exam simulators** | NUST NET-style (all 5 streams: 200 MCQs, 180 min, real button set), ECAT- and MDCAT-style presets; marking schemes incl. negative marking; full-mock builder; subject-wise results; aggregate calculators |
-| **Skins** | 4 at launch (more later): **Default** (the original quiz page's notebook style), **NUST-like**, **Paper (OMR)** and **Minimal**. Default and Minimal come in light and dark. Text size |
+| **Looks** | **Site themes**, each light and dark: Mashq green (default), Notebook, Minimal. **Test looks:** same as the site, NUST-like, Paper (OMR). Text size |
 | **Learning** | Mistake bank, spaced review, answer disputes, "double-check answers" prompt, progress page, streaks, daily goal |
 | **Feel** | Keyboard shortcuts, sounds, haptics, celebrations, smooth motion (respecting reduced-motion) |
 | **Data** | Export/import with checklists, backups, reset, persistent storage, migration tests |
@@ -71,7 +71,7 @@
 - **Must:** time spent per question (all looks); keyboard shortcuts (A–D / 1–4 choose, N / P next / previous, M mark, ? help).
 - **Must:** apply the approved logo: favicon set, app icons (incl. maskable), header, GitHub avatar.
 
-### Sun 20 Dec · Skins 2: Paper (OMR) + Minimal + feel
+### Sun 20 Dec · Skins 2: Paper (OMR) + Minimal + feel ✅ (built 26 Dec; Notebook and Minimal are now themes for the whole site)
 - **Must:** **Paper (OMR) skin**: a printed question paper and an OMR answer sheet marked with a pen. Rules like the real thing: a filled bubble **can't be erased or changed**, **only one bubble per question** (no double marking), and bubbles fill as solid, slightly hand-made ink circles. Prints cleanly (paper, then answer key on its own page).
 - **Must:** **Minimal skin**: one clean column, no decoration, large readable text; light and dark.
 - **Must:** sound family (tap, correct, wrong, submit, finish) made to match the brand, off by default; vibration on phones for right/wrong in Practice.

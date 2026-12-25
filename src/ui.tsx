@@ -169,7 +169,7 @@ export function Header({ children }: { children?: ComponentChildren }) {
   return (
     <header class="topbar">
       <div class="topbar-in">
-        <a href="#/" class="brand" aria-label={t.common.homeAria}>
+        <a href="/" class="brand" aria-label={t.common.homeAria}>
           <Logo height={30} />
         </a>
         <div class="topbar-extra">

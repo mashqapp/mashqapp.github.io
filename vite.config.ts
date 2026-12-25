@@ -1,9 +1,11 @@
 /// <reference types="vitest/config" />
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, type Plugin, type ViteDevServer } from 'vite';
 import preact from '@preact/preset-vite';
 import { parseQuestions } from './src/lib/parse';
+import { LOGO_BOX, LOGO_PATHS } from './src/logoPaths';
+import { en } from './src/strings/en';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
@@ -35,10 +37,43 @@ function libraryPlugin(): Plugin {
   };
 }
 
+/** Fills in the HTML pages: head.html goes into each one, and {{words}} come from src/strings/en.ts. */
+function pagesPlugin(): Plugin {
+  const headFile = fileURLToPath(new URL('./head.html', import.meta.url));
+  const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const logo =
+    `<svg class="logo" height="30" viewBox="${LOGO_BOX.x} ${LOGO_BOX.y} ${LOGO_BOX.width} ${LOGO_BOX.height}" aria-hidden="true">` +
+    LOGO_PATHS.map(([token, d]) => `<path fill="var(${token})" d="${d}"/>`).join('') +
+    '</svg>';
+  const word = (path: string) => {
+    if (path === 'logo') return logo;
+    const text = path.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], en);
+    if (typeof text !== 'string') throw new Error(`index.html: no text called ${path}`);
+    return escape(text);
+  };
+  // GitHub Pages sends /mcqs to /mcqs/; do the same here, or the wrong page opens.
+  const slash = (server: { middlewares: ViteDevServer['middlewares'] }) => {
+    server.middlewares.use((req, res, next) => {
+      if (/^\/mcqs(\?|$)/.test(req.url ?? '')) res.writeHead(301, { Location: req.url!.replace('/mcqs', '/mcqs/') }).end();
+      else next();
+    });
+  };
+  return {
+    name: 'mashq-pages',
+    configureServer: slash,
+    configurePreviewServer: slash,
+    transformIndexHtml: {
+      order: 'pre',
+      handler: html => html.replace(/ *<!-- shared head -->\n?/, () => readFileSync(headFile, 'utf8').replace(/^ *<!--.*-->\r?\n/, '')).replace(/\{\{([\w.]+)\}\}/g, (_, path: string) => word(path)),
+    },
+  };
+}
+
 // mashqapp.github.io is a user site, so it is served from the domain root.
 export default defineConfig({
   base: '/',
-  plugins: [preact(), libraryPlugin()],
+  plugins: [preact(), libraryPlugin(), pagesPlugin()],
+  build: { rolldownOptions: { input: ['index.html', 'mcqs/index.html'] } },
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
     __BUILD_TIME__: JSON.stringify(new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC'),

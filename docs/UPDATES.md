@@ -4,6 +4,37 @@ A running log of the work: what changed, what was tested, what failed. Newest fi
 
 ---
 
+## 26 December 2026 · Sounds and feel (Step 6)
+
+- **Sounds** for a tap, right, wrong, submit and finish. Off until turned on in Settings. No files to download.
+- **Vibration** for right and wrong in Practice, on phones that can. Off with reduced motion.
+- **Celebration:** 80% or more, or a new best, gets a line and a pen stroke on the result, once.
+
+## 26 December 2026 · Paper (Step 6)
+
+- **New look of the test:** a printed booklet and an answer sheet. Press and hold a bubble for 0.4 seconds to fill it. It can't be changed or cleared, one per question, also after a reload or a change of look.
+- A quick tap or the start of a scroll leaves no ink. On a keyboard or with a screen reader, press the same bubble twice.
+- The rule is explained once before the first Paper test, and again from **How Paper works**. Paper always runs in Test mode; retests of mistakes use it when answers are shown at the end.
+- **Print**, on a quiz's start page: questions, answer sheet, and the key on its own page, with or without the key.
+- **No database change:** one optional field, `paper`, on attempts.
+
+## 26 December 2026 · Landing page
+
+- `/` is now a short front page; the app moved to `/mcqs/`. Old links to quizzes, results and shared tests still open, and saved data is untouched.
+- **Continue your test** appears when one is under way.
+
+## 26 December 2026 · Site themes
+
+- The whole site has a theme: **Mashq green** (default), **Notebook** or **Minimal**, each light and dark. Pick it in Settings.
+- The look of the test is a separate choice: same as the site, NUST-like or Paper.
+- **Changed for current users:** the test page was Notebook by default and is now green, unless Notebook is chosen as the theme.
+
+**Tested, all four parts:** 151 unit tests and 213 browser tests (71 at each of three widths). Looked at in Edge from 320 to 2560 px.
+
+**Not done:** not tried on a real phone, in Safari or in Firefox. The sounds were not listened to.
+
+---
+
 ## 26 December 2026 · NUST-like redrawn
 
 - The skin now matches SailToNUST's public simulator closely: photograph panel, boxed clock with hours, minutes and seconds, number list, eight glossy buttons in the same order, and the red "not official" line.

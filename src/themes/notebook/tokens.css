@@ -1,21 +1,22 @@
-/* Default skin: a dotted notebook. Light colours are the owner's original quiz page; dark is the same page at night.
-   Only what differs from src/tokens.css is here. src/tokens.test.ts checks the contrast. */
-.skin-default {
+/* Notebook: the owner's original quiz page. Light is its own colours; dark is the same page at night.
+   Only what differs from src/tokens.css is here. Every colour set for light must be set for dark too (src/tokens.test.ts checks). */
+[data-look='notebook'] {
   --paper: #fcfaf5;
   --card: #fefdfb;
-  --line: #dcd6ca; /* the dots, dashed rules and option edges */
+  --line: #dcd6ca;
   --edge: #857f73;
   --ink: #24304f;
   --on-ink: #ffffff;
   --ink-soft: #e9e5fa;
-  --muted: #5a6482;
+  --muted: #505a78;
   --accent: #7466c2;
   --accent-ink: #ffffff;
   --accent-soft: #f3f0fd;
   --tint: #f3f0fd;
   --focus: #7466c2;
 }
-:root[data-theme='dark'] .skin-default {
+:root[data-theme='dark'][data-look='notebook'],
+:root[data-theme='dark'] [data-look='notebook'] {
   --paper: #171a26;
   --card: #1e2231;
   --line: #3a4058;
@@ -31,7 +32,8 @@
   --focus: #b3a8f2;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .skin-default {
+  :root:not([data-theme='light'])[data-look='notebook'],
+  :root:not([data-theme='light']) [data-look='notebook'] {
     --paper: #171a26;
     --card: #1e2231;
     --line: #3a4058;
@@ -46,4 +48,10 @@
     --tint: #272a42;
     --focus: #b3a8f2;
   }
+}
+
+/* Headings are handwritten. Text stays in Andika: handwriting is hard to read in tables and calculators. */
+[data-look='notebook'] {
+  --font-head: Caveat, 'Alegreya Sans', cursive;
+  --head-scale: 1.25;
 }

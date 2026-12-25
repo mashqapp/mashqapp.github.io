@@ -67,7 +67,7 @@ export default function Nust({ test }: { test: Test }) {
   const choice = picked ?? saved;
   const unsaved = picked !== null && picked !== saved;
   const flagged = flags.has(qi);
-  const reveal = locked && gradeable(q);
+  const reveal = practice && locked && gradeable(q);
   const list = att.order.map((_, p) => p).filter(p => inFilter(filter, test.choiceOf(att.order[p]) !== null, flags.has(att.order[p])));
   const sections = sectionsOf(quiz, att.order);
   const section = sections.findIndex((s, i) => pos >= s.start && (i === sections.length - 1 || pos < sections[i + 1].start));

@@ -105,10 +105,20 @@ Text needs 4.5:1 and input edges 3:1, in both modes. Measured:
 ## Tokens
 Use a token for every colour, size, space and corner. If none fits, question the design first, then add one here and in `src/tokens.css`. Skins override tokens inside their own folder and never edit these.
 
-## Skins
+## Site themes
+A theme changes colours, background, borders, corners and the heading font on every page. Layouts and menus stay the same, green and red keep meaning only right and wrong, and the logo stays green. Each has light and dark. They live in `src/themes/<id>/`, under `[data-look='<id>']` on `<html>`.
+- **Mashq green (default):** everything above. Its values are in `src/tokens.css`.
+- **Notebook:** dotted paper and Caveat headings, purple for things to press. Text outside a test stays in Andika: handwriting is hard to read in tables.
+- **Minimal:** black on white, larger text, thin lines instead of cards.
+
+## Landing page
+`/` is plain HTML with one small script. The headline shows without waiting for a script or saved data, and nothing animates. "Continue your test" appears only when a test is under way.
+
+## Skins (test looks)
 A skin changes only the test page. Each one lives in `src/skins/<id>/`; the only colours are in its `tokens.css`, and the tests check their contrast.
-- **Notebook (Default):** the owner's original quiz page. Dotted paper, Caveat title with a highlighter line, Patrick Hand text, round letters, dashed dividers. Purple marks a chosen answer; green and red still mean only right and wrong. Light and dark.
+- **Same as the site (default):** all questions on one page in the site theme. In Notebook it is the owner's original quiz page: Caveat title with a highlighter line, Patrick Hand text, round letters, dashed dividers, purple for a chosen answer.
 - **NUST-like:** matches SailToNUST's public simulator as closely as we can (user, 26 December 2026): square blue frame, photograph panel, typewriter text in plain boxes, `HH : MM : SS` clock, number and filter lists, eight glossy buttons in the same order, red line underneath. The buttons and icons are drawn for Mashq, not copied. Light only, so it stays light in dark mode. No logo or university name. Its own extra colours start with `--nust-`. On phones the photograph is hidden and the buttons make two rows.
+- **Paper:** a white booklet and an answer sheet on a grey desk, in the device's own serif font, printed in black. The only colour is the pen's blue-black ink. Light only, so it stays light in dark mode. From 900 px the answer sheet stands beside the questions and keeps the one being read in view; below that, bubbles sit under each question. Ink is solid and slightly uneven, and its shape comes from the question number, so it never changes. While a bubble is held, the pen spirals outwards for 0.4 seconds; with reduced motion the ring thickens instead.
 - **Jump buttons** have their own strip at the bottom, or sit beside the column from 1100 px. They never cover an option.
 
 ## Slop audit
@@ -125,7 +135,13 @@ Checked 21 December 2026, phone and desktop, light and dark.
 | Emerald for "chosen" | Dark ink instead |
 | Placeholder logo | Replaced by the owner's choice |
 
+## Sound and celebration
+- Five short sounds (tap, right, wrong, submit, finish), made in the browser from plain tones. **Off by default.** In Test mode every answer makes the same tap, so a sound never gives an answer away.
+- On phones, Practice gives one short buzz for right and two for wrong. It can be turned off.
+- 80% or more, or a new best, gets one line and a pen stroke under it, on the result just handed in and never again. Not for fewer than 5 questions. No confetti.
+
 ## Changelog
+- **26 December 2026, last:** site themes, landing page, Paper, sounds and celebration added, each with its own section above.
 - **26 December 2026, later:** NUST-like redrawn to match the simulator. This skin alone may use gradients and its own colours.
 - **26 December 2026:** skins added, with their own section above.
 - **24 December 2026:** charts added (bars, attempt line, 7-day columns). Rule under Components.

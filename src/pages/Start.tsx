@@ -10,7 +10,8 @@ import type { Attempt, Marking, Quiz } from '../lib/types';
 import { copyWithToast, Dialog, fmtTime, go, Header, toast } from '../ui';
 import { type Appearance, loadAppearance, saveAppearance } from '../lib/appearance';
 import { ShareDialog } from './ShareDialog';
-import { SkinPicker } from './SkinPicker';
+import { PaperRule, ruleSeen } from '../skins/paper/Rule';
+import { SkinPicker } from './LookPicker';
 
 type TimerChoice = 'per60' | 'per30' | 'per90' | 'none';
 interface StartPrefs {
@@ -45,6 +46,7 @@ export function Start({ id }: { id: string }) {
   const [draft, setDraft] = useState({ title: '', subject: '', topics: '' });
   const [subjects, setSubjects] = useState<string[]>([]);
   const [customMarking, setCustomMarking] = useState(false);
+  const [rule, setRule] = useState(false);
   const [look, setLook] = useState<Appearance | null>(null);
 
   useEffect(() => {
@@ -125,12 +127,18 @@ export function Start({ id }: { id: string }) {
     toast(t.start.added(m.added, m.replaced) + (problems ? t.start.addProblems(problems) : ''));
   };
 
-  const begin = async () => {
+  // Paper never shows answers during the test, so it has no Practice mode.
+  const paper = look?.skin === 'paper';
+  const mode = paper ? 'test' : prefs.mode;
+
+  const begin = async (told = false) => {
+    if (paper && !told && !(await ruleSeen())) return setRule(true);
     const attempt: Attempt = {
       id: newId(),
       quiz_id: quiz.id,
       attempt: await nextAttemptNumber(quiz.id),
-      mode: prefs.mode,
+      mode,
+      ...(paper ? { paper } : {}),
       started: new Date().toISOString(),
       seconds: 0,
       ...(limit ? { time_limit: limit } : {}),
@@ -159,6 +167,9 @@ export function Start({ id }: { id: string }) {
               <button class="btn ghost small-btn" onClick={() => setSharing(true)}>
                 {t.share.button}
               </button>
+              <a class="btn ghost small-btn" href={'#/print/' + encodeURIComponent(quiz.id)}>
+                {t.print.button}
+              </a>
               <button class="btn ghost small-btn" onClick={openEdit}>
                 {t.start.edit}
               </button>
@@ -179,15 +190,15 @@ export function Start({ id }: { id: string }) {
 
           <fieldset class="choice">
             <legend>{t.start.mode}</legend>
-            <label class={prefs.mode === 'test' ? 'on' : ''}>
-              <input type="radio" name="mode" checked={prefs.mode === 'test'} onChange={() => update({ mode: 'test' })} />
+            <label class={mode === 'test' ? 'on' : ''}>
+              <input type="radio" name="mode" checked={mode === 'test'} onChange={() => update({ mode: 'test' })} />
               <b>{t.start.test}</b>
               <span>{t.start.testHelp}</span>
             </label>
-            <label class={prefs.mode === 'practice' ? 'on' : ''}>
-              <input type="radio" name="mode" checked={prefs.mode === 'practice'} onChange={() => update({ mode: 'practice' })} />
+            <label class={mode === 'practice' ? 'on' : paper ? 'off' : ''}>
+              <input type="radio" name="mode" disabled={paper} checked={mode === 'practice'} onChange={() => update({ mode: 'practice' })} />
               <b>{t.start.practice}</b>
-              <span>{t.start.practiceHelp}</span>
+              <span>{paper ? t.paper.noPractice : t.start.practiceHelp}</span>
             </label>
           </fieldset>
 
@@ -257,7 +268,7 @@ export function Start({ id }: { id: string }) {
             {t.start.shuffle}
           </label>
 
-          <button class="btn primary big full" onClick={begin}>
+          <button class="btn primary big full" onClick={() => begin()}>
             {active ? t.start.startNew : t.start.start}
           </button>
         </section>
@@ -304,6 +315,7 @@ export function Start({ id }: { id: string }) {
           )}
         </section>
       </main>
+      <PaperRule open={rule} onStart={() => begin(true)} onClose={() => setRule(false)} />
       {sharing && <ShareDialog quiz={quiz} onClose={() => setSharing(false)} />}
       <Dialog open={editing} title={t.start.editTitle} confirm={t.start.save} onCancel={() => setEditing(false)} onConfirm={saveEdit}>
         <label class="field">

@@ -93,9 +93,9 @@ export function buildRetest(picked: Mistake[], id: string, title: string, now: s
   };
 }
 
-export function retestAttempt(quiz: Quiz, id: string, mode: Attempt['mode'], marking: Marking, now: string): Attempt {
+export function retestAttempt(quiz: Quiz, id: string, mode: Attempt['mode'], marking: Marking, now: string, paper = false): Attempt {
   const total = quiz.questions.length;
-  return { id, quiz_id: quiz.id, attempt: 1, mode, started: now, seconds: 0, order: [...Array(total).keys()], answers: {}, flags: [], marking, total, status: 'active' };
+  return { id, quiz_id: quiz.id, attempt: 1, mode, started: now, seconds: 0, order: [...Array(total).keys()], answers: {}, flags: [], marking, total, status: 'active', ...(paper ? { paper } : {}) };
 }
 
 /**

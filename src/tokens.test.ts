@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const src = join(__dirname);
-const read = (f: string) => readFileSync(join(src, f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const read = (f: string) => readFileSync(join(src, f), 'utf8').replaceAll('\r\n', '\n').replace(/\/\*[\s\S]*?\*\//g, '');
 const css = read('tokens.css');
 const tokens = css;
 const vars = (block: string) => Object.fromEntries([...block.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
@@ -13,7 +13,7 @@ const block = (head: string, css = tokens) => {
   if (from < 0) throw new Error('missing ' + head);
   return vars(css.slice(from, css.indexOf('}', from)));
 };
-const light = block(':root {');
+const light = block(":root,\n[data-look='mashq'] {");
 const dark = block(":root[data-theme='dark']");
 const deviceDark = block(":root:not([data-theme='light'])");
 
@@ -44,28 +44,52 @@ const SHAPES: [string, string][] = [['edge', 'card'], ['edge', 'paper'], ['focus
 const lowPairs = (set: Record<string, string>) =>
   [...TEXT.filter(([a, b]) => b !== 'line' && contrast(set[a], set[b]) < 4.5), ...SHAPES.filter(([a, b]) => contrast(set[a], set[b]) < 3)].map(([a, b]) => `${a} on ${b}: ${contrast(set[a], set[b]).toFixed(2)}`);
 
-describe('skins', () => {
-  const colours = (set: Record<string, string>) => Object.keys(set).filter(k => /^(#|rgb)/.test(set[k]) || k === 'float');
-  for (const { id, dark: hasDark } of [{ id: 'default', dark: true }, { id: 'nust', dark: false }]) {
-    it(`${id}: readable, and only changes tokens that exist`, () => {
-      const file = read(`skins/${id}/tokens.css`);
-      const own = block(`.skin-${id} {`, file);
-      // A skin may add colours of its own, named after it.
-      expect(Object.keys(own).filter(k => !(k in light) && !k.startsWith(`${id}-`))).toEqual([]);
-      expect(lowPairs({ ...light, ...own })).toEqual([]);
-      if (hasDark) {
-        const night = block(`:root[data-theme='dark'] .skin-${id}`, file);
-        expect(block(`:root:not([data-theme='light']) .skin-${id}`, file)).toEqual(night);
-        expect(Object.keys(night).sort()).toEqual(Object.keys(own).sort());
-        expect(lowPairs({ ...light, ...dark, ...night })).toEqual([]);
-      } else {
-        // No dark version: it must set every colour, or the app's dark ones show through.
-        expect(colours(dark).filter(k => !(k in own))).toEqual([]);
+const THEMES = ['minimal', 'notebook'];
+const themeSets = (id: string) => {
+  const file = read(`themes/${id}/tokens.css`);
+  const day = block(`[data-look='${id}'] {`, file);
+  const night = block(`:root[data-theme='dark'][data-look='${id}']`, file);
+  return { day, night, device: block(`:root:not([data-theme='light'])[data-look='${id}']`, file), all: vars(file) };
+};
+
+describe('site themes', () => {
+  for (const id of THEMES) {
+    it(`${id}: readable in light and dark, on every page`, () => {
+      const { day, night, device, all } = themeSets(id);
+      expect(Object.keys(all).filter(k => !(k in light))).toEqual([]);
+      expect(device).toEqual(night);
+      // A colour set for light only would beat the dark one.
+      expect(Object.keys(night).sort()).toEqual(Object.keys(day).sort());
+      // The logo is green everywhere (docs/BRAND.md).
+      expect(Object.keys(all).filter(k => k.startsWith('logo'))).toEqual([]);
+      for (const set of [{ ...light, ...day }, { ...light, ...dark, ...night }]) {
+        expect(lowPairs(set)).toEqual([]);
+        expect(contrast(set.muted, set.line)).toBeGreaterThanOrEqual(4.5); // chart tracks and tags
       }
     });
   }
   it('is the whole list', () => {
-    expect(readdirSync(join(src, 'skins'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort()).toEqual(['default', 'nust']);
+    const ids = readdirSync(join(src, 'themes'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort();
+    expect(ids).toEqual(THEMES);
+    expect(readFileSync(join(src, 'themes', 'index.ts'), 'utf8')).toContain("['mashq', 'notebook', 'minimal']");
+  });
+});
+
+describe('skins', () => {
+  const colours = (set: Record<string, string>) => Object.keys(set).filter(k => /^(#|rgb)/.test(set[k]) || k === 'float');
+  for (const id of ['nust', 'paper']) {
+    it(`${id}: readable, only changes tokens that exist, and no theme shows through`, () => {
+      const own = block(`.skin-${id} {`, read(`skins/${id}/tokens.css`));
+      // A skin may add colours of its own, named after it.
+      expect(Object.keys(own).filter(k => !(k in light) && !k.startsWith(`${id}-`))).toEqual([]);
+      expect(lowPairs({ ...light, ...own })).toEqual([]);
+      // It has one look, so it must set every colour, and everything else that any theme changes.
+      expect(colours(dark).filter(k => !(k in own))).toEqual([]);
+      expect(THEMES.flatMap(t => Object.keys(themeSets(t).all)).filter(k => !(k in own))).toEqual([]);
+    });
+  }
+  it('is the whole list', () => {
+    expect(readdirSync(join(src, 'skins'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort()).toEqual(['default', 'nust', 'paper']);
   });
 });
 
@@ -98,24 +122,23 @@ describe('design tokens', () => {
     expect(found).toEqual([]);
   });
 
-  it('uses the paper colour for the browser bar', () => {
-    const js = readFileSync(join(src, 'lib', 'appearance.ts'), 'utf8');
-    expect(js).toContain(`dark ? '${dark.paper}' : '${light.paper}'`);
-    expect(readFileSync(join(src, '..', 'index.html'), 'utf8')).toContain(`name="theme-color" content="${light.paper}"`);
+  // Other themes: appearance.ts reads the page colour itself (tests/e2e/themes.spec.ts).
+  it('starts with the default paper colour in the browser bar', () => {
+    expect(readFileSync(join(src, '..', 'head.html'), 'utf8')).toContain(`name="theme-color" content="${light.paper}"`);
   });
 
   it('uses the same colours in the app icon files', () => {
     const read = (f: string) => readFileSync(join(src, '..', 'public', f), 'utf8');
     const app = JSON.parse(read('manifest.webmanifest'));
     expect([app.theme_color, app.background_color]).toEqual([light.paper, light.paper]);
-    for (const c of [light.ink, light['on-ink'], dark.ink, dark['on-ink']]) expect(read('favicon.svg')).toContain(c);
+    for (const c of [light.logo, light['logo-tick'], dark.logo, dark['logo-tick']]) expect(read('favicon.svg')).toContain(c);
     for (const i of app.icons) expect(readFileSync(join(src, '..', 'public', i.src)).length).toBeGreaterThan(500);
   });
 
   it('defines every variable the styles use', () => {
     const styles = readFileSync(join(src, 'styles.css'), 'utf8');
-    const local = new Set(Object.keys({ ...vars(styles), ...vars(read('skins/nust/tokens.css')) }));
-    const used = new Set([...[styles, read('skins/default/skin.css'), read('skins/nust/skin.css')].join('').matchAll(/var\(--([\w-]+)/g)].map(m => m[1]));
+    const local = new Set(Object.keys({ ...vars(styles), ...vars(read('skins/nust/tokens.css')), ...vars(read('skins/paper/tokens.css')) }));
+    const used = new Set([...[styles, read('landing.css'), read('skins/default/notebook.css'), read('skins/nust/skin.css'), read('skins/paper/paper.css'), ...THEMES.map(t => read(`themes/${t}/theme.css`))].join('').matchAll(/var\(--([\w-]+)/g)].map(m => m[1]));
     expect([...used].filter(v => !(v in light) && !local.has(v))).toEqual([]);
   });
 });

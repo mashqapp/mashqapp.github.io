@@ -5,6 +5,7 @@ import { breakdown, gradeable, isDefaultMarking, isDisputed, markedScore, markin
 import { doubleCheckPrompt, explainErrorsPrompt } from '../lib/prompts';
 import type { Attempt, Question, Quiz } from '../lib/types';
 import { plain } from '../lib/rich';
+import { celebration, justHandedIn, play } from '../lib/feel';
 import { isRetest } from '../lib/mistakes';
 import { finishedCount, loadNudges, shareDue, updateNudges } from '../lib/nudges';
 import { answerTimes, pace } from '../lib/stats';
@@ -24,6 +25,7 @@ export function Result({ id }: { id: string }) {
   const [similar, setSimilar] = useState(true);
   const [disputing, setDisputing] = useState<number | null>(null);
   const [shareNudge, setShareNudge] = useState(false);
+  const [cheer, setCheer] = useState<ReturnType<typeof celebration>>(null);
   const [card, setCard] = useState(false);
 
   useEffect(() => {
@@ -31,6 +33,13 @@ export function Result({ id }: { id: string }) {
       const a = await db.attempts.get(id);
       const q = a && (await db.quizzes.get(a.quiz_id));
       if (!a || !q) return setMissing(true);
+      if (justHandedIn(a.id) && a.graded) {
+        const earlier = (await db.attempts.where('quiz_id').equals(q.id).toArray()).filter(x => x.id !== a.id && x.status === 'done' && x.graded);
+        const percent = (x: Attempt) => Math.round(((x.score ?? 0) / x.graded!) * 100);
+        const won = celebration(percent(a), a.graded, earlier.map(percent));
+        setCheer(won);
+        if (won) play('finish', 0.35);
+      }
       setAtt(a);
       setQuiz(q);
       const p = await getSetting('errorsPrompt', { incSkipped: true, similar: true });
@@ -130,6 +139,16 @@ export function Result({ id }: { id: string }) {
                 {b.correct}
                 <small>/{graded}</small>
               </div>
+              {cheer && (
+                <p class="cheer" role="status">
+                  <b>{cheer.kind === 'best' ? t.result.newBest : t.result.highScore}</b>
+                  {/* a pen stroke under the words */}
+                  <svg viewBox="0 0 120 10" aria-hidden="true">
+                    <path d="M3 6C22 2 41 3 58 5s38 3 59-2" pathLength={1} />
+                  </svg>
+                  {cheer.kind === 'best' && <span>{t.result.before(cheer.was)}</span>}
+                </p>
+              )}
               {marked && <p class="marks">{t.result.marks(marked.score, marked.max, t.result.markingRule(marking.correct, marking.wrong))}</p>}
               <p class="muted small">{t.result.meta(att.mode === 'practice', att.attempt, fmtTime(att.seconds), graded ? fmtTime(att.seconds / Math.max(1, b.correct + b.wrong)) : null)}</p>
             </div>

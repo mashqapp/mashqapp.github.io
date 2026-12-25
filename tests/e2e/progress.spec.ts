@@ -14,7 +14,7 @@ async function noSidewaysOverflow(page: Page) {
 
 /** A 40-question NUST mock with three finished attempts (two days ago, yesterday, today) and some school marks. */
 async function seed(page: Page, { marks = false } = {}) {
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await page.getByLabel('Paste questions').waitFor();
   await page.evaluate(
     ([marks]) =>
@@ -130,7 +130,7 @@ test('progress adds up finished tests and never mentions a missed day', async ({
 });
 
 test('a calculator works out the aggregate, remembers marks and shares them', async ({ page }) => {
-  await page.goto('/#/');
+  await page.goto('/mcqs/#/');
   await page.getByRole('link', { name: 'Open calculators' }).click();
   await page.getByRole('link', { name: 'NUST' }).click();
   const part = (name: string) => page.getByRole('group', { name: new RegExp('^' + name.replace(/[()]/g, '\\$&')) });

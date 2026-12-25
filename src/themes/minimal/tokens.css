@@ -1,0 +1,64 @@
+/* Minimal: black on white, white on near-black, no decoration, larger text. Only marking has colour.
+   Only what differs from src/tokens.css is here. Every colour set for light must be set for dark too (src/tokens.test.ts checks). */
+[data-look='minimal'] {
+  --paper: #ffffff;
+  --card: #ffffff;
+  --line: #dedede;
+  --edge: #767676;
+  --ink: #1a1a1a;
+  --on-ink: #ffffff;
+  --ink-soft: #ececec;
+  --muted: #595959;
+  --accent: #1a1a1a;
+  --accent-ink: #ffffff;
+  --accent-soft: #f2f2f2;
+  --tint: #f5f5f5;
+  --focus: #1a1a1a;
+}
+:root[data-theme='dark'][data-look='minimal'],
+:root[data-theme='dark'] [data-look='minimal'] {
+  --paper: #121212;
+  --card: #121212;
+  --line: #333333;
+  --edge: #7d7d7d;
+  --ink: #ededed;
+  --on-ink: #121212;
+  --ink-soft: #2e2e2e;
+  --muted: #b5b5b5;
+  --accent: #ededed;
+  --accent-ink: #121212;
+  --accent-soft: #232323;
+  --tint: #1f1f1f;
+  --focus: #ededed;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-look='minimal'],
+  :root:not([data-theme='light']) [data-look='minimal'] {
+    --paper: #121212;
+    --card: #121212;
+    --line: #333333;
+    --edge: #7d7d7d;
+    --ink: #ededed;
+    --on-ink: #121212;
+    --ink-soft: #2e2e2e;
+    --muted: #b5b5b5;
+    --accent: #ededed;
+    --accent-ink: #121212;
+    --accent-soft: #232323;
+    --tint: #1f1f1f;
+    --focus: #ededed;
+  }
+}
+
+/* One font for everything, so there is one less to download on a weak phone. */
+[data-look='minimal'] {
+  --font-head: Andika, 'Segoe UI', system-ui, sans-serif;
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.9rem;
+  --radius: 4px;
+  --radius-s: 4px;
+}

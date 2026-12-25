@@ -1,7 +1,10 @@
 /* Mashq design tokens. The reasons behind them are in DESIGN.md: change both together.
+   These are the default theme, Mashq green. Other themes (src/themes/<id>/tokens.css) override them for the whole site.
+   [data-look] also works on one element, which is how the pickers draw a theme that isn't in use.
    Every colour in the app comes from here (src/tokens.test.ts checks that, and the contrast).
    Hex, not oklch(): older Android phones can't read oklch(). DESIGN.md lists the OKLCH values. */
-:root {
+:root,
+[data-look='mashq'] {
   /* paper and ink */
   --paper: #f6faf8;
   --card: #ffffff;
@@ -30,6 +33,11 @@
   --warn: #835400;
   --warn-soft: #fdf1c9;
 
+  /* the logo: the same greens in every theme (docs/BRAND.md) */
+  --logo: #0f3d2f;
+  --logo-tick: #ffffff;
+  --logo-qaf: #16805a;
+
   --focus: #16805a;
   --scrim: rgb(9 36 28 / 50%);
   --float: 0 8px 28px rgb(9 36 28 / 24%); /* only things that float: dialogs, messages */
@@ -46,6 +54,7 @@
   --text-xl: 1.44rem;
   --text-2xl: 2.07rem;
   --text-3xl: 2.49rem;
+  --head-scale: 1; /* handwriting is small for its size: a theme can enlarge headings only */
 
   /* spacing */
   --s-05: 2px;
@@ -71,7 +80,8 @@
 
 /* Dark: the same desk at night. Forced with data-theme="dark", or by the device when the theme is "system".
    Two copies on purpose: light-dark() is too new for many phones. The test checks they match. */
-:root[data-theme='dark'] {
+:root[data-theme='dark'],
+:root[data-theme='dark'] [data-look='mashq'] {
   --paper: #0c1612;
   --card: #14211b;
   --line: #283c33;
@@ -92,12 +102,16 @@
   --bad-soft: #3e2021;
   --warn: #f2c14e;
   --warn-soft: #3a2f12;
+  --logo: #eaf4ef;
+  --logo-tick: #0c1612;
+  --logo-qaf: #4fc98a;
   --focus: #4fc98a;
   --scrim: rgb(3 8 6 / 65%);
   --float: 0 8px 28px rgb(3 8 6 / 55%);
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme='light']),
+  :root:not([data-theme='light']) [data-look='mashq'] {
     --paper: #0c1612;
     --card: #14211b;
     --line: #283c33;
@@ -118,6 +132,9 @@
     --bad-soft: #3e2021;
     --warn: #f2c14e;
     --warn-soft: #3a2f12;
+    --logo: #eaf4ef;
+    --logo-tick: #0c1612;
+    --logo-qaf: #4fc98a;
     --focus: #4fc98a;
     --scrim: rgb(3 8 6 / 65%);
     --float: 0 8px 28px rgb(3 8 6 / 55%);

@@ -15,7 +15,9 @@ Static site (GitHub Pages, account `mashqapp`, repo `mashqapp.github.io`): paste
 
 ## Design
 - For any UI work, use the project skill **frontend-design-deslop** (`.claude/skills/`) and follow `DESIGN.md` once it exists. No generic AI look.
-- **Skins (user, 2026-12-14):** 4 at launch, more later. 1 **Default** = the original quiz page (`Start Quiz.bat` / `quiz.mjs`) notebook style, light and dark. 2 **NUST-like**. 3 **Paper (OMR)**: printed paper marked with a pen, no erasing, no double marking, solid filled circles. 4 **Minimal**, light and dark.
+- **Site themes (user, 2026-12-26):** the whole site has a theme, each in light and dark: **Mashq green** (default), **Notebook** (the original quiz page, `Start Quiz.bat` / `quiz.mjs`) and **Minimal**. They live in `src/themes/`.
+- **Test looks (skins):** only the test page. **Same as the site** (default), **NUST-like**, and **Paper (OMR)**: printed paper marked with a pen by pressing and holding, no erasing, no double marking, solid filled circles. More later.
+- **Addresses (user, 2026-12-26):** the landing page is `/`, the app is `/mcqs/`. Old links to `/#/…` must keep working forever.
 - Exam looks are "NUST NET-style", "VU-style", etc.: no university logos, no implied affiliation. Exam rules must be checked against official sources.
 
 ## Stack

@@ -1,0 +1,10 @@
+/* Notebook, on every page: dotted paper, and a dashed rule under a page's title. Colours are in tokens.css;
+   the test page adds more (src/skins/default/notebook.css). */
+:root[data-look='notebook'] {
+  background-image: radial-gradient(circle, var(--line) 1.1px, transparent 1.3px);
+  background-size: 22px 22px;
+}
+:root[data-look='notebook'] .page:not(.take) > h1 {
+  padding-bottom: var(--s-3);
+  border-bottom: 2px dashed var(--accent);
+}

@@ -3,6 +3,8 @@ import { readExportText } from '../lib/dataFile';
 import { answerTimes, bookView, timeOnAnswer } from '../lib/stats';
 import type { Attempt, Quiz } from '../lib/types';
 import { nextOpen, onScreen } from './jump';
+import { inkPath, RING } from './paper/ink';
+import { celebration } from '../lib/feel';
 import { inFilter, sectionsOf, step } from './nust/nav';
 
 const spots = (tops: number[], done: number[] = []) => tops.map((top, i) => ({ top, open: !done.includes(i) }));
@@ -79,11 +81,48 @@ describe('time per question', () => {
   });
 });
 
+describe('Paper ink', () => {
+  const reach = (d: string) => [...d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map(m => Math.hypot(+m[1], +m[2]));
+  it('is the same after a reload, differs between questions, and covers the bubble', () => {
+    expect(inkPath(4, 1)).toBe(inkPath(4, 1));
+    expect(new Set(Array.from({ length: 200 }, (_, q) => inkPath(q, 1))).size).toBe(200);
+    for (let q = 0; q < 200; q++) {
+      const r = reach(inkPath(q, q % 6));
+      expect(Math.min(...r)).toBeGreaterThan(RING * 0.85);
+      expect(Math.max(...r)).toBeLessThan(RING * 1.15);
+    }
+  });
+});
+
+describe('celebrating a result', () => {
+  it('only for a new best or a high score, with enough questions', () => {
+    expect(celebration(85, 20, [])).toEqual({ kind: 'high' });
+    expect(celebration(79, 20, [])).toBe(null);
+    expect(celebration(60, 20, [40, 55])).toEqual({ kind: 'best', was: 55 });
+    expect(celebration(90, 20, [95])).toEqual({ kind: 'high' });
+    expect(celebration(50, 20, [50])).toBe(null);
+    expect(celebration(100, 4, [])).toBe(null);
+  });
+});
+
 describe('backups', () => {
+  it('keeps the Paper mark on an unfinished test, and reads attempts from before it', () => {
+    const attempt = { id: 'a', quiz_id: 'q', attempt: 1, mode: 'test', status: 'active', started: '2026-12-26T10:00:00.000Z', seconds: 1, total: 1, order: [0], answers: {} };
+    const read = (a: object) => readExportText(JSON.stringify({ mashq_export: 1, groups: { progress: [a] } }));
+    const r = read({ ...attempt, paper: true });
+    expect(r.kind === 'ok' && r.groups.progress?.[0]).toMatchObject({ paper: true });
+    expect(read(attempt).kind).toBe('ok');
+    expect(read({ ...attempt, paper: 'yes' }).kind).toBe('damaged');
+  });
   const file = (value: unknown) => readExportText(JSON.stringify({ mashq_export: 1, groups: { settings: [{ key: 'appearance', value }] } })).kind;
   it('reads a skin this version doesn’t know, and refuses damage', () => {
     expect(file({ theme: 'dark', skin: 'from-the-future' })).toBe('ok');
     expect(file({ theme: 'dark' })).toBe('ok');
     expect(file({ skin: { x: 1 } })).toBe('damaged');
+  });
+  it('reads a theme this version doesn’t know, and refuses damage', () => {
+    expect(file({ theme: 'dark', look: 'from-the-future', skin: 'default' })).toBe('ok');
+    expect(file({ look: 7 })).toBe('damaged');
+    expect(file({ look: 'x'.repeat(41) })).toBe('damaged');
   });
 });
